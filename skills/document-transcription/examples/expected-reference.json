@@ -1,0 +1,82 @@
+{
+  "source_id": "S990001",
+  "document_type": "fictional birth-register entry",
+  "language": "en",
+  "literal_transcription": "FICTIONAL TEST DOCUMENT - NOT A HISTORICAL RECORD\nRegister entry 17\n\nDate of entry: 14 May 1902\nBirth: 12 May 1902\nPlace: Sampletown, Exampleland\nChild: Rowan Example\nFather: Eli Example\nMother: Mira Examp?e\nFather's occupation: [illegible]",
+  "translation": null,
+  "claims": [
+    {
+      "field": "entry_date",
+      "literal_reading": "14 May 1902",
+      "value": "1902-05-14",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": ""
+    },
+    {
+      "field": "birth_date",
+      "literal_reading": "12 May 1902",
+      "value": "1902-05-12",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": ""
+    },
+    {
+      "field": "birth_place",
+      "literal_reading": "Sampletown, Exampleland",
+      "value": "Sampletown, Exampleland",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": "Fictional place stated in the sample."
+    },
+    {
+      "field": "child_name",
+      "literal_reading": "Rowan Example",
+      "value": "Rowan Example",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": ""
+    },
+    {
+      "field": "father_name",
+      "literal_reading": "Eli Example",
+      "value": "Eli Example",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": "The source labels this person 'Father'; this extraction does not assess biological or legal parentage."
+    },
+    {
+      "field": "mother_given_name",
+      "literal_reading": "Mira",
+      "value": "Mira",
+      "confidence": "clear",
+      "source_locator": "Register entry 17",
+      "notes": ""
+    },
+    {
+      "field": "mother_surname",
+      "literal_reading": "Examp?e",
+      "value": null,
+      "confidence": "uncertain",
+      "source_locator": "Register entry 17",
+      "notes": "The question mark marks an uncertain character; do not normalize it to 'Example'."
+    },
+    {
+      "field": "father_occupation",
+      "literal_reading": "[illegible]",
+      "value": null,
+      "confidence": "illegible",
+      "source_locator": "Register entry 17",
+      "notes": "No occupation can be extracted from the illegible text."
+    }
+  ],
+  "not_recorded": [
+    "child_sex",
+    "father_birth_date",
+    "mother_birth_date"
+  ],
+  "interpretation_limits": [
+    "The source's Father and Mother labels are transcribed as written and are not independently verified relationships.",
+    "All people, dates, places, and text in this fixture are fictional."
+  ]
+}

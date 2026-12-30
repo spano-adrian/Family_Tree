@@ -1,1 +1,1 @@
-relationship_id,person_1_id,person_2_id,relationship_type,start_date,end_date,research_status,notes
+relationship_id,person_1_id,person_2_id,relationship_type,start_date,end_date,research_status,notes,source_ids

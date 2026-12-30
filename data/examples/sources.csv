@@ -1,3 +1,5 @@
 source_id,source_type,title_or_description,creator_or_archive,collection,reference_number,record_date,repository_or_url,access_date,original_file_reference,page_or_image_reference,transcription_status,reliability_notes
-S000001,synthetic test record,Fictional register entry,Milestone 2 test fixture,Test data,DEMO-001,,,,"Fictional source S000001",,not applicable,"Entirely invented for software testing; illustrates a year-only birth date and is not a historical source."
-S000002,synthetic test record,Fictional household list,Milestone 2 test fixture,Test data,DEMO-002,,,,"Fictional source S000002",,not applicable,"Entirely invented for software testing; lists both people in one household but gives no relationship and is not a historical source."
+S000001,register,Fictional birth register entry for Ada Example,Fictional sample archive,Fictional sample births,Entry 1,1900,,,,,not started,Fictitious source created only for import testing.
+S000002,register,Fictional birth register entry for Casey Example,Fictional sample archive,Fictional sample births,Entry 2,1928,,,,,not started,Fictitious source created only for import testing.
+S000003,census,Fictional household entry listing the Example family,Fictional sample archive,Fictional sample census,Household 1,1930,,,,,not started,Fictitious source created only for import testing.
+S000004,register,Fictional marriage register entry for Ada and Bruno Example,Fictional sample archive,Fictional sample marriages,Entry 1,1925,,,,,not started,Fictitious source created only for import testing.

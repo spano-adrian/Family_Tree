@@ -1,3 +1,4 @@
 event_id,person_id,event_type,event_date,date_precision,location_id,description,source_ids,research_status
-E000001,P000001,birth,1880,year,L000001,Fictional year-only birth entry; see S000001.,S000001,Possible
-E000002,P000002,residence,1900,year,L000001,"Synthetic household list places this person at Sampleton; no relationship is stated.",S000002,Possible
+E000001,P000001,birth,1900-03-12,exact,L000001,Birth recorded in a fictional sample register.,S000001,Possible
+E000002,P000002,residence,1930,circa,L000001,Approximate residence date in this fictional sample.,S000003,Possible
+E000003,P000003,birth,1928-06-02,exact,L000001,Birth recorded in a fictional sample register.,S000002,Possible

@@ -1,0 +1,81 @@
+0 HEAD
+1 SOUR Family Origins
+2 VERS 0.1
+2 NAME Fictional Milestone 2 Sample
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 SUBM @U000001@
+0 @U000001@ SUBM
+1 NAME Family Origins Fictional Sample
+0 @I000001@ INDI
+1 REFN P000001
+1 NAME Ada /Example/
+2 GIVN Ada
+2 SURN Example
+1 SEX F
+1 BIRT
+2 DATE 12 MAR 1900
+2 PLAC Sampletown, Sample region, Exampleland
+2 SOUR @S000001@
+3 PAGE Entry 1
+1 NOTE Fictional test person; not a real person.
+0 @I000002@ INDI
+1 REFN P000002
+1 NAME Bruno /Example/
+2 GIVN Bruno
+2 SURN Example
+1 SEX M
+1 RESI
+2 DATE ABT 1930
+2 PLAC Sampletown, Sample region, Exampleland
+2 SOUR @S000003@
+3 PAGE Household 1
+1 NOTE Fictional test person; birth and death details are intentionally unknown.
+0 @I000003@ INDI
+1 REFN P000003
+1 NAME Casey /Example/
+2 GIVN Casey
+2 SURN Example
+1 SEX F
+1 BIRT
+2 DATE 2 JUN 1928
+2 PLAC Sampletown, Sample region, Exampleland
+2 SOUR @S000002@
+3 PAGE Entry 2
+1 NOTE Fictional test person; not a real person.
+0 @F000001@ FAM
+1 REFN R000001
+1 HUSB @I000002@
+1 WIFE @I000001@
+1 MARR
+2 DATE ABT 1925
+2 PLAC Sampletown, Sample region, Exampleland
+2 SOUR @S000004@
+3 PAGE Entry 1
+1 CHIL @I000003@
+1 SOUR @S000003@
+2 PAGE Household 1
+1 NOTE The family and all cited records are fictional import-test data.
+0 @S000001@ SOUR
+1 REFN S000001
+1 TITL Fictional birth register entry for Ada Example
+1 AUTH Fictional sample archive
+1 PUBL Created only for software import testing.
+0 @S000002@ SOUR
+1 REFN S000002
+1 TITL Fictional birth register entry for Casey Example
+1 AUTH Fictional sample archive
+1 PUBL Created only for software import testing.
+0 @S000003@ SOUR
+1 REFN S000003
+1 TITL Fictional household entry listing the Example family
+1 AUTH Fictional sample archive
+1 PUBL Created only for software import testing.
+0 @S000004@ SOUR
+1 REFN S000004
+1 TITL Fictional marriage register entry for Ada and Bruno Example
+1 AUTH Fictional sample archive
+1 PUBL Created only for software import testing.
+0 TRLR

@@ -1,24 +1,26 @@
-# Contributor and AI assistant instructions
+# Repository instructions
 
-- Read the [project brief](Project%20Brief/Family_Origins_Project_Brief.md)
-  and this file before making project changes.
-- Work incrementally. Do not add agents, automation, or a database unless a
-  later task calls for them.
-- Never invent people, relationships, dates, places, or stories. Do not use
-  real family information in examples or tests.
-- Cite significant genealogical claims with stable source IDs. Keep facts,
-  hypotheses, source reliability, and research status distinct; record
-  uncertainty and conflicting evidence rather than resolving it by guesswork.
-- Treat information about living people and all original family documents as
-  private. Keep original records in the separate archive described in
-  `private-archive-README.md`; do not add private paths, URLs, or identifying
-  details to repository data.
-- AI may suggest research or edits but must not automatically merge people
-  or promote unverified claims. A person must review proposed changes.
-- Use blank values for unknown data. Follow the field definitions in
-  `data/README.md` and preserve original spellings separately from any
-  normalised form.
-- Before committing, inspect the complete diff and check that no private
-  material or secrets are included. `.gitignore` cannot replace this review.
-- At the end of a task, report what changed, how it was checked, and any
-  limitations or next steps.
+Read `Project Brief/Family_Origins_Project_Brief.md` and the relevant
+documentation before changing project data or workflow instructions.
+
+## Privacy and evidence
+
+- Keep original family documents, scans, photographs, recordings, and
+  sensitive information about living people outside this repository.
+- `.gitignore` is only a safeguard against accidental additions; it is not
+  approval to store private records here.
+- Use clearly fictional data for examples and tests. Never use real family
+  information in test fixtures.
+- Preserve source wording in a literal transcription. Keep interpretations,
+  translations, normalized values, and uncertainty separate.
+- Link extracted claims to a stable source ID and page, image, or line
+  reference when available. Do not invent missing details or citations.
+- Treat AI output as a proposal for human review. Do not merge people or
+  modify a confirmed family tree automatically.
+
+## Working style
+
+- Work one milestone at a time and prefer portable, plain-text formats.
+- Do not add dependencies or automation before the relevant milestone.
+- Do not overwrite original source files. Make changes only to project
+  outputs and explain uncertainty or limitations explicitly.

@@ -1,2 +1,4 @@
-relationship_id,person_1_id,person_2_id,relationship_type,start_date,end_date,research_status,notes
-R000001,P000001,P000002,parent-child,,,Possible,"Fictional open question supplied by the test fixture, not inferred from co-residence. S000002 records no kinship; do not treat this as established."
+relationship_id,person_1_id,person_2_id,relationship_type,start_date,end_date,research_status,notes,source_ids
+R000001,P000001,P000002,spouse,1925,,Possible,Fictional sample relationship; approximate date only.,S000004
+R000002,P000001,P000003,parent-child,,,Possible,Fictional sample relationship; supported only by fictional sample material.,S000003
+R000003,P000002,P000003,parent-child,,,Possible,Fictional sample relationship; supported only by fictional sample material.,S000003

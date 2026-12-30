@@ -1,85 +1,38 @@
-# Private archives and working copies
-/private-archive/
-/private_archive/
-/family-archive/
-/family_archive/
-/archive/
-/data/private/
-/data/raw/
-**/archive/
-**/private/
-**/raw/
-**/private-archive/
-**/private_archive/
-**/family-archive/
-**/family_archive/
-
-# Original records and media: retain outside Git, even if locally present
-*.ged
-*.gedcom
-*.pdf
-*.doc
-*.docx
-*.docm
-*.odt
-*.rtf
-*.xls
-*.xlsx
-*.ppt
-*.pptx
-*.jpg
-*.jpeg
-*.png
-*.tif
-*.tiff
-*.bmp
-*.heic
-*.webp
-*.gif
-*.wav
-*.mp3
-*.m4a
-*.flac
-*.ogg
-*.mp4
-*.mov
-*.avi
-*.3gp
-*.zip
-*.7z
-*.rar
-*.tar
-*.gz
-*.bz2
-*.xz
-*.eml
-*.msg
-*.vcf
-
-# Local configuration and credentials
+# Local secrets and configuration
 .env
 .env.*
 !.env.example
-.vscode/
-.idea/
 *.pem
 *.key
-*.p12
-*.pfx
-*.crt
-*.cer
-*.p8
-secrets.*
-credentials.*
 
-# Local databases and generated files
-*.db
+# Private genealogy exports and databases. Keep original records outside the
+# repository; only the reviewed fictional GEDCOM fixture is tracked.
+*.gramps
+*.gpkg
+*.gdz
 *.sqlite
 *.sqlite3
-__pycache__/
-*.py[cod]
+*.db
+*.ged
+*.gedcom
+!data/examples/family-sample.ged
+
+# Private data should remain outside the repository. These exclusions are
+# defense in depth for common accidental in-repository locations.
+/private/
+/private-archive/
+/data/private/
+/data/raw/
+/data/originals/
+/research/private/
+
+# Local tooling and generated files
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+node_modules/
+build/
+dist/
 .DS_Store
 Thumbs.db
-*.log

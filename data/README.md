@@ -1,101 +1,84 @@
-# Data templates and conventions
+# Data files
 
-The CSV files in `templates/` are blank starting points, not a dataset. Keep
-the files UTF-8 encoded with the header row unchanged. Do not enter private
-details about living people or paths to private records.
+## Templates and examples
 
-## General conventions
+`templates/` contains the CSV headers for the initial data model.
+`examples/` contains a fictional three-person family, its supporting
+fictional sources, and a GEDCOM file for import testing. The sample is not
+family research and must not be treated as evidence about real people.
 
-- Use stable IDs rather than names as identifiers: `P000001` for people,
-  `R000001` for relationships, `E000001` for events, `L000001` for locations,
-  and `S000001` for sources.
-- Leave unknown values blank. Do not guess or use a blank value to imply
-  that a fact was checked and found absent.
-- A blank means that the value is unknown or not recorded in the current
-  research; it does not mean that an event did not happen. Do not put
-  `unknown`, `N/A`, or a guessed value into a date or place field. Record a
-  meaningful limitation or uncertainty in `notes` or the event description.
-- Use `YYYY-MM-DD` for a complete date. In people and events, use the
-  available precision field for a date recorded only to the month or year.
-  For other fields without a precision column, leave an incomplete date
-  blank and preserve the source wording in notes.
-- Preserve original spellings. Record a normalised form separately only
-  when it is useful and the source form remains available.
-- For `research_status`, use `Verified`, `Probable`, `Possible`, `Disputed`,
-  or `Rejected`, and explain the status in notes. A status is not a numeric
-  probability.
-- Use semicolons to separate multiple IDs in `source_ids`. Each ID must
-  identify a row in the sources template when one is available.
-- Do not store private document locations, private URLs, credentials, or
-  unnecessary personal details in these files.
-- The rows in `examples/` are invented test data, not family history or
-  evidence. Never copy them into a real family tree as facts.
+Use the stable IDs in the CSV files to link records. Names are descriptive
+fields, never identifiers. IDs are unique within their record type:
 
-## Template fields
+| Record | ID format | Foreign-key fields |
+| --- | --- | --- |
+| Person | `P000001` | `birth_place_id`, `death_place_id` |
+| Relationship | `R000001` | `person_1_id`, `person_2_id`, `source_ids` |
+| Event | `E000001` | `person_id`, `location_id`, `source_ids` |
+| Location | `L000001` | — |
+| Source | `S000001` | — |
 
-### `people.csv`
+`source_ids` is a semicolon-separated list of source IDs. It is included on
+relationships as well as events so that evidence for a relationship can be
+identified directly.
 
-- `person_id`: stable person ID.
-- `primary_name`, `given_names`, `surname`: recorded name forms.
-- `name_variants`: other spellings or forms, separated by semicolons.
-- `sex_or_recorded_gender`: only as stated by an identifiable source.
-- `birth_date`, `death_date`: dates as known; see date conventions.
-- `birth_date_precision`, `death_date_precision`: `day`, `month`, or `year`
-  when applicable.
-- `birth_place_id`, `death_place_id`: IDs from `locations.csv`.
-- `notes`: concise, non-sensitive qualifications or context.
-- `research_status`: status of the person record, with its reason in notes.
-- `created_at`, `updated_at`: dates the project record was created or
-  updated, in `YYYY-MM-DD` form.
+The birth and death fields on a person are summary values. Record a
+corresponding event when the fact is known, and attach its supporting source
+IDs to that event.
 
-### `relationships.csv`
+## Missing and uncertain values
 
-- `relationship_id`: stable relationship ID.
-- `person_1_id`, `person_2_id`: IDs from `people.csv`.
-- `relationship_type`: e.g. `parent-child`, `spouse`, or `partner`; do not
-  imply a biological relationship unless evidence supports it.
-- `start_date`, `end_date`: complete dates when known; preserve partial or
-  uncertain source wording in `notes`.
-- `research_status`: status of the relationship, explained in `notes`.
-- `notes`: relationship context, uncertainty, or limitations.
+- Leave a field empty when the value is unknown or has not been recorded.
+  Do not use guessed values, `N/A`, or a person's name in place of an ID.
+- Enter dates in ISO format (`YYYY-MM-DD`) when the full date is known.
+  For partial dates, use the known part (for example, `1900`) and describe
+  its precision in `date_precision` or the corresponding `*_date_precision`
+  field.
+- Use `date_precision` values `exact`, `year`, `month`, `circa`, `before`,
+  `after`, or `range`. Leave it blank if the date is blank. A range is
+  written as `start/end` in the date field.
+- Use `research_status` values `Verified`, `Probable`, `Possible`,
+  `Disputed`, or `Rejected`, as defined in the project brief. Add a note
+  explaining uncertainty, conflicts, or why a claim is not yet verified.
+- Preserve uncertain original readings in `notes` (for example,
+  `[uncertain: ...]`); do not silently normalise them into a fact.
 
-### `events.csv`
+## Importing the example into Gramps
 
-- `event_id`: stable event ID.
-- `person_id`: ID from `people.csv`.
-- `event_type`: e.g. birth, baptism, marriage, residence, migration, or death.
-- `event_date`: date as supported by evidence.
-- `date_precision`: `day`, `month`, or `year` when applicable.
-- `location_id`: ID from `locations.csv`.
-- `description`: concise event detail.
-- `source_ids`: one or more IDs from `sources.csv`, separated by semicolons.
-- `research_status`: status of this event, explained in `description` or
-  notes recorded with the research.
+The CSV files are the project's working data model. The companion
+`examples/family-sample.ged` is a GEDCOM 5.5.1 transfer fixture, not a
+round-trip replacement for the CSVs. GEDCOM does not preserve every project
+field (including the research-status vocabulary and all project IDs).
 
-### `locations.csv`
+1. Use a new, empty test tree in Gramps Desktop, or a disposable tree in a
+   running Gramps Web installation.
+2. Import `examples/family-sample.ged` using Gramps' GEDCOM import.
+   Gramps Web lists `.ged` as a supported format; its frontend requires the
+   separate Gramps Web API and an account permitted to import.
+3. Review the import preview/report and confirm the three people, their
+   family, two birth events, a marriage, a residence, and four source
+   records. Do not import the fixture into a real family tree.
 
-- `location_id`: stable location ID.
-- `place_name`: name as written in the relevant source.
-- `historical_name`, `modern_name`: historical and modern forms, when known.
-- `country`, `region`: geographical context; distinguish historical from
-  present-day jurisdictions in notes where needed.
-- `latitude`, `longitude`: coordinates only when reliably identified.
-- `valid_from`, `valid_to`: complete dates relevant to a historical name or
-  boundary, when known.
-- `notes`: name variants, boundary changes, or identification uncertainty.
+The Gramps Web source clone is frontend code only; it is not a running
+instance or the API needed to perform an import from this workspace.
 
-### `sources.csv`
+## Manual import check
 
-- `source_id`: stable source ID.
-- `source_type`: e.g. civil record, parish register, census, photograph, or
-  family recollection.
-- `title_or_description`: identifying description without sensitive detail.
-- `creator_or_archive`, `collection`, `reference_number`: source provenance.
-- `record_date`: date of the record, if known.
-- `repository_or_url`: public repository or public URL only.
-- `access_date`: date accessed, in `YYYY-MM-DD` form.
-- `original_file_reference`: non-sensitive source ID or safe label only, not
-  a private file path.
-- `page_or_image_reference`: page, image, or item locator, if applicable.
-- `transcription_status`: e.g. `not started`, `in progress`, or `reviewed`.
-- `reliability_notes`: what the source can and cannot establish.
+The fictional GEDCOM was imported into a separate `Milestone 2 Test` tree in
+Gramps Desktop 6.0.8 on 2026-12-30. User-provided screenshots show 3 people,
+their family relationships, 4 events (two births, a marriage, and a
+residence), and 4 source records. The visible dates, place, and fictional
+source labels match the fixture.
+
+A citation-list screenshot also shows five citation records with page labels
+matching the fixture: `Entry 1` twice, `Entry 2` once, and `Household 1`
+twice. This confirms the expected citation records and locators are present.
+An event-detail screenshot confirms the Ada birth event is linked to the
+fictional Ada birth-register source at `Entry 1`. The screenshots do not
+confirm the remaining citation-to-event/family links: Casey's birth
+(`Entry 2`), the marriage (`Entry 1`), and Bruno's residence and family
+relationship (`Household 1`).
+
+Gramps assigned its own internal record IDs. The CSV files remain the
+project's canonical data; the GEDCOM fixture is an import test, not a
+round-trip backup of every project field.

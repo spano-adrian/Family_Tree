@@ -1,3 +1,4 @@
 person_id,primary_name,given_names,surname,name_variants,sex_or_recorded_gender,birth_date,birth_date_precision,birth_place_id,death_date,death_date_precision,death_place_id,notes,research_status,created_at,updated_at
-P000001,Avery Demo,Avery,Demo,,,1880,year,L000001,,,,Fictional test record; year-only date is described by synthetic source S000001.,Possible,2026-12-30,2026-12-30
-P000002,Rory Demo,Rory,Demo,,,,,,,,,Birth date and place are not recorded in synthetic source S000002; blank does not mean no birth occurred.,Possible,2026-12-30,2026-12-30
+P000001,Ada Example,Ada,Example,,F,1900-03-12,exact,L000001,,,,Fictional sample person; no real person or family is represented.,Possible,,
+P000002,Bruno Example,Bruno,Example,,M,,,,,,,Birth and death details intentionally left unknown in this sample.,Possible,,
+P000003,Casey Example,Casey,Example,,F,1928-06-02,exact,L000001,,,,Fictional sample person; no real person or family is represented.,Possible,,
