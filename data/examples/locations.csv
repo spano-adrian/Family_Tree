@@ -1,0 +1,2 @@
+location_id,place_name,historical_name,modern_name,country,region,latitude,longitude,valid_from,valid_to,notes
+L000001,Sampleton,,,Fictionland,Example Region,,,,,Invented place for test data; not a real location.

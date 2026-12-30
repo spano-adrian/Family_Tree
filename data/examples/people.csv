@@ -1,0 +1,3 @@
+person_id,primary_name,given_names,surname,name_variants,sex_or_recorded_gender,birth_date,birth_date_precision,birth_place_id,death_date,death_date_precision,death_place_id,notes,research_status,created_at,updated_at
+P000001,Avery Demo,Avery,Demo,,,1880,year,L000001,,,,Fictional test record; year-only date is described by synthetic source S000001.,Possible,2026-12-30,2026-12-30
+P000002,Rory Demo,Rory,Demo,,,,,,,,,Birth date and place are not recorded in synthetic source S000002; blank does not mean no birth occurred.,Possible,2026-12-30,2026-12-30
