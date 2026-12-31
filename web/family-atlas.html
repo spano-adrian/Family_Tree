@@ -306,16 +306,15 @@
     .drawer-heading .icon-button { align-self: flex-start; }
     .drawer-section { margin-top: 1.75rem; }
     .drawer-section h3 { margin-bottom: 0.4rem; }
-    .section-caption { margin-bottom: 0.4rem; color: var(--muted); font-size: var(--text-sm); }
     .facts { display: grid; gap: 0.5rem; margin: 0.25rem 0 1.25rem; }
-    .fact { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; }
+    .fact { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: 0.75rem; }
     .fact dt { color: var(--muted); }
     .fact dd { margin: 0; overflow-wrap: anywhere; }
     .fact-place { display: block; }
-    .relative { padding: 0.45rem 0; }
-    .relative-main { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .relative .citations, .relative-notes { margin-left: 3.25rem; }
-    .relative-notes { margin-bottom: 0; color: var(--muted); font-size: var(--text-sm); }
+    .drawer-sources { margin-bottom: 0.25rem; font-weight: 400; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+    .drawer-family > summary { width: fit-content; padding: 0.4rem 0; }
+    .drawer-family > summary h3 { display: inline; }
+    .relative-list { display: grid; gap: 0.6rem; padding: 0.5rem 0; }
 
     /* Person search */
     .search-dialog {
@@ -414,6 +413,36 @@
     .tree-card.status-other { outline: 1px dashed var(--rule); outline-offset: -1px; }
     .tree-card[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
     .tree-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .branch-toggle, .children-toggle {
+      position: absolute; display: flex; align-items: center; justify-content: center; padding: 0;
+      border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+    }
+    .branch-toggle { width: 1.75rem; height: 1.75rem; border-radius: 50%; }
+    .branch-toggle::before { position: absolute; inset: -0.5rem -0.1rem -0.5rem -0.6rem; content: ""; }
+    [data-orientation="portrait"] .branch-toggle::before { inset: -0.6rem -0.5rem -0.1rem; }
+    .children-toggle {
+      gap: 0.15rem; height: 1.5rem; padding: 0 0.35rem 0 0.5rem; border-color: transparent;
+      border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 55%, transparent);
+      font-size: var(--text-xs); line-height: 1; white-space: nowrap;
+    }
+    /* Narrow cards lift their text so the button never covers it. */
+    .tree-card.compact-children { padding-bottom: 1.15rem; }
+    .children-toggle.compact { height: 1.25rem; }
+    .children-toggle::before { position: absolute; inset: -0.35rem -0.4rem -0.45rem; content: ""; }
+    .branch-toggle svg, .children-toggle svg {
+      width: 1rem; height: 1rem; fill: none; stroke: currentColor;
+      stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .children-toggle[aria-expanded="true"] { background: var(--ink); color: var(--page); }
+    .children-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .children-menu {
+      position: absolute; z-index: 2; top: 0; left: 0; width: min(18rem, calc(100% - 1rem));
+      max-height: min(20rem, calc(100% - 1rem)); overflow: auto; overscroll-behavior: contain;
+      padding: 0.75rem 1rem; border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+      box-shadow: var(--elevation-2);
+    }
+    .children-menu h2 { margin: 0 0 0.35rem; font: 600 var(--text-sm)/1.4 var(--body-font); color: var(--muted); }
+    .children-menu .person-card { width: 100%; padding: 0.3rem 0; }
     .chart-toolbar { position: absolute; z-index: 1; right: calc(0.75rem + var(--drawer-inset, 0px)); bottom: 0.75rem; }
     .chart-zoom {
       display: flex; align-items: center; border: 1px solid var(--rule);
@@ -607,7 +636,7 @@
       .button-plain:hover { background: var(--surface-muted); }
       .button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
       .search-trigger:hover, .quiet-select:hover { background: color-mix(in srgb, var(--surface-muted) 80%, var(--line-strong)); }
-      .icon-button:hover, .zoom-button:hover:not(:disabled) { background: color-mix(in srgb, var(--surface-muted) 80%, var(--line-strong)); }
+      .icon-button:hover, .zoom-button:hover:not(:disabled), .branch-toggle:hover, .children-toggle:not([aria-expanded="true"]):hover { background: color-mix(in srgb, var(--surface-muted) 80%, var(--line-strong)); }
       .control-button:not([aria-pressed="true"]):hover { background: var(--surface-muted); }
       .person-link:hover, .person-card:hover .person-card-name, .recent-focus-button:hover {
         text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em;
@@ -752,6 +781,7 @@
       <div class="tree-chart-region">
         <div id="tree-chart" role="region" aria-label="Family tree chart. Use the arrow keys to pan and plus or minus to zoom." tabindex="0"></div>
         <div id="fan-chart-tooltip" class="fan-tooltip" role="tooltip" hidden></div>
+        <div id="children-menu" class="children-menu" role="region" aria-labelledby="children-menu-title" hidden></div>
         <div class="chart-toolbar">
           <div class="chart-zoom" role="group" aria-label="Chart view controls">
             <button id="chart-zoom-out" class="zoom-button" type="button" aria-label="Zoom out">
@@ -794,7 +824,7 @@
       </details>
       <details class="tree-note">
         <summary>About these relationships</summary>
-        <p>Follow recorded parent-child links. Unknown ancestors are left open; the chart never creates placeholder people. Family connections are shown as recorded. Biological, adoptive, and legal relationships are not inferred, and parent roles are not assumed from gender.</p>
+        <p>Use the round arrow beside a person to show or hide their ancestors, and the children button to list their children. Follow recorded parent-child links. Unknown ancestors are left open; the chart never creates placeholder people. Family connections are shown as recorded. Biological, adoptive, and legal relationships are not inferred, and parent roles are not assumed from gender.</p>
       </details>
     </section>
 
@@ -926,6 +956,9 @@
         orientation: "landscape",
         selectedPersonId: null,
         treeRoot: null,
+        // Branches opened or closed by hand; anyone else follows the generations menu.
+        branchOpen: new Map(),
+        branchRootId: null,
         recentFocusIds: [],
         detailsOpener: null,
         restoreFocusAfterDetailsClose: true,
@@ -1035,11 +1068,6 @@
         return card;
       }
 
-      function addPrecision(parent, precision) {
-        if (!precision) return;
-        parent.append(element("span", "precision", precision));
-      }
-
       function addSafeUrl(parent, source, label) {
         if (source.url) {
           const link = element("a", "", label || source.url);
@@ -1110,7 +1138,10 @@
           if (button.dataset.viewTarget === viewId) button.setAttribute("aria-current", "page");
           else button.removeAttribute("aria-current");
         }
-        if (viewId !== "tree-view") closePersonDetails(false);
+        if (viewId !== "tree-view") {
+          closePersonDetails(false);
+          closeChildrenMenu();
+        }
         if (changed) window.scrollTo(0, 0);
       }
 
@@ -1334,8 +1365,12 @@
         const nextAncestry = new Set(ancestry);
         nextAncestry.add(personId);
         const node = {person, generation, relationship: null, children: [], cycle: false, span: 1};
-        if (nextAncestry.size >= generations) return node;
-        for (const edge of parentEdges(personId)) {
+        const edges = parentEdges(personId);
+        node.hasParents = edges.some(edge => !nextAncestry.has(edge.person1Id));
+        const byHand = state.chart === "pedigree" && generation ? state.branchOpen.get(personId) : undefined;
+        node.open = byHand ?? nextAncestry.size < generations;
+        if (!node.open) return node;
+        for (const edge of edges) {
           if (nextAncestry.has(edge.person1Id)) {
             node.cycle = true;
             continue;
@@ -1440,6 +1475,7 @@
           }
         }
         updateChartZoom();
+        placeChildrenMenu();
       }
 
       const chartZoom = window.d3.zoom()
@@ -1530,19 +1566,27 @@
           .find(node => node.dataset.personId === personId);
       }
 
-      // Pan only as far as needed to bring a person clear of the edges and the drawer.
+      // Pan only as far as needed to bring people clear of the edges and the drawer.
       function revealPerson(personId, animate = true) {
-        const node = chartNode(personId);
-        if (!node || !chartStage) return;
+        revealPeople([personId], animate);
+      }
+
+      function revealPeople(personIds, animate = true) {
+        const boxes = personIds.map(chartNode).filter(Boolean)
+          .map(node => (node.querySelector(".fan-shape") || node).getBoundingClientRect());
+        if (!boxes.length || !chartStage) return;
         const insets = chartInsets();
         const view = byId("tree-chart").getBoundingClientRect();
-        const box = (node.querySelector(".fan-shape") || node).getBoundingClientRect();
+        const box = {
+          left: Math.min(...boxes.map(item => item.left)), right: Math.max(...boxes.map(item => item.right)),
+          top: Math.min(...boxes.map(item => item.top)), bottom: Math.max(...boxes.map(item => item.bottom)),
+        };
         const shift = (low, high, start, end) => {
           if (high - low > end - start) return (start + end - low - high) / 2;
           return low < start ? start - low : high > end ? end - high : 0;
         };
-        const dx = shift(box.left, box.right, view.left + 12, view.right - insets.right - 12);
-        const dy = shift(box.top, box.bottom, view.top + insets.top + 12, view.bottom - insets.bottom - 12);
+        const dx = shift(box.left, box.right, view.left + 24, view.right - insets.right - 12);
+        const dy = shift(box.top, box.bottom, view.top + insets.top + 24, view.bottom - insets.bottom - 12);
         const {x, y, k} = chartTransform();
         moveChart(window.d3.zoomIdentity.translate(x + dx, y + dy).scale(k), animate);
       }
@@ -1577,8 +1621,8 @@
           event.preventDefault();
         });
         container.addEventListener("focusin", event => {
-          const node = event.target.closest("[data-person-id]");
-          if (node && node.matches(":focus-visible")) revealPerson(node.dataset.personId, false);
+          const node = event.target.closest("[data-person-id], [data-card-id]");
+          if (node && node.matches(":focus-visible")) revealPerson(node.dataset.personId || node.dataset.cardId, false);
         });
         // Browsers may still scroll a clipped box to reach a focused card.
         container.addEventListener("scroll", () => container.scrollTo(0, 0));
@@ -1671,6 +1715,121 @@
         return card;
       }
 
+      function createChevron(direction) {
+        const paths = {left: "M15 5l-7 7 7 7", right: "M9 5l7 7-7 7", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7"};
+        const icon = svgElement("svg", {viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false"});
+        icon.append(svgElement("path", {d: paths[direction]}));
+        return icon;
+      }
+
+      // The arrow points the way the branch will move: towards older generations to open it.
+      function createBranchToggle(node, landscape) {
+        const button = element("button", "branch-toggle");
+        button.type = "button";
+        button.dataset.cardId = node.person.id;
+        button.setAttribute("aria-expanded", String(node.open));
+        const label = `${node.open ? "Hide" : "Show"} ancestors of ${node.person.name}`;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        button.append(createChevron(landscape ? (node.open ? "right" : "left") : (node.open ? "down" : "up")));
+        button.addEventListener("click", () => toggleBranch(node));
+        return button;
+      }
+
+      function toggleBranch(node) {
+        const {person, open} = node;
+        const before = chartNode(person.id).getBoundingClientRect();
+        const {k} = chartTransform();
+        state.branchOpen.set(person.id, !open);
+        buildTreeRoot();
+        drawChart();
+        // Keep the chosen card where it was, then bring newly shown parents into view.
+        chartSelection().call(chartZoom.transform, constrainChart(window.d3.zoomIdentity.scale(k)));
+        const card = chartNode(person.id);
+        const after = card.getBoundingClientRect();
+        const {x, y} = chartTransform();
+        moveChart(window.d3.zoomIdentity.translate(x + before.left - after.left, y + before.top - after.top).scale(k), false);
+        const parentIds = open ? [] : parentEdges(person.id).map(edge => edge.person1Id);
+        revealPeople([...parentIds, person.id]);
+        const toggle = [...byId("tree-chart").querySelectorAll(".branch-toggle")]
+          .find(button => button.dataset.cardId === person.id);
+        if (toggle) toggle.focus({preventScroll: true});
+        byId("announcer").textContent = `Ancestors of ${person.name} ${open ? "hidden" : "shown"}.`;
+      }
+
+      function childrenOf(personId) {
+        const ids = new Set(relationships
+          .filter(link => link.type === "parent-child" && link.person1Id === personId)
+          .map(link => link.person2Id));
+        return [...ids].map(id => peopleById.get(id)).filter(Boolean).sort((a, b) =>
+          String(a.birthDate || "9999").localeCompare(String(b.birthDate || "9999")));
+      }
+
+      function createChildrenToggle(person, children, roomy) {
+        const button = element("button", "children-toggle");
+        button.type = "button";
+        button.dataset.cardId = person.id;
+        const count = `${children.length} ${children.length === 1 ? "child" : "children"}`;
+        button.append(element("span", "", roomy ? count : String(children.length)), createChevron("down"));
+        button.title = `${person.name}: ${count}`;
+        button.setAttribute("aria-label", `${count} of ${person.name}`);
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-controls", "children-menu");
+        button.addEventListener("click", () => {
+          if (childrenOpener === button) closeChildrenMenu();
+          else openChildrenMenu(button, person, children);
+        });
+        return button;
+      }
+
+      let childrenOpener = null;
+
+      function openChildrenMenu(button, person, children) {
+        closeChildrenMenu();
+        childrenOpener = button;
+        button.setAttribute("aria-expanded", "true");
+        const menu = byId("children-menu");
+        const title = element("h2", "", `Children of ${person.name}`);
+        title.id = "children-menu-title";
+        menu.replaceChildren(title, ...children.map(child => {
+          const card = createPersonCard(child);
+          card.addEventListener("click", () => {
+            const opener = childrenOpener;
+            closeChildrenMenu();
+            showPersonDetails(child.id, opener);
+          });
+          return card;
+        }));
+        menu.hidden = false;
+        menu.scrollTop = 0;
+        placeChildrenMenu();
+        menu.querySelector("button").focus({preventScroll: true});
+      }
+
+      function closeChildrenMenu(restoreFocus = false) {
+        if (!childrenOpener) return;
+        const opener = childrenOpener;
+        childrenOpener = null;
+        opener.setAttribute("aria-expanded", "false");
+        byId("children-menu").hidden = true;
+        if (restoreFocus && opener.isConnected) opener.focus({preventScroll: true});
+      }
+
+      // The list sits outside the zoomed layer, so it stays readable at any zoom.
+      function placeChildrenMenu() {
+        const card = childrenOpener && chartNode(childrenOpener.dataset.cardId);
+        if (!card) return;
+        const menu = byId("children-menu");
+        const view = byId("tree-chart").getBoundingClientRect();
+        const box = card.getBoundingClientRect();
+        const clamp = (value, most) => Math.max(8, Math.min(value, most - 8));
+        const below = box.bottom - view.top + 4;
+        const top = below + menu.offsetHeight + 8 <= view.height
+          ? below : box.top - view.top - menu.offsetHeight - 4;
+        menu.style.left = `${clamp(box.left - view.left, view.width - chartInsets().right - menu.offsetWidth)}px`;
+        menu.style.top = `${clamp(top, view.height - menu.offsetHeight)}px`;
+      }
+
       function chartLabel(node) {
         const {person, relationship} = node;
         const count = person.citations.length;
@@ -1748,7 +1907,29 @@
             width: `${size}px`, height: `${cardHeight}px`,
           });
           layer.append(card);
+          const left = point.x - size / 2;
+          const top = point.y - cardHeight / 2;
+          // The centre person's parents always show, so only ancestors get an arrow.
+          if (node.generation && node.hasParents) {
+            const toggle = createBranchToggle(node, landscape);
+            toggle.style.left = `${landscape ? left - 20 : point.x - 14}px`;
+            toggle.style.top = `${landscape ? point.y - 14 : top - 20}px`;
+            layer.append(toggle);
+          }
+          const children = childrenOf(node.person.id);
+          if (children.length) {
+            const toggle = createChildrenToggle(node.person, children, size >= 280);
+            const compact = size < 280;
+            card.classList.toggle("compact-children", compact);
+            toggle.classList.toggle("compact", compact);
+            toggle.style.right = `${width - left - size + 6}px`;
+            toggle.style.top = `${top + cardHeight - (compact ? 23 : 30)}px`;
+            layer.append(toggle);
+          }
         }
+        // Children buttons are placed from the right edge, so the layer needs its size.
+        layer.style.width = `${width}px`;
+        layer.style.height = `${height}px`;
         const bands = [];
         for (let generation = deepest; generation >= 0; generation -= 1) {
           const people = nodes.filter(node => node.generation === generation).map(node => node.person);
@@ -1793,20 +1974,35 @@
         return prefix + year;
       }
 
+      // Full dates read as words: "6 January 1964", "August 1904", "about 1870".
+      function displayDate(value, precision) {
+        const match = String(value || "").match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
+        if (!match) return value || "";
+        const [, year, month, day] = match;
+        const options = {year: "numeric", timeZone: "UTC"};
+        if (month) options.month = "long";
+        if (day) options.day = "numeric";
+        const text = month
+          ? new Date(Date.UTC(Number(year), Number(month) - 1, Number(day || 1))).toLocaleDateString("en-GB", options)
+          : year;
+        return ({circa: "about ", before: "before ", after: "after "}[precision] || "") + text;
+      }
+
       function vitalLine(person) {
         const birth = shortDate(person.birthDate, person.birthPrecision);
-        const death = shortDate(person.deathDate, person.deathPrecision);
+        const death = shortDate(person.deathDate, person.deathPrecision) || (person.deceased ? "Deceased" : "");
         if (birth && death) return `${birth} – ${death}`;
         if (birth) return `b. ${birth}`;
+        if (death === "Deceased") return death;
         return death ? `d. ${death}` : "Dates not recorded";
       }
 
       function vitalSentence(person) {
-        const part = (label, date, precision) => date
-          ? [`${label} ${date}${precision ? ` (${precision})` : ""}`] : [];
+        const part = (label, date, precision) => date ? [`${label} ${displayDate(date, precision)}`] : [];
         return [
           ...part("Birth", person.birthDate, person.birthPrecision),
           ...part("Death", person.deathDate, person.deathPrecision),
+          ...(person.deceased && !person.deathDate ? ["Deceased"] : []),
         ].join(". ") || "Dates not recorded";
       }
 
@@ -1899,8 +2095,8 @@
         const {person} = node;
         fanTooltip.replaceChildren();
         fanTooltip.append(element("h3", "", person.name));
-        const birth = [person.birthDate, person.birthPrecision, person.birthPlace].filter(Boolean).join(" · ");
-        const death = [person.deathDate, person.deathPrecision, person.deathPlace].filter(Boolean).join(" · ");
+        const birth = [displayDate(person.birthDate, person.birthPrecision), person.birthPlace].filter(Boolean).join(" · ");
+        const death = [displayDate(person.deathDate, person.deathPrecision) || (person.deceased && "Deceased"), person.deathPlace].filter(Boolean).join(" · ");
         if (birth) fanTooltip.append(element("p", "", `Birth: ${birth}`));
         if (death) fanTooltip.append(element("p", "", `Death: ${death}`));
         if (!birth && !death) fanTooltip.append(element("p", "", "Dates and places are not recorded."));
@@ -2164,55 +2360,78 @@
         return relationLabel(relation, personId);
       }
 
-      function relationDates(relation) {
-        if (relation.startDate && relation.endDate) return `${relation.startDate} to ${relation.endDate}`;
-        if (relation.startDate) return `from ${relation.startDate}`;
-        return relation.endDate ? `until ${relation.endDate}` : "";
-      }
-
       function renderRelatives(personId) {
         const list = element("div", "relative-list");
         const order = ["Parent", "Spouse / partner", "Sibling", "Child"];
-        const rank = relation => {
-          const index = order.indexOf(relativeRole(relation, personId));
-          return index < 0 ? order.length : index;
-        };
-        const linked = profileRelationships(personId).sort((a, b) => rank(a) - rank(b));
-        if (!linked.length) {
-          list.append(element("p", "empty-state", "No family relationships are recorded for this person in this report."));
+        const rows = profileRelationships(personId).map(relation => ({
+          role: relativeRole(relation, personId),
+          person: peopleById.get(relation.person1Id === personId ? relation.person2Id : relation.person1Id),
+        }));
+        const rank = role => (order.indexOf(role) + order.length + 1) % (order.length + 1);
+        rows.sort((a, b) => rank(a.role) - rank(b.role)
+          || String(a.person.birthDate || "9999").localeCompare(String(b.person.birthDate || "9999")));
+        for (const {role, person} of rows) {
+          const card = createPersonCard(person, `${role} · ${vitalLine(person)}`);
+          card.addEventListener("click", () => showPersonDetails(person.id, state.detailsOpener));
+          list.append(card);
         }
-        for (const relation of linked) {
-          const otherId = relation.person1Id === personId ? relation.person2Id : relation.person1Id;
-          const row = element("article", "relative");
-          const main = element("div", "relative-main");
-          const detail = [relativeRole(relation, personId), relationDates(relation)].filter(Boolean).join(", ");
-          const card = createPersonCard(peopleById.get(otherId), detail);
-          card.addEventListener("click", () => openProfile(otherId));
-          main.append(card);
-          addStatus(main, relation.status);
-          row.append(main);
-          if (relation.notes) row.append(element("p", "relative-notes", relation.notes));
-          row.append(renderCitations(relation.citations));
-          list.append(row);
-        }
-        return list;
+        return {list, count: rows.length};
       }
+
+      function addFact(facts, label, lines) {
+        const row = element("div", "fact");
+        const value = element("dd");
+        for (const line of lines.filter(Boolean)) value.append(element("span", "fact-place", line));
+        row.append(element("dt", "", label), value);
+        facts.append(row);
+      }
+
+      const vitalEvents = [["Christening", /bapti|christen/i], ["Burial", /buri|cremat/i]];
 
       function renderFacts(person) {
         const facts = element("dl", "facts");
-        for (const [label, date, precision, place] of [
-          ["Born", person.birthDate, person.birthPrecision, person.birthPlace],
-          ["Died", person.deathDate, person.deathPrecision, person.deathPlace],
-        ]) {
-          const row = element("div", "fact");
-          row.append(element("dt", "", label));
-          const value = element("dd", "", date || "Not recorded");
-          if (date) addPrecision(value, precision);
-          if (place) value.append(element("span", "fact-place", place));
-          row.append(value);
-          facts.append(row);
-        }
+        const addRecorded = ([label, pattern]) => {
+          for (const event of events) {
+            if (event.personId !== person.id || !pattern.test(event.type)) continue;
+            const date = displayDate(event.date, event.datePrecision);
+            addFact(facts, label, [date && event.status === "Disputed" ? `${date} (disputed)` : date, event.place]);
+          }
+        };
+        addFact(facts, "Birth", [displayDate(person.birthDate, person.birthPrecision) || "Not recorded", person.birthPlace]);
+        addRecorded(vitalEvents[0]);
+        const death = displayDate(person.deathDate, person.deathPrecision);
+        if (death || person.deathPlace || person.deceased) addFact(facts, "Death", [death || "Deceased", person.deathPlace]);
+        addRecorded(vitalEvents[1]);
         return facts;
+      }
+
+      // A marriage is stored once per couple, so read it from the relationship for both partners.
+      function lifeEvents(person) {
+        const isMarriage = event => /marri|wedding/i.test(event.type);
+        const marriages = profileRelationships(person.id)
+          .filter(relation => relation.type === "spouse" && relation.startDate)
+          .map(relation => {
+            const partnerId = relation.person1Id === person.id ? relation.person2Id : relation.person1Id;
+            const record = events.find(event => isMarriage(event) && event.date === relation.startDate
+              && [person.id, partnerId].includes(event.personId));
+            return {
+              label: "Marriage", sort: relation.startDate,
+              lines: [
+                displayDate(relation.startDate, record && record.datePrecision),
+                peopleById.get(partnerId).name, record && record.place,
+              ],
+            };
+          });
+        const dates = new Set(marriages.map(item => item.sort));
+        const others = events.filter(event => event.personId === person.id
+            && !/^(birth|death)$/i.test(event.type)
+            && !vitalEvents.some(([, pattern]) => pattern.test(event.type))
+            && !(isMarriage(event) && dates.has(event.date)))
+          .map(event => ({
+            label: titleCase(event.type), sort: event.date || "9999",
+            lines: [displayDate(event.date, event.datePrecision) || "Date not recorded", event.place],
+          }));
+        return [...marriages, ...others].sort((a, b) => a.sort.localeCompare(b.sort));
       }
 
       function renderFocusDetails(person) {
@@ -2237,7 +2456,7 @@
         closeButton.append(closeIcon);
         closeButton.addEventListener("click", () => closePersonDetails());
         heading.append(createAvatar(person, true), headingText, closeButton);
-        holder.append(heading, renderFacts(person));
+        holder.append(heading);
 
         const profileButton = element("button", "button", "Open full profile");
         profileButton.type = "button";
@@ -2259,14 +2478,36 @@
         }
         holder.append(actions);
 
-        const relatives = element("section", "drawer-section");
-        relatives.append(element("h3", "", "Family"));
-        relatives.append(element("p", "section-caption", "Includes relatives not shown in the chart. Each status describes the relationship, not the person."));
-        relatives.append(renderRelatives(person.id));
-        const evidence = element("section", "drawer-section");
-        evidence.append(element("h3", "", "Sources"));
-        evidence.append(renderCitations(person.citations, true));
-        holder.append(relatives, evidence);
+        const citationCount = person.citations.length;
+        if (citationCount) {
+          const sourcesLink = element("button", "person-link drawer-sources", `Sources (${citationCount})`);
+          sourcesLink.type = "button";
+          sourcesLink.addEventListener("click", () => {
+            closePersonDetails(false);
+            openProfile(person.id);
+            byId("profile-sources").scrollIntoView({block: "start"});
+          });
+          holder.append(sourcesLink);
+        }
+        const vitals = element("section", "drawer-section");
+        vitals.append(element("h3", "", "Vitals"), renderFacts(person));
+        holder.append(vitals);
+        const life = lifeEvents(person);
+        if (life.length) {
+          const section = element("section", "drawer-section");
+          const facts = element("dl", "facts");
+          for (const item of life) addFact(facts, item.label, item.lines);
+          section.append(element("h3", "", `Events (${life.length})`), facts);
+          holder.append(section);
+        }
+        const relatives = renderRelatives(person.id);
+        if (relatives.count) {
+          const family = element("details", "drawer-section drawer-family");
+          const summary = element("summary");
+          summary.append(element("h3", "", `Family (${relatives.count})`));
+          family.append(summary, relatives.list);
+          holder.append(family);
+        }
       }
 
       // On phones the sheet follows the finger from its heading and can be flicked away.
@@ -2314,6 +2555,10 @@
 
       function drawChart() {
         hideFanTooltip();
+        closeChildrenMenu();
+        // This draw already uses the current size, so the resize observer need not repeat it.
+        const container = byId("tree-chart");
+        chartSize = `${container.clientWidth}x${container.clientHeight}`;
         const root = state.treeRoot;
         if (!root) {
           showChartMessage("No people are included in this report yet. A family member can add a researched record and refresh it.");
@@ -2338,33 +2583,39 @@
       function renderTree() {
         const person = peopleById.get(state.treePersonId);
         state.selectedPersonId = person ? person.id : null;
+        if (state.branchRootId !== state.treePersonId) state.branchOpen.clear();
+        state.branchRootId = state.treePersonId;
+        byId("tree-focus-label").textContent = person ? person.name : "Family tree";
+        byId("orientation-controls").hidden = state.chart === "fan";
+        byId("year-strip").hidden = !person;
+        renderFocusDetails(person);
+        buildTreeRoot();
+        drawChart();
+      }
+
+      function buildTreeRoot() {
+        const person = peopleById.get(state.treePersonId);
         state.treeRoot = person
           ? buildAncestorTree(person.id, Number(byId("tree-generations").value))
           : null;
-        byId("tree-focus-label").textContent = person ? person.name : "Family tree";
-        byId("orientation-controls").hidden = state.chart === "fan";
         byId("chart-mode-note").hidden = true;
-        byId("year-strip").hidden = !person;
-        renderFocusDetails(person);
-        if (person) {
-          const seen = new Set();
-          let repeated = false;
-          let cycle = false;
-          walkTree(state.treeRoot, node => {
-            repeated ||= seen.has(node.person.id);
-            cycle ||= node.cycle;
-            seen.add(node.person.id);
-          });
-          assignChartBranches(state.treeRoot);
-          renderBranchLegend(state.treeRoot);
-          renderTreeOutline(state.treeRoot);
-          byId("chart-mode-note").textContent = [
-            repeated && "Someone appears more than once because they are recorded on more than one line.",
-            cycle && "The records contain a loop, where a person is their own ancestor. The chart stops there; please check those links.",
-          ].filter(Boolean).join(" ");
-          byId("chart-mode-note").hidden = !repeated && !cycle;
-        }
-        drawChart();
+        if (!person) return;
+        const seen = new Set();
+        let repeated = false;
+        let cycle = false;
+        walkTree(state.treeRoot, node => {
+          repeated ||= seen.has(node.person.id);
+          cycle ||= node.cycle;
+          seen.add(node.person.id);
+        });
+        assignChartBranches(state.treeRoot);
+        renderBranchLegend(state.treeRoot);
+        renderTreeOutline(state.treeRoot);
+        byId("chart-mode-note").textContent = [
+          repeated && "Someone appears more than once because they are recorded on more than one line.",
+          cycle && "The records contain a loop, where a person is their own ancestor. The chart stops there; please check those links.",
+        ].filter(Boolean).join(" ");
+        byId("chart-mode-note").hidden = !repeated && !cycle;
       }
 
       function dateSortKey(value) {
@@ -2423,9 +2674,7 @@
         // The group label already says "c. 1870"; show the date again only when it holds more.
         const labelled = ["year", "circa", "before", "after"].includes(event.datePrecision);
         if (event.date && !(labelled && /^\d{4}$/.test(event.date))) {
-          const date = element("p", "", event.date);
-          addPrecision(date, event.datePrecision);
-          body.append(date);
+          body.append(element("p", "", displayDate(event.date, event.datePrecision)));
         }
         const person = peopleById.get(event.personId);
         if (showPerson && person) {
@@ -2591,7 +2840,7 @@
         );
       }
 
-      function addVitalFact(parent, label, date, precision, place) {
+      function addVitalFact(parent, label, date, place) {
         if (!date && !place) return;
         const wrapper = element("div", "vital");
         wrapper.append(element("span", "vital-label", label));
@@ -2600,7 +2849,6 @@
         if (date) pieces.push(date);
         if (place) pieces.push(place);
         detail.textContent = pieces.join(" · ");
-        addPrecision(detail, precision);
         wrapper.append(detail);
         parent.append(wrapper);
       }
@@ -2627,8 +2875,8 @@
         }
 
         const vitals = element("div", "vitals");
-        addVitalFact(vitals, "Birth", person.birthDate, person.birthPrecision, person.birthPlace);
-        addVitalFact(vitals, "Death", person.deathDate, person.deathPrecision, person.deathPlace);
+        addVitalFact(vitals, "Birth", displayDate(person.birthDate, person.birthPrecision), person.birthPlace);
+        addVitalFact(vitals, "Death", displayDate(person.deathDate, person.deathPrecision) || (person.deceased && "Deceased"), person.deathPlace);
         if (!vitals.children.length) vitals.append(element("p", "empty-state", "No birth or death details are recorded in this report."));
         panel.append(vitals);
 
@@ -2648,7 +2896,7 @@
           card.append(element("strong", "", `${relationLabel(relation, person.id)}: `), name);
           const statusLine = element("p");
           addStatus(statusLine, relation.status);
-          if (relation.startDate) statusLine.append(document.createTextNode(` · ${relation.startDate}`));
+          if (relation.startDate) statusLine.append(document.createTextNode(` · ${displayDate(relation.startDate)}`));
           card.append(statusLine);
           if (relation.notes) card.append(element("p", "", relation.notes));
           card.append(renderCitations(relation.citations));
@@ -2674,6 +2922,7 @@
           panel.append(notes);
         }
         const evidence = element("section", "profile-section");
+        evidence.id = "profile-sources";
         evidence.append(element("h3", "", "Person-level evidence"));
         evidence.append(renderCitations(person.citations, true));
         panel.append(evidence);
@@ -2854,7 +3103,13 @@
           }
         });
       }
-      byId("tree-generations").addEventListener("change", renderTree);
+      byId("tree-generations").addEventListener("change", () => {
+        state.branchOpen.clear();
+        renderTree();
+      });
+      document.addEventListener("pointerdown", event => {
+        if (!event.target.closest("#children-menu, .children-toggle, #tree-chart")) closeChildrenMenu();
+      });
       byId("open-person-search").addEventListener("click", openGlobalSearch);
       byId("close-person-search").addEventListener("click", () => byId("person-search-dialog").close());
       byId("person-search-dialog").addEventListener("close", () => {
@@ -2891,6 +3146,11 @@
           if (byId("person-search-dialog").open) {
             event.preventDefault();
             byId("person-search-dialog").close();
+            return;
+          }
+          if (childrenOpener) {
+            event.preventDefault();
+            closeChildrenMenu(true);
             return;
           }
           if (byId("tree-person-detail").open) {

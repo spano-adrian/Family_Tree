@@ -74,6 +74,31 @@ Imports are validated before writing, run in a transaction, and store source
 links in separate tables so each event or relationship can have its own
 source and locator. No private archive files are read.
 
+## FamilySearch updates
+
+`gedcom_import.py` brings in changes from a new FamilySearch GEDCOM export.
+First preview them, then save:
+
+```powershell
+python scripts\gedcom_import.py "path\to\new export.ged"
+python scripts\gedcom_import.py "path\to\new export.ged" --apply
+```
+
+It compares the new export with the last one imported, which is kept next to the
+database as `familysearch-last-import.ged`. Only changes made on FamilySearch are
+proposed. Where a value was corrected locally, the local value stays and the
+difference is listed. Nobody is deleted: people and parent links missing from
+the new export are only reported.
+
+People are matched by FamilySearch ID. A new profile that resembles someone
+already recorded stops the import until you choose `--same-as FSID=P000001` or
+`--new-person FSID`. The import runs on a temporary copy; `--apply` then
+backs up the database, saves the result and writes an `import-report` text
+file beside it. Rebuild the atlas afterwards. For a database that already
+contains an export but has no recorded starting point, run once with
+`--start-from`. Notes, media and source records inside the export are not
+imported.
+
 ## Local desktop editor
 
 Run the Tkinter editor with:
@@ -112,7 +137,13 @@ records. Its desktop navigation rail becomes a fixed bottom
 tab bar on narrow screens. The tree view has global person search, a selected
 person detail panel (shown as a bottom sheet on mobile), and ID-only hash
 routes for browser Back, Forward, and reload. Charts support keyboard/touch
-scrolling, bounded zoom, fit-to-screen and centre-on-focus controls. Recently
+scrolling, bounded zoom, fit-to-screen and centre-on-focus controls. In the
+pedigree, the round arrow beside an ancestor shows or hides that person's own
+ancestors, and the children button lists their recorded children. Changing the
+generations menu or the centre person clears branches opened by hand. The person
+panel shows only vitals, events and a collapsed family list; sources, notes and
+relationship statuses are in the full profile. Events with the status Rejected
+stay in the database but are left out of the report. Recently
 focused people are available as breadcrumbs once there is more than one. Charts
 open fitted to the available space; on phones the pedigree opens beside the focus
 person at a readable size. Fan-chart labels follow the rings and fit their sectors;

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.family_db import ROOT, connect_database, initialize_database
 from scripts.family_web import (
+    DECEASED_NOTE,
     REPORT_MARKER,
     _inline_script,
     load_report_data,
@@ -114,6 +115,36 @@ class FamilyWebTests(unittest.TestCase):
         self.assertEqual("javascript:alert(1)", data["sources"][0]["repositoryOrUrl"])
         self.assertNotIn("original_file_reference", serialized)
         self.assertNotIn("fictional-original.pdf", serialized)
+
+    def test_report_leaves_out_rejected_events(self):
+        connection = connect_database(self.database_path)
+        try:
+            connection.execute(
+                "INSERT INTO events (event_id, person_id, event_type, research_status) "
+                "VALUES ('E000002', 'P000001', 'birth', 'Rejected')"
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+        self.assertEqual(
+            ["E000001"], [event["id"] for event in self._report_data()["events"]]
+        )
+
+    def test_report_shows_undated_deaths_as_deceased(self):
+        self.assertFalse(self._report_data()["people"][0]["deceased"])
+        connection = connect_database(self.database_path)
+        try:
+            connection.execute(
+                "UPDATE people SET notes = ?", (f"{DECEASED_NOTE}\n\nFictional note.",)
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+        person = self._report_data()["people"][0]
+        self.assertTrue(person["deceased"])
+        self.assertEqual("Fictional note.", person["notes"])
 
     def test_report_escapes_embedded_data_and_has_no_remote_assets(self):
         report = render_report(self._report_data())
