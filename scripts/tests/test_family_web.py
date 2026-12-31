@@ -254,6 +254,21 @@ class FamilyWebTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the Git repository"):
             write_report({"people": [], "public": True}, ROOT / "elsewhere.html")
 
+    def test_tree_starts_from_the_youngest_person(self):
+        connection = connect_database(self.database_path)
+        try:
+            with connection:
+                connection.executemany(
+                    "INSERT INTO people (person_id, primary_name, birth_date, birth_date_precision, research_status) "
+                    "VALUES (?, ?, ?, ?, 'Possible')",
+                    [("P000091", "Young Example", "2001-05-06", "exact"),
+                     ("P000092", "Older Example", "2001", "year"),
+                     ("P000093", "Undated Example", None, None)],
+                )
+            self.assertEqual(load_report_data(connection)["defaultPersonId"], "P000091")
+        finally:
+            connection.close()
+
 
 if __name__ == "__main__":
     unittest.main()

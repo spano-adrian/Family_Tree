@@ -226,7 +226,10 @@ def load_report_data(connection: sqlite3.Connection) -> dict[str, object]:
         "generatedAt": datetime.now(timezone.utc).astimezone().isoformat(
             timespec="minutes"
         ),
-        "defaultPersonId": people[0]["id"] if people else None,
+        # Starting from the youngest person shows the most generations.
+        "defaultPersonId": max(
+            people, key=lambda person: person["birthDate"] or "", default={"id": None}
+        )["id"],
         "people": people,
         "relationships": relationships,
         "events": events,

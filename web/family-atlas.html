@@ -828,10 +828,10 @@
             <select id="tree-generations" class="quiet-select">
               <option value="2">2 generations</option>
               <option value="3">3 generations</option>
-              <option value="4" selected>4 generations</option>
+              <option value="4">4 generations</option>
               <option value="5">5 generations</option>
               <option value="6">6 generations</option>
-              <option value="99">All generations</option>
+              <option value="99" selected>All generations</option>
             </select>
           </div>
           <div class="field chart-type-field">
@@ -1603,6 +1603,9 @@
         const container = byId("tree-chart");
         const {x, y, k} = transform;
         chartStage.layer.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+        // Cards slide under the generation headings, not over them.
+        chartStage.layer.style.clipPath = chartStage.orientation === "landscape"
+          ? `inset(${(LANDSCAPE_HEADER - 8 - y) / k}px -9999px -9999px)` : "";
         for (const band of chartStage.bands) {
           const size = band.size * k;
           if (chartStage.orientation === "landscape") {
@@ -2094,7 +2097,9 @@
           const message = element("p", "chart-message", `No parents are recorded for ${root.person.name}.`);
           container.prepend(message);
         }
-        centreChart(scale, false);
+        // "All generations" opens with the whole tree in view; phones stay at a readable size.
+        const whole = landscape && !phone && byId("tree-generations").value === "99" && !state.branchOpen.size;
+        centreChart(whole ? Math.min(scale, fitScale()) : scale, false);
         if (landscape && !deepest) moveChart(window.d3.zoomIdentity.scale(scale), false);
       }
 
