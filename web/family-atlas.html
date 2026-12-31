@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3EDE0">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,49 +12,65 @@
   <style>
     :root {
       color-scheme: light;
-      --page: #F5F6F4;
-      --surface: #FFFFFF;
-      --surface-muted: #F0F3F1;
-      --ink: #1C2624;
-      --muted: #56635F;
-      --line: #E3E8E5;
-      --line-strong: #7A8783;
-      --accent: #2B5C8A;
-      --accent-soft: #EDF2F7;
-      --on-accent: #FFFFFF;
-      --verified: #2F6B45;
-      --verified-bg: #EEF5F0;
-      --probable: #855400;
-      --probable-bg: #F7F1E7;
-      --review: #5C6470;
-      --review-bg: #F0F1F3;
-      --focus: #B4441C;
-      --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-      --font-display: ui-serif, Georgia, "Times New Roman", serif;
-      --body-font: var(--font-body);
-      --display-font: var(--font-display);
-      --text-xs: 0.75rem;
+      --page: #F2EADB;
+      --surface: #FCF8EF;
+      --surface-muted: #E0D3BA;
+      --ink: #131210;
+      --muted: #4F4A41;
+      --line: #CDBFA4;
+      --line-strong: #7C7462;
+      --accent: #E8503A;
+      --accent-soft: #F6CDBF;
+      --on-accent: #131210;
+      --verified: #1B5230;
+      --verified-bg: #E3EBDD;
+      --probable: #613D00;
+      --probable-bg: #F3E5C8;
+      --review: #454852;
+      --review-bg: #E6E4DF;
+      --focus: #1747A6;
+      /* One muted colour per grandparent branch; "none" is for everyone else. */
+      --branch-none: #E0D3BA;
+      --branch-0: #A9C6DC;
+      --branch-1: #D3B7DB;
+      --branch-2: #A3CFB4;
+      --branch-3: #EFCB74;
+      --rule: #131210;
+      /* Event types: always shown with an icon and the written type. */
+      --event-birth: #1C666E;
+      --event-union: #99305F;
+      --event-death: #3A3833;
+      --event-place: #87490A;
+      --event-work: #3D4C9C;
+      --event-other: #645D4E;
+      --event-icon: #FFFFFF;
+      /* The same branch colours as small marks on the black year strip. */
+      --mark-0: #A9C6DC;
+      --mark-1: #D3B7DB;
+      --mark-2: #A3CFB4;
+      --mark-3: #EFCB74;
+      --body-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --display-font: Impact, "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+      --text-xs: 0.8125rem;
       --text-sm: 0.875rem;
-      --text-base: 1rem;
       --text-lg: 1.125rem;
       --space-1: 0.25rem;
       --space-2: 0.5rem;
       --space-3: 0.75rem;
       --space-4: 1rem;
       --space-6: 1.5rem;
-      --space-8: 2rem;
-      --space-12: 3rem;
-      --radius-sm: 0.5rem;
-      --radius-md: 0.75rem;
-      --radius-lg: 1rem;
-      --radius-pill: 999px;
-      --elevation-1: 0 1px 4px rgb(28 38 36 / 6%);
-      --elevation-2: 0 8px 24px rgb(28 38 36 / 12%);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 0;
+      --elevation-2: 0 8px 32px rgb(48 38 18 / 18%);
       --motion-fast: 140ms;
       --motion-exit: 180ms;
       --motion-drawer: 280ms;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --gutter: clamp(1rem, 2.4vw, 2.25rem);
+      --header-height: 4rem;
+      --tab-bar-height: 0rem;
       font-family: var(--body-font);
       background: var(--page);
       color: var(--ink);
@@ -61,50 +78,37 @@
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --page: #121716;
-      --surface: #1B2220;
-      --surface-muted: #242B28;
-      --ink: #ECF1EF;
-      --muted: #AEBBB6;
-      --line: #313B37;
-      --line-strong: #6F807A;
-      --accent: #8CC0EE;
-      --accent-soft: #263542;
-      --on-accent: #121716;
-      --verified: #86CF9E;
-      --verified-bg: #21352A;
-      --probable: #E8BD6A;
-      --probable-bg: #3A3020;
-      --review: #B9C0CB;
-      --review-bg: #2B3038;
-      --focus: #FF9D73;
-      --elevation-1: 0 1px 4px rgb(0 0 0 / 16%);
-      --elevation-2: 0 8px 24px rgb(0 0 0 / 28%);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root[data-theme="system"] {
-        color-scheme: dark;
-        --page: #121716;
-        --surface: #1B2220;
-        --surface-muted: #242B28;
-        --ink: #ECF1EF;
-        --muted: #AEBBB6;
-        --line: #313B37;
-        --line-strong: #6F807A;
-        --accent: #8CC0EE;
-        --accent-soft: #263542;
-        --on-accent: #121716;
-        --verified: #86CF9E;
-        --verified-bg: #21352A;
-        --probable: #E8BD6A;
-        --probable-bg: #3A3020;
-        --review: #B9C0CB;
-        --review-bg: #2B3038;
-        --focus: #FF9D73;
-        --elevation-1: 0 1px 4px rgb(0 0 0 / 16%);
-        --elevation-2: 0 8px 24px rgb(0 0 0 / 28%);
-      }
+      --page: #131210;
+      --surface: #24221D;
+      --surface-muted: #322F28;
+      --ink: #F2EADB;
+      --muted: #CDC5B5;
+      --line: #45413A;
+      --line-strong: #8E8674;
+      --accent: #F0624B;
+      --accent-soft: #5A271D;
+      --on-accent: #131210;
+      --verified: #93D6A8;
+      --verified-bg: #233629;
+      --probable: #F0C67A;
+      --probable-bg: #40331D;
+      --review: #C8CCD5;
+      --review-bg: #33343A;
+      --focus: #A5CBFF;
+      --rule: #8E8674;
+      --event-birth: #7CC7C4;
+      --event-union: #E79ABC;
+      --event-death: #D6CFC1;
+      --event-place: #E0A866;
+      --event-work: #AAB4F0;
+      --event-other: #A9A08E;
+      --event-icon: #131210;
+      --branch-none: #454036;
+      --branch-0: #2C4A60;
+      --branch-1: #523A5B;
+      --branch-2: #2B5240;
+      --branch-3: #614A17;
+      --elevation-2: 0 8px 32px rgb(0 0 0 / 45%);
     }
 
     * { box-sizing: border-box; }
@@ -114,279 +118,340 @@
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
     }
+    html {
+      scroll-padding-top: calc(var(--header-height) + 1rem);
+      scroll-padding-bottom: calc(var(--tab-bar-height) + 1rem);
+      -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+    }
     body {
-      margin: 0; min-width: 0; color: var(--ink); line-height: 1.6;
+      margin: 0; min-width: 0; color: var(--ink); line-height: 1.55;
       background: var(--page); accent-color: var(--accent); caret-color: var(--accent);
       scrollbar-color: var(--line-strong) transparent; font-variant-numeric: tabular-nums;
     }
-    button, input, select { font: inherit; }
-    button, select, input { color: inherit; }
-    button { cursor: pointer; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible,
     summary:focus-visible, [tabindex="0"]:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 3px;
-      transition: outline-color 120ms ease;
+      outline: 3px solid var(--focus); outline-offset: 2px;
     }
-    a { color: var(--accent); text-underline-offset: 0.15em; }
-    a:hover { text-decoration-thickness: 2px; }
+    [tabindex="-1"]:focus { outline: none; }
+    a, summary { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+    summary { cursor: pointer; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display-font); font-weight: 400; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+    h1 { margin-bottom: 0.75rem; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.95; }
+    h2 { font-size: 2.25rem; }
+    h3 { font-size: 1.5rem; }
     .skip-link {
       position: absolute; z-index: 10; top: 0.75rem; left: 0.75rem;
       padding: 0.7rem 1rem; transform: translateY(-160%);
-      background: var(--surface); color: var(--ink); border-radius: 0.5rem;
+      background: var(--surface); color: var(--ink); border-radius: var(--radius-sm);
     }
     .skip-link:focus { transform: translateY(0); }
-    .app-shell {
-      display: grid; grid-template-columns: 14.5rem minmax(0, 1fr);
-      min-height: 100dvh; height: 100dvh; overflow: hidden;
-    }
+
+    /* Page frame and navigation */
     .app-header {
-      position: sticky; top: 0; display: flex; flex-direction: column; gap: 1.5rem;
-      height: 100dvh; padding: 1.1rem 0.75rem 1rem; overflow-y: auto;
-      background: var(--surface); border-right: 1px solid var(--line);
+      position: sticky; z-index: 5; top: 0; display: flex; align-items: center;
+      gap: clamp(1rem, 2.6vw, 2.5rem); height: var(--header-height);
+      padding: 0 var(--gutter); border-bottom: 1px solid var(--rule); background: var(--page);
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0 0.35rem; }
-    .brand-mark {
-      display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
-      flex: 0 0 auto; border-radius: var(--radius-sm);
-      background: var(--accent); color: var(--on-accent);
-      font-size: 0.9rem; font-weight: 750;
-    }
-    .brand-name { display: block; font-weight: 750; letter-spacing: -0.02em; }
-    .brand-caption { display: block; color: var(--muted); font-size: 0.76rem; }
-    .report-meta { color: var(--muted); font-size: var(--text-sm); }
-    .primary-nav {
-      display: grid; gap: 0.15rem;
-    }
-    .nav-button, .control-button, .person-link {
-      border: 1px solid transparent; border-radius: 0.65rem;
-      padding: 0.62rem 0.85rem; background: transparent; color: var(--ink);
-    }
+    .brand { font: 400 1.625rem/1 var(--display-font); text-transform: uppercase; white-space: nowrap; }
+    .primary-nav { display: flex; gap: clamp(1rem, 2vw, 1.75rem); }
     .nav-button {
-      display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 2.75rem;
-      color: var(--muted); font-weight: 600; text-align: left;
-      transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+      display: flex; align-items: center; min-height: var(--header-height); padding: 0;
+      border: 0; background: transparent; color: var(--ink);
+      box-shadow: inset 0 -5px transparent;
+      transition: color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
     }
     .nav-button svg {
-      flex: 0 0 auto; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor;
+      display: none; width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor;
       stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
     }
-    .nav-button:hover, .control-button:hover { background: var(--surface-muted); color: var(--ink); }
-    .nav-button[aria-current="page"], .control-button[aria-pressed="true"] {
-      background: var(--accent-soft); color: var(--accent);
-      font-weight: 700;
+    .nav-button[aria-current="page"] {
+      font-weight: 700; box-shadow: inset 0 -5px var(--accent);
     }
-    .sidebar-footer {
-      display: grid; gap: 0.25rem; margin-top: auto; padding: 1rem 0.5rem 0.25rem;
-      border-top: 1px solid var(--line);
+    .header-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+    .search-trigger {
+      display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem;
+      padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: var(--radius-md);
+      background: transparent; white-space: nowrap;
     }
-    .sidebar-footer strong { font-size: 0.82rem; }
-    .sidebar-footer span { color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
-    .workspace {
-      display: flex; flex-direction: column; width: min(1560px, 100%); min-width: 0;
-      height: 100dvh; margin: 0 auto; padding: 0.75rem clamp(1rem, 2.4vw, 2.25rem) 1rem;
-      overflow-y: auto; overscroll-behavior-y: contain;
+    .search-trigger svg {
+      width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round;
     }
-    .workspace-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      min-height: 2.75rem; margin-bottom: 0.75rem;
+    .search-trigger kbd { color: var(--muted); font: var(--text-xs)/1.3 var(--body-font); }
+    .workspace { min-width: 0; max-width: 1560px; margin: 0 auto; padding: 0 var(--gutter) 2rem; }
+    .page-heading { margin: 2.25rem 0 2rem; }
+    .page-heading h1 { text-transform: uppercase; }
+    .lede { max-width: 66ch; margin: 0; color: var(--muted); }
+    .panel { min-width: 0; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface); }
+    .report-footer { margin-top: 2.5rem; color: var(--muted); font-size: var(--text-sm); }
+    .report-footer > p { max-width: 80ch; margin-bottom: 0.25rem; }
+    .report-footer summary { width: fit-content; padding: 0.65rem 0; }
+    .report-footer details p { max-width: 80ch; margin: 0 0 0.6rem; }
+    .report-footer pre {
+      max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+      padding: 0.9rem; border-radius: var(--radius-sm);
+      background: var(--surface-muted); color: var(--ink); font: 0.8125rem/1.5 monospace;
     }
-    .workspace-context { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
-    .topbar-actions { display: flex; align-items: center; gap: var(--space-3); }
-    .theme-control { display: inline-flex; align-items: center; gap: var(--space-2); }
-    .theme-control label { color: var(--muted); font-size: var(--text-sm); font-weight: 650; }
-    .theme-control select { min-width: 7rem; }
-    .privacy-pill {
-      color: var(--ink); font-size: var(--text-sm); font-weight: 650;
-    }
-    .view { scroll-margin-top: 1rem; }
-    .view[hidden] { display: none; }
-    .tree-view {
-      display: flex; flex-direction: column; gap: 0.75rem;
-    }
-    .page-heading {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
-      margin: 0.65rem 0 1.6rem;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: var(--display-font); font-weight: 600; }
-    h1 {
-      margin-bottom: 0.35rem; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere;
-    }
-    h2 {
-      font-size: 1.5rem; letter-spacing: -0.015em; line-height: 1.2;
-    }
-    h3 {
-      font-size: 1.12rem; letter-spacing: -0.005em;
-    }
-    .relation-label {
-      margin: 0; color: var(--muted); font-size: var(--text-sm); font-weight: 600;
-    }
-    .lede { max-width: 66ch; margin: 0; color: var(--muted); line-height: 1.55; }
-    .panel {
-      min-width: 0; padding: var(--space-6); border-radius: var(--radius-lg);
-      background: var(--surface); box-shadow: var(--elevation-1);
-    }
-    .tree-toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 0.75rem 1.5rem;
-    }
-    .tree-toolbar-main, .tree-toolbar-controls {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem;
-      min-width: 0;
-    }
-    .tree-toolbar-main { flex: 1 1 14rem; }
-    .tree-toolbar-main h1 { margin: 0; }
-    .tree-toolbar-controls .field { min-width: 0; }
-    .recent-focus {
-      display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2);
-      min-width: 0; color: var(--muted); font-size: var(--text-sm);
-    }
-    .recent-focus[hidden] { display: none; }
-    .recent-focus-label { flex: 0 0 auto; font-weight: 700; }
-    .recent-focus-list {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 0;
-      min-width: 0; margin: 0; padding: 0; list-style: none;
-    }
-    .recent-focus-list li { display: inline-flex; align-items: center; min-width: 0; }
-    .recent-focus-list li + li::before {
-      padding: 0 var(--space-1); color: var(--muted); content: "/";
-    }
-    .recent-focus-button {
-      max-width: min(14rem, 40vw); min-height: 2.75rem; overflow: hidden;
-      padding: 0.35rem 0.45rem; border: 0; border-radius: var(--radius-sm);
-      background: transparent; color: var(--accent); text-align: left;
-      text-overflow: ellipsis; white-space: nowrap;
-    }
-    .recent-focus-button:hover { background: var(--accent-soft); }
-    .tree-search-trigger {
-      display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
-      min-height: 2.75rem; padding: 0.55rem 0.75rem;
-      border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
-      background: var(--surface); color: var(--muted); text-align: left;
-    }
-    .tree-search-trigger:hover { border-color: var(--accent); color: var(--ink); }
-    .tree-search-trigger kbd {
-      padding: 0.1rem 0.35rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
-      color: var(--muted); font: 0.72rem/1.3 var(--body-font);
-    }
-    .control-button, .zoom-button, .drawer-close, .tree-search-trigger, .focus-profile-link {
+
+    /* Controls */
+    .button, .control-button, .zoom-button, .icon-button, .search-trigger, .person-card {
       transition: transform 160ms var(--ease-out), background-color var(--motion-fast) ease,
-        border-color var(--motion-fast) ease, color var(--motion-fast) ease;
+        color var(--motion-fast) ease;
     }
-    .control-button:active, .zoom-button:active:not(:disabled), .drawer-close:active,
-    .tree-search-trigger:active, .focus-profile-link:active { transform: scale(0.97); }
+    .button:active, .control-button:active, .zoom-button:active:not(:disabled),
+    .icon-button:active, .search-trigger:active { transform: scale(0.97); }
+    .button {
+      min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--rule); border-radius: var(--radius-md);
+      background: var(--accent); color: var(--on-accent); font-weight: 600;
+    }
+    .button-plain { background: transparent; color: var(--ink); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .icon-button {
+      display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem;
+      padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent;
+    }
+    .control-button {
+      min-height: 2.5rem; padding: 0.35rem 0.85rem; border: 0; border-radius: calc(var(--radius-md) - 1px);
+      background: transparent; color: var(--ink); white-space: nowrap;
+    }
+    .control-button[aria-pressed="true"] { background: var(--ink); color: var(--page); font-weight: 600; }
+    .button-group { display: flex; border: 1px solid var(--rule); border-radius: var(--radius-md); }
     .field { display: grid; gap: 0.34rem; min-width: 10rem; }
-    .field label, .field-label { color: var(--muted); font-size: 0.78rem; font-weight: 750; }
+    .field label, .field-label { color: var(--muted); font-size: var(--text-sm); }
     select, input[type="search"] {
       min-height: 2.75rem; max-width: 100%; padding: 0.55rem 0.7rem;
-      border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      border: 1px solid var(--rule); border-radius: var(--radius-md);
       background: var(--surface); color: var(--ink);
     }
-    .button-group { display: flex; gap: 0.15rem; padding: 0.15rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
-    .control-button { min-height: 2.35rem; padding: 0.35rem 0.75rem; border-radius: 0.35rem; white-space: nowrap; }
-    @media (pointer: coarse) { .control-button { min-height: 2.75rem; } }
-    .tree-note, .quiet-note {
-      margin: 0.6rem 0 1rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm);
-      background: var(--surface-muted); color: var(--ink); line-height: 1.5;
+    select.quiet-select { border-color: transparent; background: transparent; }
+    select option { background: var(--surface); color: var(--ink); }
+    @media (pointer: coarse) {
+      .recent-focus-button { min-height: 2.75rem; }
+      .control-button { min-height: 2.75rem; }
+      select, input[type="search"] { font-size: max(1rem, 16px); }
     }
-    .chart-toolbar {
-      position: absolute; z-index: 1; right: 0.75rem; bottom: 0.75rem;
+
+    /* The same person, status and evidence elements are used in every view. */
+    .avatar {
+      display: grid; place-items: center; flex: 0 0 auto; width: 2.5rem; height: 2.5rem;
+      border-radius: 50%; background: var(--branch-none); color: var(--ink);
+      font-size: var(--text-sm); font-weight: 600; line-height: 1;
     }
+    .avatar-large { width: 4rem; height: 4rem; font: 400 1.625rem/1 var(--display-font); }
+    [data-branch="0"] { --branch: var(--branch-0); }
+    [data-branch="1"] { --branch: var(--branch-1); }
+    [data-branch="2"] { --branch: var(--branch-2); }
+    [data-branch="3"] { --branch: var(--branch-3); }
+    .avatar[data-branch] { background: var(--branch); }
+    .person-card {
+      display: flex; align-items: center; gap: 0.75rem; min-width: 0; min-height: 2.75rem;
+      padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; text-align: left;
+    }
+    .person-card-text { display: grid; min-width: 0; line-height: 1.35; }
+    .person-card-name { font-weight: 600; overflow-wrap: anywhere; }
+    .person-card-detail { color: var(--muted); font-size: var(--text-sm); }
+    .person-link {
+      min-height: 2.75rem; padding: 0.3rem 0; border: 0; border-radius: var(--radius-sm);
+      background: transparent; color: var(--ink); font-weight: 600; text-align: left; overflow-wrap: anywhere;
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: var(--text-xs); font-weight: 600; line-height: 1.5; white-space: nowrap;
+    }
+    .status-verified { color: var(--verified); }
+    .status-probable { color: var(--probable); }
+    .status-other { color: var(--review); }
+    .status-icon { flex: 0 0 auto; width: 0.95rem; height: 0.95rem; }
+    .precision { display: inline-block; margin-left: 0.3rem; color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
+    .empty-state { padding: 1.4rem 0; color: var(--muted); }
+    .quiet-note { margin: 0.6rem 0 1rem; color: var(--muted); }
+    .citations { margin-top: 0.2rem; }
+    .citations summary { width: fit-content; padding: 0.6rem 0; color: var(--muted); font-size: var(--text-sm); }
+    .citation-list { display: grid; gap: 0.9rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+    .citation-item { line-height: 1.45; overflow-wrap: anywhere; }
+    .citation-item strong { font-weight: 600; }
+    .citation-item p { margin: 0.1rem 0; color: var(--muted); font-size: var(--text-sm); }
+
+    /* Person details: a side drawer, or a bottom sheet on phones */
+    .person-drawer {
+      position: fixed; z-index: 4; inset: var(--header-height) 0 0 auto; width: min(27rem, calc(100vw - 1rem));
+      height: calc(100dvh - var(--header-height)); max-width: none; max-height: none; margin: 0; padding: 0;
+      overflow: hidden; border: 0; border-left: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+      transform: translateX(100%);
+      transition: transform var(--motion-exit) var(--ease-drawer),
+        overlay var(--motion-exit) allow-discrete, display var(--motion-exit) allow-discrete;
+    }
+    .person-drawer[open] { transform: none; transition-duration: var(--motion-drawer); }
+    @starting-style { .person-drawer[open] { transform: translateX(100%); } }
+    .person-drawer::backdrop {
+      background: rgb(30 24 12 / 32%); opacity: 0;
+      transition: opacity var(--motion-exit) ease,
+        overlay var(--motion-exit) allow-discrete, display var(--motion-exit) allow-discrete;
+    }
+    .person-drawer[open]::backdrop { opacity: 1; }
+    @starting-style { .person-drawer[open]::backdrop { opacity: 0; } }
+    .drawer-content {
+      height: 100%; overflow-y: auto; overscroll-behavior: contain;
+      padding: 0 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .drawer-heading {
+      position: sticky; z-index: 1; top: 0; display: flex; align-items: center; gap: 0.9rem;
+      margin: 0 -1.5rem; padding: 1.25rem 1rem 1rem 1.5rem; background: var(--surface);
+    }
+    .drawer-heading > :nth-child(2) { min-width: 0; margin-right: auto; }
+    .drawer-heading h2 { margin: 0; }
+    .drawer-heading .icon-button { align-self: flex-start; }
+    .drawer-section { margin-top: 1.75rem; }
+    .drawer-section h3 { margin-bottom: 0.4rem; }
+    .section-caption { margin-bottom: 0.4rem; color: var(--muted); font-size: var(--text-sm); }
+    .facts { display: grid; gap: 0.5rem; margin: 0.25rem 0 1.25rem; }
+    .fact { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; }
+    .fact dt { color: var(--muted); }
+    .fact dd { margin: 0; overflow-wrap: anywhere; }
+    .fact-place { display: block; }
+    .relative { padding: 0.45rem 0; }
+    .relative-main { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .relative .citations, .relative-notes { margin-left: 3.25rem; }
+    .relative-notes { margin-bottom: 0; color: var(--muted); font-size: var(--text-sm); }
+
+    /* Person search */
+    .search-dialog {
+      width: min(38rem, calc(100vw - 2rem)); max-width: none;
+      max-height: min(82dvh, 48rem); margin: 10dvh auto auto; padding: 1.25rem 1.5rem 1.5rem;
+      border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      background: var(--surface); color: var(--ink); box-shadow: var(--elevation-2);
+    }
+    .search-dialog::backdrop { background: rgb(30 24 12 / 32%); }
+    .search-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-right: -0.6rem; }
+    .search-dialog-heading h2 { margin: 0; }
+    #global-person-search { width: 100%; min-height: 3rem; margin-top: 0.5rem; }
+    .search-help { margin: 0.5rem 0 0.75rem; color: var(--muted); font-size: var(--text-sm); }
+    .global-search-results {
+      display: grid; gap: 2px; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain;
+      margin: 0 -0.6rem; padding: 0; list-style: none;
+    }
+    .global-search-results [role="option"] { padding: 0.5rem 0.6rem; cursor: pointer; }
+    .global-search-results [role="option"] .status { margin-left: auto; }
+    .global-search-results [role="option"][aria-selected="true"] { background: var(--accent-soft); }
+
+    /* Tree */
+    .tree-stage {
+      display: flex; flex-direction: column; margin: 0 calc(-1 * var(--gutter));
+      min-height: calc(100dvh - var(--header-height) - var(--tab-bar-height));
+    }
+    .tree-toolbar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.5rem;
+      padding: 0.9rem var(--gutter);
+    }
+    .tree-toolbar h1 { flex: 1 1 14rem; margin: 0; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1; }
+    .tree-toolbar-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
+    .tree-toolbar-controls .field { min-width: 0; }
+    .recent-focus {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2);
+      min-width: 0; margin-top: -0.75rem; padding: 0 var(--gutter) 0.35rem;
+      color: var(--muted); font-size: var(--text-sm);
+    }
+    .recent-focus-list {
+      display: flex; flex-wrap: wrap; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none;
+    }
+    .recent-focus-list li { display: inline-flex; align-items: center; min-width: 0; }
+    .recent-focus-list li + li::before { padding: 0 var(--space-1); content: "/"; }
+    .recent-focus-button {
+      max-width: min(14rem, 40vw); min-height: 2.25rem; overflow: hidden;
+      padding: 0.25rem 0.35rem; border: 0; border-radius: var(--radius-sm);
+      background: transparent; color: var(--ink); text-align: left;
+      text-overflow: ellipsis; white-space: nowrap;
+    }
+    .recent-focus-button[aria-current="true"] { font-weight: 600; }
+    #chart-mode-note { margin: 0; padding: 0 var(--gutter) 0.75rem; font-size: var(--text-sm); }
     .tree-chart-region {
-      display: flex; flex-direction: column; height: calc(100dvh - 13.25rem); min-height: 24rem; min-width: 0;
+      position: relative; display: flex; flex: 1 0 24rem; min-width: 0;
+      border-top: 1px solid var(--rule); overflow: hidden;
     }
-    .recent-focus:not([hidden]) ~ .tree-chart-region { height: calc(100dvh - 16.75rem); }
-    .tree-view > .quiet-note { margin: 0; }
-    .quiet-note:not([hidden]) ~ .tree-chart-region { height: calc(100dvh - 18.5rem); }
-    @media (max-width: 1180px) {
-      .tree-chart-region, .recent-focus:not([hidden]) ~ .tree-chart-region { height: calc(100dvh - 20rem); }
+    #tree-chart {
+      position: absolute; inset: 0; overflow: hidden; overflow: clip;
+      cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
     }
-    .chart-help { margin: 0; color: var(--muted); font-size: 0.8rem; }
+    #tree-chart:active { cursor: grabbing; }
+    #tree-chart:focus-visible { outline-offset: -4px; }
+    .chart-layer { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+    .chart-layer > svg { position: absolute; top: 0; left: 0; overflow: visible; }
+    .chart-message { max-width: 34rem; margin: 0; padding: 2rem var(--gutter); }
+    .chart-band { position: absolute; background: var(--band); }
+    .chart-band[data-odd] { --band: color-mix(in srgb, var(--surface-muted) 45%, var(--page)); }
+    .chart-band[data-generation="0"] { --band: var(--accent); color: var(--on-accent); }
+    [data-orientation="landscape"] > .chart-band { top: 0; bottom: 0; border-right: 1px solid var(--rule); }
+    [data-orientation="portrait"] > .chart-band { right: 0; left: 0; border-bottom: 1px solid var(--rule); }
+    .band-label { display: grid; gap: 0.2rem; overflow: hidden; padding: 1rem 0 0 1rem; line-height: 1.1; white-space: nowrap; }
+    .band-label strong { font: 400 1.75rem/1.1 var(--display-font); }
+    .band-label span { font-size: var(--text-sm); }
+    [data-orientation="portrait"] .band-label {
+      display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0.5rem 0.1rem var(--gutter); transform-origin: 0 0;
+      position: relative; z-index: 1; width: max-content; background: var(--band, var(--page)); pointer-events: none;
+    }
+    [data-orientation="portrait"] .band-label strong { font-size: 1.375rem; }
+    .chart-band[data-compact] .band-label { padding-left: 0.4rem; }
+    .chart-band[data-compact] .band-label span { display: none; }
+    .tree-edge { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    .tree-edge.unverified { stroke-dasharray: 3 5; stroke-width: 2; }
+    .tree-card {
+      position: absolute; gap: 0.6rem; padding: 0.35rem 0.7rem;
+      border-radius: 0; background: var(--branch, var(--surface)); color: var(--ink);
+    }
+    .tree-card .avatar { width: 2.25rem; height: 2.25rem; background: var(--surface); }
+    .tree-card:not([data-branch]) .avatar { background: var(--branch-none); }
+    .tree-card .person-card-name {
+      display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      font-size: 0.9375rem; line-height: 1.2;
+    }
+    .tree-card .person-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+    .tree-card .person-card-detail { color: var(--ink); font-size: 0.8125rem; line-height: 1.3; }
+    .tree-card .status { line-height: 1.3; }
+    .tree-card .status-icon { width: 0.8rem; height: 0.8rem; }
+    .tree-card.status-other { outline: 1px dashed var(--rule); outline-offset: -1px; }
+    .tree-card[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+    .tree-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .chart-toolbar { position: absolute; z-index: 1; right: calc(0.75rem + var(--drawer-inset, 0px)); bottom: 0.75rem; }
     .chart-zoom {
-      display: inline-flex; align-items: center; gap: 0.2rem;
-      padding: 0.2rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-      background: var(--surface); box-shadow: var(--elevation-1);
+      display: flex; align-items: center; border: 1px solid var(--rule);
+      border-radius: var(--radius-md); background: var(--surface);
     }
-    .tree-chart-viewport { position: relative; flex: 1; min-width: 0; }
     .zoom-button {
-      min-width: 2.75rem; min-height: 2.75rem; padding: 0.3rem 0.55rem;
-      border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink);
+      display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0.3rem 0.5rem;
+      border: 0; border-radius: var(--radius-md); background: transparent;
     }
-    .zoom-button svg, .drawer-close svg, .status-icon, .card-status-icon {
-      display: block; width: 1.25rem; height: 1.25rem;
-    }
-    .zoom-button svg, .drawer-close svg, .status-icon path, .status-icon circle,
-    .card-status-icon path, .card-status-icon circle {
+    .zoom-button svg, .icon-button svg, .status-icon { display: block; }
+    .zoom-button svg, .icon-button svg { width: 1.25rem; height: 1.25rem; }
+    .zoom-button svg, .icon-button svg, .status-icon path, .status-icon circle {
       fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
-    .zoom-button:hover:not(:disabled) { background: var(--surface-muted); }
     .zoom-button:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.55; }
-    .zoom-level { min-width: 3.2rem; color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; text-align: center; }
-    .chart-scroll {
-      position: absolute; inset: 0; overflow: auto;
-      overscroll-behavior: contain; touch-action: pan-x pan-y;
-      border: 1px solid var(--line); border-radius: var(--radius-md);
-      background-color: var(--surface);
+    #chart-zoom-level { min-width: 2.6rem; font-size: var(--text-sm); text-align: center; }
+
+    .year-strip {
+      position: relative; height: 4rem; padding: 0 var(--gutter);
+      border-top: 1px solid var(--rule); background: #131210; color: #F2EADB;
     }
-    .fan-tooltip {
-      position: absolute; z-index: 2; top: var(--space-2); right: var(--space-2);
-      width: min(22rem, calc(100% - 1rem)); max-height: calc(100% - 1rem);
-      overflow: auto; padding: var(--space-4); border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md); background: var(--surface); color: var(--ink);
-      box-shadow: var(--elevation-2); pointer-events: none;
+    .year-strip-track { position: relative; height: 100%; margin: 0 0.75rem; }
+    .year-strip-tick { position: absolute; bottom: 0.7rem; font-size: var(--text-xs); transform: translateX(-50%); }
+    .year-strip-dot {
+      position: absolute; top: 0.75rem; width: 0.625rem; height: 0.625rem; margin-left: -0.3125rem;
+      border-radius: 50%; background: var(--mark, #F2EADB);
     }
-    .fan-tooltip[hidden] { display: none; }
-    .fan-tooltip h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); overflow-wrap: anywhere; }
-    .fan-tooltip p { margin: var(--space-1) 0; color: var(--muted); font-size: var(--text-sm); }
-    .fan-tooltip .status { margin-top: var(--space-1); }
-    .tree-svg, .fan-svg {
-      display: block; max-width: none; transform-origin: top left;
+    .year-strip-dot[data-branch="0"] { --mark: var(--mark-0); }
+    .year-strip-dot[data-branch="1"] { --mark: var(--mark-1); }
+    .year-strip-dot[data-branch="2"] { --mark: var(--mark-2); }
+    .year-strip-dot[data-branch="3"] { --mark: var(--mark-3); }
+    .year-strip-life { position: absolute; top: 1.7rem; height: 0.3rem; min-width: 0.3rem; background: var(--accent); }
+    .year-strip-life[data-open] { background: linear-gradient(90deg, var(--accent), transparent); }
+
+    .chart-legend {
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; padding: 0.75rem var(--gutter);
+      font-size: var(--text-sm);
     }
-    .tree-edge { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .tree-generation-label { fill: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: 0.04em; }
-    .tree-card { cursor: pointer; }
-    .tree-card > rect:first-of-type { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
-    .tree-card.status-verified > rect:first-of-type { stroke: var(--verified); }
-    .tree-card.status-probable > rect:first-of-type { stroke: var(--probable); }
-    .tree-card.status-other > rect:first-of-type { stroke: var(--review); stroke-dasharray: 5 3; }
-    .tree-card:hover > rect:first-of-type, .tree-card:focus-visible > rect:first-of-type { stroke: var(--accent); stroke-width: 3; }
-    .tree-card .card-avatar-bg { fill: var(--surface-muted); stroke: var(--line-strong); stroke-width: 1; }
-    .tree-card .card-avatar-initials { fill: var(--accent); font-size: 16px; font-weight: 750; text-anchor: middle; }
-    .tree-card .card-name { fill: var(--ink); font-size: 14px; font-weight: 750; }
-    .tree-card .card-detail { fill: var(--muted); font-size: 11px; }
-    .tree-card .card-status { fill: var(--review); font-size: 10px; font-weight: 700; }
-    .tree-card.status-verified .card-status { fill: var(--verified); }
-    .tree-card.status-probable .card-status { fill: var(--probable); }
-    .tree-card .card-status-icon { width: 12px; height: 12px; color: var(--review); }
-    .tree-card.status-verified .card-status-icon { color: var(--verified); }
-    .tree-card.status-probable .card-status-icon { color: var(--probable); }
-    .fan-svg .fan-status-icon { width: 12px; height: 12px; fill: none; stroke-width: 2; }
-    .fan-svg .status-verified .fan-status-icon { color: var(--verified); }
-    .fan-svg .status-probable .fan-status-icon { color: var(--probable); }
-    .fan-svg .status-other .fan-status-icon { color: var(--review); }
-    .fan-svg .status-verified .fan-status-text { fill: var(--verified); }
-    .fan-svg .status-probable .fan-status-text { fill: var(--probable); }
-    .fan-svg .status-other .fan-status-text { fill: var(--review); }
-    .fan-svg .fan-status-icon path, .fan-svg .fan-status-icon circle {
-      fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .fan-svg .tree-card:hover > path:first-of-type,
-    .fan-svg .tree-card:focus-visible > path:first-of-type {
-      stroke: var(--accent); stroke-width: 3;
-    }
-    .fan-svg .fan-root:focus-visible > circle { stroke: var(--accent); stroke-width: 3; }
-    .tree-card .card-source-count { fill: var(--muted); font-size: 9px; font-weight: 650; }
-    .tree-outline { margin: 0; }
-    .tree-note { margin: 0.25rem 0 0; }
-    .tree-note summary { cursor: pointer; font-weight: 650; }
-    .tree-note p { max-width: 75ch; margin: 0.5rem 0 0; }
-    .tree-outline summary, .citations summary, .source-card summary { cursor: pointer; color: var(--accent); font-weight: 650; }
-    .citations summary, .tree-outline summary { width: fit-content; padding: 0.35rem 0; font-size: var(--text-sm); }
-    .tree-outline ul { margin: 0.55rem 0 0.2rem; padding-left: 1.4rem; }
-    .tree-outline li { margin: 0.4rem 0; }
-    .chart-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
-    .chart-legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.2rem; color: var(--muted); font-size: 0.82rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.42rem; }
     .legend-item.verified { color: var(--verified); }
     .legend-item.probable { color: var(--probable); }
@@ -395,105 +460,38 @@
       display: block; flex: 0 0 auto; width: 1rem; height: 1rem;
       fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
-    .family-grid {
-      display: grid;
+    .legend-line { width: 1.75rem; border-top: 2px dashed var(--rule); }
+    .legend-swatch { width: 0.9rem; height: 0.9rem; background: var(--branch); }
+    #branch-legend { display: contents; }
+
+    .fan-tooltip {
+      position: absolute; z-index: 2; top: var(--space-3); left: var(--space-3);
+      width: min(20rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem);
+      overflow: auto; padding: var(--space-4); border: 1px solid var(--rule);
+      background: var(--surface); color: var(--ink); pointer-events: none;
     }
-    .relative-card {
-      padding: 0.75rem 0; border-top: 1px solid var(--line);
+    .fan-tooltip h3 { margin: 0 0 var(--space-2); }
+    .fan-tooltip p { margin: var(--space-1) 0; font-size: var(--text-sm); }
+    .fan-segment { cursor: pointer; outline: none; }
+    .fan-segment > .fan-shape { fill: var(--fan-fill, var(--surface)); stroke: var(--page); stroke-width: 2; }
+    .fan-segment.fan-root > .fan-shape { fill: var(--accent); }
+    .fan-segment text { fill: var(--ink); font-size: 13px; text-anchor: middle; }
+    .fan-segment .fan-name { font-weight: 600; font-size: 14px; }
+    .fan-segment.fan-root text { fill: var(--on-accent); }
+    .fan-segment .fan-status { width: 13px; height: 13px; }
+    .fan-segment .fan-status path, .fan-segment .fan-status circle {
+      fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
     }
-    .relative-card p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.88rem; }
-    .focus-facts { display: grid; gap: 0.6rem; margin: 1rem 0; }
-    .focus-fact { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.7rem; }
-    .focus-fact dt { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
-    .focus-fact dd { margin: 0; font-weight: 650; }
-    .focus-profile-link {
-      min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 1px solid var(--accent);
-      border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent);
-      font-weight: 750;
-    }
-    .focus-profile-link:hover { filter: brightness(0.96); }
-    .person-drawer {
-      position: fixed; inset: 0 0 0 auto; width: min(29rem, calc(100vw - 1rem));
-      height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
-      overflow: hidden; border: 0; background: var(--surface); color: var(--ink);
-      box-shadow: var(--elevation-2);
-    }
-    .person-drawer {
-      transform: translateX(100%);
-      transition: transform var(--motion-exit) var(--ease-drawer),
-        overlay var(--motion-exit) allow-discrete, display var(--motion-exit) allow-discrete;
-    }
-    .person-drawer[open] { transform: none; transition-duration: var(--motion-drawer); }
-    @starting-style { .person-drawer[open] { transform: translateX(100%); } }
-    .person-drawer::backdrop {
-      background: rgb(12 24 21 / 38%); opacity: 0;
-      transition: opacity var(--motion-exit) ease,
-        overlay var(--motion-exit) allow-discrete, display var(--motion-exit) allow-discrete;
-    }
-    .person-drawer[open]::backdrop { opacity: 1; }
-    @starting-style { .person-drawer[open]::backdrop { opacity: 0; } }
-    .drawer-content { height: 100%; overflow-y: auto; padding: 1.25rem; }
-    .drawer-heading {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 1rem; margin-bottom: 0.8rem;
-    }
-    .drawer-heading h2 { margin: 0; overflow-wrap: anywhere; }
-    .drawer-close {
-      display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem;
-      border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-      background: var(--surface); color: var(--ink); font-size: 1.2rem;
-    }
-    .drawer-close:hover { background: var(--surface-muted); }
-    .drawer-section { margin-top: 1.25rem; }
-    .drawer-section h3 { margin-bottom: 0.65rem; }
-    .search-dialog {
-      width: min(42rem, calc(100vw - 2rem)); max-width: none;
-      max-height: min(82dvh, 48rem); margin: auto; padding: 1.25rem;
-      border: 1px solid var(--line); border-radius: var(--radius-lg);
-      background: var(--surface); color: var(--ink); box-shadow: var(--elevation-2);
-    }
-    .search-dialog::backdrop { background: rgb(12 24 21 / 42%); }
-    .search-dialog-heading {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .search-dialog-heading h2 { margin: 0; }
-    .search-dialog label { display: block; margin: 1rem 0 0.4rem; font-weight: 700; }
-    #global-person-search { width: 100%; min-height: 3rem; }
-    .search-help { margin: 0.5rem 0 0.75rem; color: var(--muted); font-size: 0.84rem; }
-    .global-search-results {
-      display: grid; gap: 0.25rem; max-height: 55dvh; overflow-y: auto;
-      margin: 0; padding: 0; list-style: none;
-    }
-    .global-search-results [role="option"] {
-      display: grid; gap: 0.15rem; min-height: 3rem; padding: 0.55rem 0.7rem;
-      border-radius: 0.55rem; cursor: pointer;
-    }
-    .global-search-results [role="option"]:hover,
-    .global-search-results [role="option"][aria-selected="true"] { background: var(--accent-soft); }
-    .search-result-detail { color: var(--muted); font-size: 0.8rem; }
-    .person-link {
-      min-height: 2.75rem; padding: 0.3rem 0; border-radius: 0.25rem;
-      color: var(--accent); font-weight: 750; text-align: left;
-    }
-    .person-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-    .status {
-      display: inline-flex; align-items: center; border-radius: 999px;
-      gap: var(--space-1); padding: 0.18rem 0.55rem; font-size: var(--text-xs); font-weight: 700;
-      line-height: 1.5; white-space: nowrap;
-    }
-    .status-verified { color: var(--verified); background: var(--verified-bg); }
-    .status-probable { color: var(--probable); background: var(--probable-bg); }
-    .status-other { color: var(--review); background: var(--review-bg); }
-    .status-icon { display: block; flex: 0 0 auto; width: 1rem; height: 1rem; }
-    .precision {
-      display: inline-block; margin-left: 0.3rem; color: var(--muted);
-      font-size: 0.74rem; font-weight: 650;
-    }
-    .empty-state {
-      padding: 1.4rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-md);
-      color: var(--muted); text-align: center;
-    }
-    .timeline-list { list-style: none; margin: 0; padding: 0; }
+    .fan-segment.fan-root .fan-status { color: var(--on-accent); }
+    .fan-link { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 3 5; pointer-events: none; }
+    .fan-segment[aria-pressed="true"] > .fan-shape, .fan-segment:focus-visible > .fan-shape { stroke: var(--ink); stroke-width: 4; }
+    .fan-segment:focus-visible > .fan-shape { stroke: var(--focus); }
+
+    .tree-outline { margin-top: 0.5rem; }
+    .tree-outline ul { margin: 0.4rem 0 0.2rem; padding-left: 1.4rem; }
+    .tree-outline li { margin: 0.35rem 0; }
+    .tree-outline summary, .tree-note summary { width: fit-content; padding: 0.6rem 0; font-size: var(--text-sm); }
+    .tree-note p { max-width: 75ch; margin: 0.5rem 0 0; }
     .timeline-filters, .source-filters {
       display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;
       margin-bottom: 1.25rem;
@@ -502,37 +500,66 @@
     .timeline-filters select, .source-filters select, .source-filters input { width: 100%; }
     .filter-reset { min-height: 2.75rem; padding: 0.55rem 0.75rem; }
     .filter-count { margin: 0 0 0.8rem; color: var(--muted); font-size: var(--text-sm); }
-    .timeline-item {
-      position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr);
-      column-gap: 2.5rem; padding-bottom: 1.5rem;
+    /* Timeline: a strip of events per year, then one band per decade */
+    .timeline-heading { display: flex; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
+    .timeline-heading .timeline-filters { flex: 0 1 38rem; margin: 0; }
+    .timeline-heading .field { flex: 1 1 11rem; }
+    .timeline-strip {
+      position: sticky; z-index: 3; top: var(--header-height); margin: 0 calc(var(--gutter) * -1);
+      background: #131210; color: #F2EADB; border-block: 1px solid var(--rule);
     }
-    .timeline-item::before {
-      position: absolute; top: 0.6rem; bottom: -0.6rem; left: 8.25rem;
-      width: 1px; background: var(--line-strong); opacity: 0.5; content: "";
+    .strip-scroll {
+      display: flex; overflow-x: auto; overscroll-behavior-x: contain; padding: 0 calc(var(--gutter) - 0.35rem);
+      scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #8E8674 transparent;
     }
-    .timeline-item:last-child::before {
-      display: none;
+    .strip-decade {
+      display: grid; grid-template-rows: 1.75rem auto; gap: 0.3rem; flex: 1 0 3.25rem; min-height: 4.25rem;
+      padding: 0.6rem 0.35rem 0.5rem; border: 0; border-radius: 0; background: transparent; color: inherit;
+      font-size: var(--text-xs); line-height: 1.2; text-align: left; white-space: nowrap; box-shadow: inset 0 -5px transparent;
     }
-    .timeline-year-marker {
-      margin: 0.75rem 0 0.75rem;
+    .strip-decade[aria-current] { font-weight: 700; box-shadow: inset 0 -5px var(--accent); }
+    .strip-decade:focus-visible { outline-color: #A5CBFF; outline-offset: -3px; }
+    span.strip-decade { color: #8E8674; }
+    .strip-undated { flex: 0 0 auto; margin-left: 0.75rem; }
+    .strip-undated > :first-child { align-self: end; font-size: var(--text-sm); }
+    .strip-bars { display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; gap: 1px; height: 100%; }
+    .strip-bar { display: flex; flex-direction: column; min-width: 0; height: 100%; justify-content: flex-end; }
+    .strip-bar i { display: block; background: #F2EADB; }
+    .strip-bar i.approximate, .key-bar.approximate { opacity: 0.5; }
+    .timeline-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.4rem; padding: 0.9rem 0; font-size: var(--text-sm); }
+    .timeline-key .filter-count { margin: 0; color: var(--ink); font-weight: 600; }
+    .timeline-key .event-mark { width: 1.25rem; height: 1.25rem; }
+    .key-bar { width: 0.4rem; height: 1rem; background: var(--ink); }
+    .timeline-decade {
+      display: grid; grid-template-columns: clamp(11rem, 19vw, 18rem) minmax(0, 1fr); gap: 0 2rem;
+      margin: 0 calc(var(--gutter) * -1); padding: 1.75rem var(--gutter) 2rem; border-top: 1px solid var(--rule);
+      scroll-margin-top: calc(var(--header-height) + 4.25rem);
     }
-    .timeline-year-marker h2 { margin: 0; font-size: 1.35rem; }
-    .timeline-date {
-      font-weight: 650; text-align: right;
-    }
-    .timeline-card {
-      position: relative; min-width: 0;
-    }
-    .timeline-card::before {
-      position: absolute; top: 0.5rem; left: -1.55rem; width: 0.65rem; height: 0.65rem;
-      border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--surface); content: "";
-    }
-    .timeline-card h3 {
-      margin: 0;
-    }
-    .timeline-card p { max-width: 70ch; margin: 0.15rem 0; color: var(--muted); line-height: 1.5; }
-    .timeline-date .precision { display: block; margin: 0; }
-    .timeline-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .timeline-decade:nth-child(even) { background: color-mix(in srgb, var(--surface-muted) 45%, var(--page)); }
+    .timeline-decade:last-child { border-bottom: 1px solid var(--rule); }
+    .decade-label { position: sticky; top: calc(var(--header-height) + 5.75rem); align-self: start; }
+    .decade-label h2 { margin: 0; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.95; }
+    .decade-label p { margin: 0.4rem 0 0; font-size: var(--text-sm); }
+    .year-groups, .event-list { margin: 0; padding: 0; list-style: none; }
+    .year-groups { display: grid; gap: 1.75rem; }
+    .year-group { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.6rem 1.5rem; }
+    .year-label { margin: 0; font-size: var(--text-lg); font-weight: 700; line-height: 1.3; }
+    .year-label span { display: block; color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
+    .event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2rem; }
+    .event { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.85rem; align-items: start; }
+    .event-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; }
+    .event-head h3, .event-head h4 { margin: 0; font: 600 1rem/1.5 var(--body-font); }
+    .event p { max-width: 60ch; margin: 0; overflow-wrap: anywhere; }
+    .event .person-card { margin: 0.2rem 0; }
+    .event .quiet-note { margin: 0.2rem 0 0; font-size: var(--text-sm); }
+    .event-mark { --mark: var(--event-other); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--mark); color: var(--event-icon); }
+    .event-mark[data-kind="birth"] { --mark: var(--event-birth); }
+    .event-mark[data-kind="union"] { --mark: var(--event-union); }
+    .event-mark[data-kind="death"] { --mark: var(--event-death); }
+    .event-mark[data-kind="place"] { --mark: var(--event-place); }
+    .event-mark[data-kind="work"] { --mark: var(--event-work); }
+    .event-mark[data-unverified] { border: 2px dashed var(--mark); background: transparent; color: var(--mark); }
+    .event-mark svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .profile-layout { display: grid; grid-template-columns: minmax(17rem, 0.36fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
     .people-index { position: sticky; top: 1rem; }
     .people-index input { width: 100%; margin-bottom: 0.75rem; }
@@ -543,8 +570,7 @@
       width: 100%; min-height: 2.75rem; padding: 0.65rem; border: 0; border-radius: 0.55rem;
       background: transparent; color: var(--ink); text-align: left;
     }
-    .people-list button:hover { background: var(--surface-muted); }
-    .people-list button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 750; }
+    .people-list button[aria-current="true"] { background: var(--accent-soft); font-weight: 600; }
     .profile-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
     .profile-title > :first-child { min-width: 0; overflow-wrap: anywhere; }
     .profile-title h2 { margin-bottom: 0.2rem; font-size: 1.75rem; }
@@ -565,12 +591,6 @@
       padding: 0.75rem 0; border-top: 1px solid var(--line);
     }
     .relationship-card p { margin: 0.45rem 0 0; color: var(--muted); line-height: 1.5; }
-    .citations {
-      margin-top: 0.35rem;
-    }
-    .citation-list { display: grid; gap: 0.55rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
-    .citation-item { padding: 0.65rem; border-radius: 0.55rem; background: var(--surface-muted); }
-    .citation-item p { margin: 0.3rem 0; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
     .source-grid { display: grid; gap: 0.65rem; }
     .source-people { margin-top: 0.9rem; }
     .source-people h3 { margin-bottom: 0.35rem; font-size: 1rem; }
@@ -582,210 +602,126 @@
     .source-type { display: inline-block; margin-left: 0.4rem; color: var(--muted); font-size: 0.76rem; font-weight: 600; }
     .source-details { padding: 0.65rem 0 0 0.35rem; line-height: 1.5; }
     .source-details p { margin: 0.4rem 0; color: var(--muted); }
-    .report-footer {
-      margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 0.82rem; line-height: 1.5;
+    @media (hover: hover) and (pointer: fine) {
+      .nav-button:not([aria-current]):hover { box-shadow: inset 0 -5px var(--surface-muted); }
+      .button-plain:hover { background: var(--surface-muted); }
+      .button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+      .search-trigger:hover, .quiet-select:hover { background: color-mix(in srgb, var(--surface-muted) 80%, var(--line-strong)); }
+      .icon-button:hover, .zoom-button:hover:not(:disabled) { background: color-mix(in srgb, var(--surface-muted) 80%, var(--line-strong)); }
+      .control-button:not([aria-pressed="true"]):hover { background: var(--surface-muted); }
+      .person-link:hover, .person-card:hover .person-card-name, .recent-focus-button:hover {
+        text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em;
+      }
+      .people-list button:hover { background: var(--surface-muted); }
     }
-    .report-about { margin-top: 0.8rem; color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
-    .report-about summary { width: fit-content; min-height: 2.75rem; padding: 0.5rem 0; color: var(--accent); cursor: pointer; font-weight: 700; }
-    .report-about p { max-width: 80ch; margin: 0.4rem 0; }
-    #announcer { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
+    /* Wide screens read years left to right, so quiet decades stay short. */
+    @media (min-width: 1100px) {
+      .timeline-decade .year-groups { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2rem; }
+      .timeline-decade .year-group { grid-template-columns: minmax(0, 1fr); align-content: start; }
+      .timeline-decade .year-group[data-events="2"] { grid-column: span 2; }
+      .timeline-decade .year-group[data-events="many"] { grid-column: 1 / -1; }
+      .timeline-decade .year-label span { display: inline; margin-left: 0.4rem; }
+    }
+    @media (max-width: 1000px) { .search-trigger kbd { display: none; } }
     @media (max-width: 900px) {
-      .app-shell { grid-template-columns: 12.5rem minmax(0, 1fr); }
-      .workspace { padding-right: 1.25rem; padding-left: 1.25rem; }
       .profile-layout { grid-template-columns: 1fr; }
       .people-index { position: static; }
       .people-list { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); max-height: 18rem; }
     }
     @media (max-width: 760px) {
-      html { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-      .app-shell {
-        display: block; min-height: 100dvh; height: auto; overflow: visible;
+      .timeline-decade { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.25rem 1.75rem; }
+      .decade-label { position: static; display: flex; align-items: baseline; gap: 0.75rem; }
+      .decade-label h2 { font-size: 3rem; }
+      .year-group { grid-template-columns: minmax(0, 1fr); }
+      .year-label span { display: inline; margin-left: 0.4rem; }
+      :root {
+        --header-height: calc(3.25rem + env(safe-area-inset-top, 0px));
+        --tab-bar-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
       }
-      .app-header {
-        position: fixed; z-index: 5; inset: auto 0 0; height: auto; gap: 0;
-        padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
-        overflow: visible; border: 0; border-top: 1px solid var(--line);
-        background: var(--surface);
-      }
-      .brand { display: none; }
+      .app-header { padding-top: env(safe-area-inset-top, 0px); }
       .primary-nav {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        width: 100%; gap: 0.15rem; overflow: visible; padding: 0;
+        position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0; height: var(--tab-bar-height); padding-bottom: env(safe-area-inset-bottom, 0px);
+        border-top: 1px solid var(--rule); background: var(--page);
       }
       .nav-button {
-        display: flex; flex-direction: column; justify-content: center; gap: 0.2rem;
-        width: 100%; min-width: 0; min-height: 3.25rem; padding: 0.35rem 0.1rem;
-        font-size: 0.72rem; line-height: 1.2; text-align: center; white-space: normal;
+        flex-direction: column; justify-content: center; gap: 0.15rem;
+        font-size: 0.75rem; line-height: 1.2; min-height: 0; box-shadow: inset 0 4px transparent;
       }
-      .sidebar-footer { display: none; }
-      .workspace {
-        display: block; width: 100%; height: auto; min-height: 100dvh;
-        padding: 0.8rem 1rem calc(6rem + env(safe-area-inset-bottom)); overflow: visible;
-      }
-      .workspace-topbar { margin-bottom: 0.5rem; }
-      .tree-chart-region, .recent-focus:not([hidden]) ~ .tree-chart-region {
-        height: calc(100dvh - 23rem); min-height: 22rem;
-      }
+      .nav-button svg { display: block; }
+      .nav-button[aria-current="page"] { box-shadow: inset 0 4px var(--accent); }
+      .search-trigger { justify-content: center; width: 2.75rem; padding: 0; border: 0; }
+      .search-trigger span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .search-trigger svg { width: 1.375rem; height: 1.375rem; }
+      .workspace { padding-bottom: calc(var(--tab-bar-height) + 1.5rem); }
     }
     @media (max-width: 600px) {
-      .brand { min-width: 0; }
-      .workspace-context { gap: 0; flex-direction: column; align-items: flex-start; }
-      .report-meta { font-size: var(--text-xs); }
-      .theme-control label { display: none; }
-      .theme-control select { min-width: 0; }
-      .page-heading { align-items: flex-start; flex-direction: column; }
       .field { flex: 1 1 9rem; }
+      .tree-toolbar h1 { flex-basis: 100%; }
+      .tree-toolbar-controls { width: 100%; }
       .tree-toolbar-controls .field, .button-group, .button-group .control-button { flex: 1 1 auto; }
       .control-button { padding-inline: 0.5rem; }
       .timeline-filters .field, .source-filters .field { flex: 1 1 9rem; min-width: 0; }
-      .timeline-item { grid-template-columns: 1fr; padding-left: 1.4rem; }
-      .timeline-item::before { left: 0.3rem; }
-      .timeline-date { text-align: left; }
-      .timeline-date .precision { display: inline; margin-left: 0.3rem; }
-      .timeline-card { position: static; }
-      .timeline-card::before { left: 0; }
-      .panel { padding: 0.9rem; }
-      .tree-search-trigger kbd, .chart-help { display: none; }
-      .tree-toolbar-controls { width: 100%; }
-      .tree-toolbar-main { flex-basis: 100%; }
-      h1 { font-size: 1.6rem; }
+      .timeline-heading .timeline-filters { flex-basis: 100%; }
+      .event-list { gap: 1.25rem; }
+      .panel { padding: 1rem; }
+      .tree-toolbar { padding-block: 0.7rem; }
+      .tree-toolbar-controls .chart-type-field { flex-grow: 2; }
+      .year-strip { height: 3.5rem; }
+      .band-label { padding: 0.9rem 0 0 0.75rem; }
       .person-drawer {
         inset: auto 0 0; width: 100%; height: min(82dvh, 48rem);
-        max-height: calc(100dvh - env(safe-area-inset-top)); border-radius: 1rem 1rem 0 0;
+        max-height: calc(100dvh - env(safe-area-inset-top, 0px)); border: 0; border-radius: 1rem 1rem 0 0;
         transform: translateY(100%);
       }
       @starting-style { .person-drawer[open] { transform: translateY(100%); } }
-      .drawer-content { padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
-      .search-dialog { padding: 1rem; }
+      .person-drawer[data-dragging] { transition: none; }
+      .drawer-heading { padding-top: 1.5rem; touch-action: none; }
+      .drawer-heading::before {
+        position: absolute; top: 0.6rem; left: calc(50% - 1.25rem); width: 2.5rem; height: 0.25rem;
+        border-radius: 999px; background: var(--line-strong); opacity: 0.6; content: "";
+      }
+      .search-dialog { margin-top: 1rem; padding: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after, ::backdrop { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
   <style>__FAMILY_CHART_VENDOR_CSS__</style>
-  <style>
-    #tree-chart.f3.f3-cont, #tree-chart .f3.f3-cont {
-      position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none;
-      background: var(--surface); color: var(--ink); font-family: var(--body-font);
-    }
-    #tree-chart.f3, #tree-chart .f3 {
-      --background-color: transparent;
-      --genderless-color: var(--surface);
-      --text-color: var(--ink);
-      color: var(--ink); font-family: var(--body-font);
-    }
-    #tree-chart.f3 .f3-nav-cont, #tree-chart .f3 .f3-nav-cont { display: none; }
-    #tree-chart.f3 .card-body-rect, #tree-chart .f3 .card-body-rect {
-      fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5;
-    }
-    #tree-chart.f3 .card_cont.status-verified .card-body-rect,
-    #tree-chart .f3 .card_cont.status-verified .card-body-rect { stroke: var(--verified); }
-    #tree-chart.f3 .card_cont.status-probable .card-body-rect,
-    #tree-chart .f3 .card_cont.status-probable .card-body-rect { stroke: var(--probable); }
-    #tree-chart.f3 .card_cont.status-other .card-body-rect,
-    #tree-chart .f3 .card_cont.status-other .card-body-rect { stroke: var(--review); stroke-dasharray: 5 3; }
-    #tree-chart.f3 .card_cont:hover .card-body-rect,
-    #tree-chart.f3 .card_cont:focus-visible .card-body-rect,
-    #tree-chart .f3 .card_cont:hover .card-body-rect,
-    #tree-chart .f3 .card_cont:focus-visible .card-body-rect {
-      stroke: var(--accent); stroke-width: 3;
-    }
-    #tree-chart.f3 .card-main-outline, #tree-chart .f3 .card-main-outline { stroke: var(--accent); stroke-width: 3; }
-    #tree-chart.f3 .text-overflow-mask, #tree-chart .f3 .text-overflow-mask { display: none; }
-    #tree-chart.f3 .card-main .card-body-rect, #tree-chart .f3 .card-main .card-body-rect { fill: var(--accent-soft); }
-    #tree-chart.f3 .genderless-icon rect, #tree-chart .f3 .genderless-icon rect { fill: var(--surface-muted); }
-    #tree-chart.f3 .genderless-icon path, #tree-chart .f3 .genderless-icon path { fill: var(--muted); }
-    #tree-chart.f3 .card-text text, #tree-chart .f3 .card-text text { fill: var(--ink); }
-    #tree-chart.f3 .card-avatar-bg, #tree-chart .f3 .card-avatar-bg {
-      fill: var(--surface-muted); stroke: var(--line-strong); stroke-width: 1;
-    }
-    #tree-chart.f3 .card-avatar-initials, #tree-chart .f3 .card-avatar-initials {
-      fill: var(--accent); font: 650 18px var(--body-font);
-    }
-    #tree-chart.f3 .card-text .card-name, #tree-chart .f3 .card-text .card-name {
-      fill: var(--ink); font-size: 15px; font-weight: 700;
-    }
-    #tree-chart.f3 .card-text .card-status, #tree-chart .f3 .card-text .card-status { font-size: 12px; }
-    #tree-chart.f3 .card-text .card-detail, #tree-chart .f3 .card-text .card-detail {
-      fill: var(--muted); font-size: 12px;
-    }
-    #tree-chart.f3 .card-status-icon, #tree-chart .f3 .card-status-icon { fill: none; stroke-width: 2; }
-    #tree-chart.f3 .card_cont.status-verified .card-status-icon,
-    #tree-chart .f3 .card_cont.status-verified .card-status-icon { color: var(--verified); }
-    #tree-chart.f3 .card_cont.status-probable .card-status-icon,
-    #tree-chart .f3 .card_cont.status-probable .card-status-icon { color: var(--probable); }
-    #tree-chart.f3 .card_cont.status-other .card-status-icon,
-    #tree-chart .f3 .card_cont.status-other .card-status-icon { color: var(--review); }
-    #tree-chart.f3 .card_cont.status-verified .card-text .card-status,
-    #tree-chart .f3 .card_cont.status-verified .card-text .card-status { fill: var(--verified); }
-    #tree-chart.f3 .card_cont.status-probable .card-text .card-status,
-    #tree-chart .f3 .card_cont.status-probable .card-text .card-status { fill: var(--probable); }
-    #tree-chart.f3 .card_cont.status-other .card-text .card-status,
-    #tree-chart .f3 .card_cont.status-other .card-text .card-status { fill: var(--review); }
-    #tree-chart.f3 .link, #tree-chart .f3 .link { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
-    #tree-chart.f3 svg.main_svg text, #tree-chart .f3 svg.main_svg text { font-family: var(--body-font); }
-    #tree-chart.f3 .card_cont, #tree-chart .f3 .card_cont { cursor: pointer; }
-    .third-party-notices { margin-top: 1rem; color: var(--muted); font-size: 0.8rem; }
-    .third-party-notices summary { cursor: pointer; color: var(--accent); font-weight: 700; }
-    .third-party-notices pre {
-      max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-      padding: 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
-      background: var(--surface-muted); color: var(--ink); font: 0.72rem/1.45 monospace;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand" aria-label="Family Origins">
-        <span class="brand-mark" aria-hidden="true">FO</span>
-        <span><span class="brand-name">Family Origins</span><span class="brand-caption">Private family atlas</span></span>
-      </div>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <button class="nav-button" type="button" data-view-target="tree-view" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5.5" cy="19" r="2.5"></circle><circle cx="18.5" cy="19" r="2.5"></circle><path d="M12 7.5V12M5.5 16.5V12h13v4.5"></path></svg><span>Family tree</span></button>
-        <button class="nav-button" type="button" data-view-target="timeline-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3v18"></path><circle cx="6" cy="7" r="2"></circle><circle cx="6" cy="16" r="2"></circle><path d="M11 7h9M11 16h6"></path></svg><span>Timeline</span></button>
-        <button class="nav-button" type="button" data-view-target="people-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.9 .9 3 2.9 3 5.4"></path></svg><span>People &amp; profiles</span></button>
-        <button class="nav-button" type="button" data-view-target="sources-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"></path></svg><span>Sources</span></button>
-      </nav>
-      <div class="sidebar-footer">
-        <strong>Private workspace</strong>
-        <span>Generated locally from your family database.</span>
-      </div>
-    </header>
+  <header class="app-header">
+    <span class="brand">Family Origins</span>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="nav-button" type="button" data-view-target="tree-view" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5.5" cy="19" r="2.5"></circle><circle cx="18.5" cy="19" r="2.5"></circle><path d="M12 7.5V12M5.5 16.5V12h13v4.5"></path></svg><span>Family tree</span></button>
+      <button class="nav-button" type="button" data-view-target="timeline-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3v18"></path><circle cx="6" cy="7" r="2"></circle><circle cx="6" cy="16" r="2"></circle><path d="M11 7h9M11 16h6"></path></svg><span>Timeline</span></button>
+      <button class="nav-button" type="button" data-view-target="people-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.9 .9 3 2.9 3 5.4"></path></svg><span>People</span></button>
+      <button class="nav-button" type="button" data-view-target="sources-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"></path></svg><span>Sources</span></button>
+    </nav>
+    <div class="header-actions">
+      <button id="open-person-search" class="search-trigger" type="button" aria-haspopup="dialog" aria-controls="person-search-dialog" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <span>Find a person</span>
+        <kbd aria-hidden="true">Ctrl / ⌘ K</kbd>
+      </button>
+      <select id="theme-select" class="quiet-select" aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </header>
 
-    <main id="main-content" class="workspace">
-      <div class="workspace-topbar">
-        <div class="workspace-context">
-          <span class="privacy-pill">Private, read-only</span>
-          <span id="generated-at" class="report-meta"></span>
-        </div>
-        <div class="topbar-actions">
-          <div class="theme-control">
-            <label for="theme-select">Theme</label>
-            <select id="theme-select" aria-label="Color theme">
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    <section id="tree-view" class="view tree-view" aria-labelledby="tree-focus-label">
+  <main id="main-content" class="workspace">
+    <section id="tree-view" class="view" aria-labelledby="tree-focus-label">
+      <div class="tree-stage">
       <div class="tree-toolbar">
-        <div class="tree-toolbar-main">
-          <h1 id="tree-focus-label">Family tree</h1>
-        </div>
+        <h1 id="tree-focus-label">Family tree</h1>
         <div class="tree-toolbar-controls">
-          <button id="open-person-search" class="tree-search-trigger" type="button" aria-haspopup="dialog" aria-controls="person-search-dialog" aria-keyshortcuts="Control+K Meta+K">
-            <span>Find a person</span>
-            <kbd aria-hidden="true">Ctrl / ⌘ K</kbd>
-          </button>
           <div class="field">
             <label class="visually-hidden" for="tree-generations">Generations</label>
-            <select id="tree-generations">
+            <select id="tree-generations" class="quiet-select">
               <option value="2">2 generations</option>
               <option value="3">3 generations</option>
               <option value="4" selected>4 generations</option>
@@ -809,50 +745,48 @@
         </div>
       </div>
       <nav id="recent-focus" class="recent-focus" aria-label="Recently focused people" hidden>
-        <span class="recent-focus-label">Recent focus</span>
+        <span>Recent</span>
         <ol id="recent-focus-list" class="recent-focus-list"></ol>
       </nav>
       <p id="chart-mode-note" class="quiet-note" hidden></p>
       <div class="tree-chart-region">
-        <div class="tree-chart-viewport">
-          <div id="tree-chart" class="chart-scroll" role="region" aria-label="Scrollable family tree chart" tabindex="0"></div>
-          <div id="fan-chart-tooltip" class="fan-tooltip" role="tooltip" hidden></div>
-          <div class="chart-toolbar">
-            <div class="chart-zoom" role="group" aria-label="Chart view controls">
-              <button id="chart-zoom-out" class="zoom-button" type="button" aria-label="Zoom out">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path></svg>
-              </button>
-              <output id="chart-zoom-level" class="zoom-level" aria-live="polite">100%</output>
-              <button id="chart-zoom-in" class="zoom-button" type="button" aria-label="Zoom in">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
-              </button>
-              <button id="chart-zoom-reset" class="zoom-button" type="button" aria-label="Reset zoom">Reset</button>
-              <button id="chart-fit" class="zoom-button" type="button" aria-label="Fit chart to screen">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg>
-              </button>
-              <button id="chart-centre-focus" class="zoom-button" type="button" aria-label="Centre chart on focus">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
-              </button>
-            </div>
+        <div id="tree-chart" role="region" aria-label="Family tree chart. Use the arrow keys to pan and plus or minus to zoom." tabindex="0"></div>
+        <div id="fan-chart-tooltip" class="fan-tooltip" role="tooltip" hidden></div>
+        <div class="chart-toolbar">
+          <div class="chart-zoom" role="group" aria-label="Chart view controls">
+            <button id="chart-zoom-out" class="zoom-button" type="button" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path></svg>
+            </button>
+            <button id="chart-zoom-reset" class="zoom-button" type="button"><span id="chart-zoom-level">100%</span></button>
+            <button id="chart-zoom-in" class="zoom-button" type="button" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+            </button>
+            <button id="chart-fit" class="zoom-button" type="button" aria-label="Fit chart to screen" title="Fit to screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg>
+            </button>
+            <button id="chart-centre-focus" class="zoom-button" type="button" aria-label="Centre the chart" title="Centre the chart">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+            </button>
           </div>
         </div>
       </div>
-      <div class="chart-footer">
-        <div class="chart-legend" aria-label="Research status legend">
-          <span class="legend-item verified">
-            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4L19 6"></path></svg>
-            Verified
-          </span>
-          <span class="legend-item probable">
-            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v5l3 2"></path></svg>
-            Probable
-          </span>
-          <span class="legend-item review">
-            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3L2.8 20h18.4L12 3z"></path><path d="M12 9v4M12 16h.01"></path></svg>
-            Other / needs review
-          </span>
-        </div>
-        <p id="chart-help" class="chart-help">Scroll or swipe to pan; use the chart controls to zoom, fit, or centre on focus.</p>
+      <div id="year-strip" class="year-strip" role="img" hidden></div>
+      <div class="chart-legend" role="group" aria-label="Chart legend">
+        <span class="legend-item verified">
+          <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4L19 6"></path></svg>
+          Verified
+        </span>
+        <span class="legend-item probable">
+          <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v5l3 2"></path></svg>
+          Probable
+        </span>
+        <span class="legend-item review">
+          <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3L2.8 20h18.4L12 3z"></path><path d="M12 9v4M12 16h.01"></path></svg>
+          Other / needs review
+        </span>
+        <span class="legend-item"><span class="legend-line" aria-hidden="true"></span>Parent link not verified</span>
+        <span id="branch-legend"></span>
+      </div>
       </div>
       <details id="tree-outline" class="tree-outline">
         <summary>Accessible text outline</summary>
@@ -862,19 +796,14 @@
         <summary>About these relationships</summary>
         <p>Follow recorded parent-child links. Unknown ancestors are left open; the chart never creates placeholder people. Family connections are shown as recorded. Biological, adoptive, and legal relationships are not inferred, and parent roles are not assumed from gender.</p>
       </details>
-      <dialog id="tree-person-detail" class="person-drawer" aria-labelledby="drawer-person-name">
-        <div id="tree-person-detail-content" class="drawer-content"></div>
-      </dialog>
     </section>
 
     <section id="timeline-view" class="view" aria-labelledby="timeline-heading" hidden>
-      <div class="page-heading">
+      <div class="page-heading timeline-heading">
         <div>
           <h1 id="timeline-heading">Timeline</h1>
-          <p class="lede">Recorded family events, grouped by decade. Dates and their precision are shown as entered.</p>
+          <p class="lede">Recorded family events by decade. Dates are shown as entered; one marked circa, before or after sits at its recorded year.</p>
         </div>
-      </div>
-      <div class="panel">
         <div class="timeline-filters" role="group" aria-label="Timeline filters">
           <div class="field">
             <label for="timeline-person">Person</label>
@@ -884,17 +813,24 @@
             <label for="timeline-type">Event type</label>
             <select id="timeline-type"></select>
           </div>
-          <button id="timeline-clear-filters" class="control-button filter-reset" type="button" hidden>Clear filters</button>
+          <button id="timeline-clear-filters" class="button button-plain" type="button" hidden>Clear filters</button>
         </div>
-        <p id="timeline-count" class="filter-count" aria-live="polite"></p>
-        <ol id="timeline-list" class="timeline-list"></ol>
       </div>
+      <nav id="timeline-strip" class="timeline-strip" aria-label="Jump to a decade"></nav>
+      <div class="timeline-key">
+        <p id="timeline-count" class="filter-count" aria-live="polite"></p>
+        <span class="legend-item"><span class="event-mark" aria-hidden="true"></span>Verified event</span>
+        <span class="legend-item"><span class="event-mark" data-unverified aria-hidden="true"></span>Not verified</span>
+        <span class="legend-item"><span class="key-bar approximate" aria-hidden="true"></span>Approximate date in the strip</span>
+        <span>Initials use the tree’s branch colours</span>
+      </div>
+      <div id="timeline-list"></div>
     </section>
 
     <section id="people-view" class="view" aria-labelledby="people-heading" hidden>
       <div class="page-heading">
         <div>
-          <h1 id="people-heading">People &amp; profiles</h1>
+          <h1 id="people-heading">People</h1>
           <p class="lede">Each profile brings together recorded facts, family connections, events and sources. Uncertainty is shown rather than hidden.</p>
         </div>
       </div>
@@ -933,31 +869,34 @@
     </section>
 
     <footer class="report-footer">
-      This private report is read-only and may be incomplete. Keep it in private storage and share it only with permission.
+      <p>Private, read-only report. <span id="generated-at"></span>. It may be incomplete. Keep it in private storage and share it only with permission.</p>
+      <details>
+        <summary>About this report</summary>
+        <p>This offline snapshot is generated locally from the Family Origins SQLite database. To refresh it after research records change, run <code>python scripts\family_web.py</code>.</p>
+        <p>Person, event, relationship, and source IDs are internal references used for stable links and citation matching; they are not evidence or conclusions.</p>
+        <p>Only information recorded in the research database is shown. Missing details are not inferred, and uncertain claims remain marked for review.</p>
+      </details>
+      <details>
+        <summary>Third-party software notices</summary>
+        <p>The pedigree uses family-chart 0.9.0 and D3 7.9.0, embedded locally for offline use.</p>
+        <pre>__THIRD_PARTY_LICENSES__</pre>
+      </details>
     </footer>
-    <details class="report-about">
-      <summary>About this report</summary>
-      <p>This offline snapshot is generated locally from the Family Origins SQLite database. To refresh it after research records change, run <code>python scripts\family_web.py</code>.</p>
-      <p>Person, event, relationship, and source IDs are internal references used for stable links and citation matching; they are not evidence or conclusions.</p>
-      <p>Only information recorded in the research database is shown. Missing details are not inferred, and uncertain claims remain marked for review.</p>
-    </details>
-    <details class="third-party-notices">
-      <summary>Third-party software notices</summary>
-      <p>The pedigree uses family-chart 0.9.0 and D3 7.9.0, embedded locally for offline use.</p>
-      <pre>__THIRD_PARTY_LICENSES__</pre>
-    </details>
-    <p id="announcer" aria-live="polite" aria-atomic="true"></p>
-    </main>
-  </div>
+    <p id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <dialog id="tree-person-detail" class="person-drawer" aria-labelledby="drawer-person-name">
+    <div id="tree-person-detail-content" class="drawer-content"></div>
+  </dialog>
 
   <dialog id="person-search-dialog" class="search-dialog" aria-labelledby="person-search-heading">
     <div class="search-dialog-heading">
       <h2 id="person-search-heading">Find a person</h2>
-      <button id="close-person-search" class="drawer-close" type="button" aria-label="Close search">
+      <button id="close-person-search" class="icon-button" type="button" aria-label="Close search">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
-    <label for="global-person-search">Search names</label>
+    <label class="visually-hidden" for="global-person-search">Search names</label>
     <input id="global-person-search" type="search" autocomplete="off" aria-controls="global-search-results" aria-activedescendant="">
     <p id="global-search-help" class="search-help">Type a name. Use the arrow keys to browse results and Enter to select.</p>
     <ul id="global-search-results" class="global-search-results" role="listbox" aria-label="People"></ul>
@@ -969,7 +908,13 @@
   <script>
     (() => {
       "use strict";
-      const DATA = JSON.parse(document.getElementById("family-report-data").textContent);
+      const reportData = document.getElementById("family-report-data").textContent;
+      if (reportData.startsWith("__")) {
+        // This file was opened directly instead of the report generated from it.
+        document.querySelector("main").innerHTML = "<h1>This is the empty page template</h1><p>It contains no family data. To build and open the real atlas, run <code>python scripts\\family_web.py --open</code> from the project folder.</p>";
+        return;
+      }
+      const DATA = JSON.parse(reportData);
       const peopleById = new Map(DATA.people.map(person => [person.id, person]));
       const sourcesById = new Map(DATA.sources.map(source => [source.id, source]));
       const relationships = DATA.relationships;
@@ -979,8 +924,10 @@
         profilePersonId: DATA.defaultPersonId,
         chart: "pedigree",
         orientation: "landscape",
-        chartZoom: 1,
+        selectedPersonId: null,
+        treeRoot: null,
         recentFocusIds: [],
+        detailsOpener: null,
         restoreFocusAfterDetailsClose: true,
       };
       let appliedHash = null;
@@ -988,7 +935,7 @@
       let activeSearchIndex = -1;
       let suppressSearchFocusRestore = false;
       let searchReturnFocus = null;
-      let familyChartInstance = null;
+      let branchByPersonId = new Map();
       const svgNS = "http://www.w3.org/2000/svg";
       const byId = id => document.getElementById(id);
       const fanTooltip = byId("fan-chart-tooltip");
@@ -1043,6 +990,49 @@
       function personInitials(name) {
         return String(name).trim().split(/\s+/).slice(0, 2)
           .map(part => Array.from(part)[0] || "").join("").toLocaleUpperCase() || "?";
+      }
+
+      // Branch colours follow the tree's focus person, one per recorded grandparent.
+      // Anyone outside those lines, or in more than one of them, stays neutral.
+      function assignBranches(rootId) {
+        if (!peopleById.has(rootId)) return;
+        const lines = new Map();
+        const visit = (id, branch) => {
+          if (!lines.has(id)) lines.set(id, new Set());
+          if (lines.get(id).has(branch)) return;
+          lines.get(id).add(branch);
+          for (const edge of parentEdges(id)) visit(edge.person1Id, branch);
+        };
+        const parentIds = [...new Set(parentEdges(rootId).map(edge => edge.person1Id))];
+        const grandparentIds = [...new Set(parentIds.flatMap(id => parentEdges(id).map(edge => edge.person1Id)))];
+        grandparentIds.slice(0, 4).forEach(visit);
+        const ownLine = new Set([rootId, ...parentIds]);
+        branchByPersonId = new Map([...lines]
+          .filter(([id, branches]) => branches.size === 1 && !ownLine.has(id))
+          .map(([id, branches]) => [id, [...branches][0]]));
+      }
+
+      function setBranch(node, personId) {
+        const branch = branchByPersonId.get(personId);
+        if (branch === undefined) delete node.dataset.branch;
+        else node.dataset.branch = String(branch);
+      }
+
+      function createAvatar(person, large = false) {
+        const avatar = element("span", large ? "avatar avatar-large" : "avatar", personInitials(person.name));
+        avatar.setAttribute("aria-hidden", "true");
+        setBranch(avatar, person.id);
+        return avatar;
+      }
+
+      function createPersonCard(person, detail = vitalLine(person), tag = "button") {
+        const card = element(tag, "person-card");
+        if (tag === "button") card.type = "button";
+        const text = element("span", "person-card-text");
+        text.append(element("span", "person-card-name", person.name));
+        text.append(element("span", "person-card-detail", detail));
+        card.append(createAvatar(person), text);
+        return card;
       }
 
       function addPrecision(parent, precision) {
@@ -1112,6 +1102,7 @@
       }
 
       function activateView(viewId) {
+        const changed = byId(viewId).hidden;
         for (const section of document.querySelectorAll(".view")) {
           section.hidden = section.id !== viewId;
         }
@@ -1120,6 +1111,7 @@
           else button.removeAttribute("aria-current");
         }
         if (viewId !== "tree-view") closePersonDetails(false);
+        if (changed) window.scrollTo(0, 0);
       }
 
       function openProfile(personId) {
@@ -1151,11 +1143,13 @@
         return {viewId: "tree-view", personId: DATA.defaultPersonId};
       }
 
-      function applyHashRoute(openDetails = false) {
+      function applyHashRoute(openDetails) {
         const hash = window.location.hash;
         if (hash === appliedHash && !openDetails) return;
         appliedHash = hash;
         const route = parseHashRoute();
+        // A link or history step to a person opens their details unless the caller decides.
+        openDetails ??= Boolean(route.hasPersonId);
         if (route.viewId === "people-view") {
           state.profilePersonId = route.personId;
           state.treePersonId = route.personId;
@@ -1171,41 +1165,56 @@
         }
         if (route.viewId === "sources-view") return;
         state.treePersonId = route.personId || DATA.defaultPersonId;
+        assignBranches(state.treePersonId);
         rememberRecentFocus(state.treePersonId);
         renderTree();
-        if (openDetails || route.hasPersonId) openPersonDetails();
+        if (openDetails) openPersonDetails();
+        else closePersonDetails(false);
       }
 
       function navigateTo(route, options = {}) {
         const nextHash = `#${route}`;
         if (window.location.hash !== nextHash) window.location.hash = route;
-        applyHashRoute(Boolean(options.openDetails));
+        applyHashRoute(options.openDetails ?? false);
       }
 
       function focusTreeCard(personId) {
-        const cards = byId("tree-chart").querySelectorAll("[data-person-id]");
-        const card = [...cards].find(candidate => candidate.dataset.personId === personId);
-        if (card) {
-          card.focus({preventScroll: true});
-          card.scrollIntoView({block: "center", inline: "center"});
-        }
+        const card = chartNode(personId);
+        if (card) card.focus({preventScroll: true});
       }
 
+      function setDrawerInset() {
+        document.querySelector(".tree-chart-region").style.setProperty("--drawer-inset", `${chartInsets().right}px`);
+      }
+
+      // A side panel on wide screens leaves the chart usable; phones get a modal sheet.
       function openPersonDetails() {
         const drawer = byId("tree-person-detail");
-        if (!drawer.open) drawer.showModal();
+        if (!drawer.open) {
+          if (wideScreen.matches) drawer.show();
+          else drawer.showModal();
+        }
         const closeButton = byId("close-tree-details");
         if (closeButton) closeButton.focus({preventScroll: true});
+        if (byId("tree-view").hidden) return;
+        setDrawerInset();
+        markSelectedPerson();
+        if (state.selectedPersonId) revealPerson(state.selectedPersonId);
+      }
+
+      function showPersonDetails(personId, opener = null) {
+        const person = peopleById.get(personId);
+        if (!person) return;
+        state.selectedPersonId = personId;
+        state.detailsOpener = opener;
+        renderFocusDetails(person);
+        openPersonDetails();
       }
 
       function closePersonDetails(restoreFocus = true) {
         const drawer = byId("tree-person-detail");
         state.restoreFocusAfterDetailsClose = restoreFocus;
-        if (drawer.open) {
-          drawer.close();
-        } else if (restoreFocus) {
-          requestAnimationFrame(() => focusTreeCard(state.treePersonId));
-        }
+        if (drawer.open) drawer.close();
       }
 
       function focusTreePerson(personId, options = {}) {
@@ -1216,7 +1225,7 @@
         navigateTo(`tree/${encodeURIComponent(personId)}`, {
           openDetails: options.openDetails !== false,
         });
-        byId("announcer").textContent = `${person.name} is now the tree focus.`;
+        byId("announcer").textContent = `The tree is now centred on ${person.name}.`;
       }
 
       function rememberRecentFocus(personId) {
@@ -1269,8 +1278,9 @@
           option.setAttribute("role", "option");
           option.setAttribute("aria-selected", String(index === activeSearchIndex));
           option.dataset.personId = person.id;
-          option.append(element("strong", "", person.name));
-          option.append(element("span", "search-result-detail", vitalLine(person)));
+          const card = createPersonCard(person, vitalLine(person), "span");
+          addStatus(card, person.status);
+          option.append(card);
           option.addEventListener("click", () => chooseGlobalSearchResult(person.id));
           option.addEventListener("pointermove", () => setActiveSearchOption(index));
           list.append(option);
@@ -1364,15 +1374,6 @@
         for (const child of node.children) walkTree(child, callback);
       }
 
-      function escapeChartText(value) {
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
       function canUseFamilyChart(root) {
         const seen = new Set();
         let supported = true;
@@ -1385,284 +1386,393 @@
         return supported;
       }
 
-      function buildFamilyChartData(focusId) {
-        const byPersonId = new Map(DATA.people.map(person => [
-          person.id,
-          {
-            id: person.id,
-            data: {
-              name: person.name,
-              birthDate: person.birthDate,
-              deathDate: person.deathDate,
-              status: person.status,
-              citationCount: person.citations.length,
-            },
-            rels: {parents: [], spouses: [], children: []},
-          },
-        ]));
-        for (const relationship of relationships) {
-          if (relationship.type !== "parent-child") continue;
-          const parent = byPersonId.get(relationship.person1Id);
-          const child = byPersonId.get(relationship.person2Id);
-          if (!parent || !child) continue;
-          parent.rels.children.push(child.id);
-          child.rels.parents.push(parent.id);
-        }
-        for (const person of byPersonId.values()) {
-          person.rels.parents = [...new Set(person.rels.parents)];
-          person.rels.children = [...new Set(person.rels.children)];
-        }
-        const focus = byPersonId.get(focusId);
-        return [focus, ...[...byPersonId.values()].filter(person => person.id !== focusId)];
+      // Charts share one stage: fixed bands behind, one pannable layer in front.
+      const LANDSCAPE_HEADER = 84;
+      const wideScreen = window.matchMedia("(min-width: 761px)");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let chartStage = null;
+      let chartSize = "";
+
+      function chartInsets() {
+        const drawer = byId("tree-person-detail");
+        return {
+          top: chartStage && chartStage.orientation === "landscape" ? LANDSCAPE_HEADER : 0,
+          right: drawer.open && wideScreen.matches ? drawer.offsetWidth : 0,
+          // On phones the zoom bar is as wide as a card, so keep people clear of it.
+          bottom: wideScreen.matches ? 0 : 68,
+        };
       }
 
-      function renderFamilyChart(focusId, generations) {
-        if (!window.f3 || typeof window.f3.createChart !== "function") {
-          byId("tree-chart").replaceChildren(element("p", "empty-state", "The offline pedigree chart could not be loaded."));
-          byId("announcer").textContent = "The offline pedigree chart could not be loaded.";
-          updateChartZoom();
-          return;
-        }
+      function constrainChart(transform) {
+        if (!chartStage) return transform;
         const container = byId("tree-chart");
-        container.replaceChildren();
-        container.classList.add("f3", "f3-cont");
-        const chart = window.f3.createChart(container, buildFamilyChartData(focusId));
-        chart
-          .setSingleParentEmptyCard(false)
-          .setShowSiblingsOfMain(false)
-          .setAncestryDepth(Math.max(0, generations - 1))
-          .setProgenyDepth(0)
-          .setCardXSpacing(state.orientation === "landscape" ? 304 : 272)
-          .setCardYSpacing(state.orientation === "landscape" ? 124 : 160)
-          .setTransitionTime(chartTransitionTime());
-        if (state.orientation === "landscape") chart.setOrientationHorizontal();
-        else chart.setOrientationVertical();
+        const insets = chartInsets();
+        const {k} = transform;
+        const settle = (offset, start, end, length) => {
+          const size = length * k;
+          if (size <= end - start) return start + (end - start - size) / 2;
+          return Math.min(start, Math.max(end - size, offset));
+        };
+        return window.d3.zoomIdentity.translate(
+          settle(transform.x, 0, container.clientWidth - insets.right, chartStage.width),
+          settle(transform.y, insets.top, container.clientHeight - insets.bottom, chartStage.height),
+        ).scale(k);
+      }
 
-        const cards = chart.setCardSvg();
-        cards
-          .setCardDim({w: 248, h: 104, text_x: 70, text_y: 12, img_w: 60, img_h: 60, img_x: 4, img_y: 8})
-          .setMiniTree(false)
-          .setCardDisplay([
-            data => escapeChartText(truncateName(data.data.name || "Name not recorded", 21)),
-            data => escapeChartText(vitalLine(data.data)),
-            data => escapeChartText(`${data.data.status || "Unspecified"} · ${data.data.citationCount} ${data.data.citationCount === 1 ? "citation" : "citations"}`),
-          ])
-          .setOnCardClick((_event, datum) => focusTreePerson(datum.data.id))
-          .setOnCardUpdate(function(datum) {
-            const person = peopleById.get(datum.data.id);
-            if (!person) return;
-            const generation = datum.data.main ? 0 : datum.is_ancestry ? -datum.depth : datum.depth;
-            const citationCount = person.citations.length;
-            const label = `${person.name}. ${vitalLine(person)}. Research status ${person.status || "Unspecified"}. ${citationCount} source ${citationCount === 1 ? "link" : "links"}. ${generationText(generation)}. Select as focus person.`;
-            this.setAttribute("tabindex", "0");
-            this.setAttribute("role", "button");
-            this.setAttribute("aria-pressed", String(Boolean(datum.data.main)));
-            this.setAttribute("aria-label", label);
-            this.dataset.personId = person.id;
-            this.classList.add(statusClass(person.status));
-            const image = this.querySelector(".card_image");
-            if (image && !image.querySelector(".card-avatar-bg")) {
-              const avatar = svgElement("g", {class: "card-avatar"});
-              avatar.append(svgElement("circle", {cx: 32, cy: 30, r: 22, class: "card-avatar-bg"}));
-              const initialsText = svgElement("text", {
-                x: 32, y: 36, class: "card-avatar-initials", "text-anchor": "middle",
-              });
-              initialsText.textContent = personInitials(person.name);
-              avatar.append(initialsText);
-              image.replaceChildren(avatar);
-            }
-            const cardText = this.querySelector(".card-text text");
-            if (cardText) {
-              const lines = cardText.querySelectorAll("tspan");
-              if (lines[0]) lines[0].classList.add("card-name");
-              if (lines[1]) lines[1].classList.add("card-detail");
-              lines.forEach((line, index) => {
-                line.setAttribute("dy", index === 0 ? "14" : "18");
-              });
-              if (lines[2]) {
-                lines[2].classList.add("card-status");
-                lines[2].setAttribute("x", "17");
-                if (!this.querySelector(".card-status-icon")) {
-                  const bounds = lines[2].getBBox();
-                  const statusIcon = createStatusIcon(person.status, "card-status-icon");
-                  statusIcon.setAttribute("x", "0");
-                  statusIcon.setAttribute("y", String(bounds.y + (bounds.height - 12) / 2));
-                  statusIcon.setAttribute("width", "12");
-                  statusIcon.setAttribute("height", "12");
-                  cardText.parentElement.append(statusIcon);
-                }
-              }
-              if (!cardText.querySelector(".card-generation")) {
-                const generationLabel = document.createElementNS(svgNS, "tspan");
-                generationLabel.setAttribute("x", "0");
-                generationLabel.setAttribute("dy", "18");
-                generationLabel.setAttribute("class", "card-detail card-generation");
-                generationLabel.textContent = generationText(generation);
-                cardText.append(generationLabel);
-              }
-            }
-            if (!this.dataset.keyboardBound) {
-              this.addEventListener("keydown", event => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  focusTreePerson(event.currentTarget.dataset.personId);
-                }
-              });
-              this.dataset.keyboardBound = "true";
-            }
-          });
-        chart.updateMainId(focusId);
-        familyChartInstance = chart;
-        const zoomBehavior = chart.svg.parentElement && chart.svg.parentElement.__zoomObj;
-        if (!zoomBehavior || typeof zoomBehavior.on !== "function") {
-          throw new Error("The family-chart zoom handler is unavailable.");
-        }
-        // Keep the zoom readout in sync without replacing the library's handler.
-        zoomBehavior.on("zoom.family-origins-controls", updateChartZoom);
-        const compactLayout = window.matchMedia("(max-width: 760px)").matches;
-        chart.updateTree({
-          initial: false,
-          tree_position: compactLayout ? "inherit" : "fit",
-          scale: 1,
-          transition_time: 0,
-        });
-        if (compactLayout) {
-          // On phones, start at a readable size beside the focus card. In landscape,
-          // ancestors extend to the left, so the focus card sits near the right edge.
-          const scale = 0.75;
-          const main = chart.store.getTree().data[0];
-          const focusX = state.orientation === "landscape"
-            ? container.clientWidth - (248 / 2) * scale - 12
-            : container.clientWidth / 2;
-          const position = window.d3.zoomIdentity
-            .translate(focusX - main.x * scale, container.clientHeight / 2 - main.y * scale)
-            .scale(scale);
-          zoomBehavior.transform(window.d3.select(chart.svg.parentElement), position);
+      function paintChart(transform) {
+        if (!chartStage) return;
+        const container = byId("tree-chart");
+        const {x, y, k} = transform;
+        chartStage.layer.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+        for (const band of chartStage.bands) {
+          const size = band.size * k;
+          if (chartStage.orientation === "landscape") {
+            band.node.style.left = `${x + band.start * k}px`;
+            band.node.style.width = `${size}px`;
+            const fitted = (size - 28) / (band.name.length * 0.52);
+            band.title.style.fontSize = `${Math.max(14, Math.min(28, fitted))}px`;
+            band.title.textContent = fitted < 14 ? band.shortName : band.name;
+            band.node.toggleAttribute("data-compact", size < 150);
+          } else {
+            band.node.style.top = `${y + band.start * k}px`;
+            band.node.style.height = `${band.last ? container.clientHeight : size}px`;
+            band.label.style.transform = `scale(${Math.max(0.6, Math.min(1, k))})`;
+          }
         }
         updateChartZoom();
       }
 
-      function updateChartZoom(readFamilyChart = true) {
-        const svg = byId("tree-chart").querySelector("svg");
-        const zoomOut = byId("chart-zoom-out");
-        const zoomIn = byId("chart-zoom-in");
-        const fitButton = byId("chart-fit");
-        const centreButton = byId("chart-centre-focus");
-        if (!svg) {
-          zoomOut.disabled = true;
-          zoomIn.disabled = true;
-          fitButton.disabled = true;
-          centreButton.disabled = true;
-          byId("chart-zoom-level").textContent = `${Math.round(state.chartZoom * 100)}%`;
-          return;
+      const chartZoom = window.d3.zoom()
+        .scaleExtent([0.1, 2])
+        .clickDistance(4)
+        .filter(event => event.type === "wheel" ? event.ctrlKey || event.metaKey : !event.button && !event.ctrlKey)
+        .constrain(constrainChart)
+        .on("zoom", event => paintChart(event.transform));
+
+      function chartSelection() {
+        return window.d3.select(byId("tree-chart"));
+      }
+
+      function chartTransform() {
+        return window.d3.zoomTransform(byId("tree-chart"));
+      }
+
+      function moveChart(transform, animate = true) {
+        const target = constrainChart(transform);
+        const selection = chartSelection().interrupt();
+        if (animate && !reducedMotion.matches) {
+          selection.transition().duration(200).ease(window.d3.easeCubicOut).call(chartZoom.transform, target);
+        } else {
+          selection.call(chartZoom.transform, target);
         }
-        fitButton.disabled = false;
-        centreButton.disabled = false;
-        if (state.chart === "pedigree" && familyChartInstance) {
-          if (readFamilyChart) {
-            const scale = Number(window.f3.handlers.getCurrentZoom(familyChartInstance.svg).k);
-            if (Number.isFinite(scale)) state.chartZoom = scale;
-          }
-          byId("chart-zoom-level").textContent = `${Math.round(state.chartZoom * 100)}%`;
-          zoomOut.disabled = state.chartZoom <= 0.1;
-          zoomIn.disabled = state.chartZoom >= 2;
-          return;
-        }
-        state.chartZoom = Math.max(0.1, state.chartZoom);
-        svg.setAttribute("width", String(Math.round(Number(svg.dataset.baseWidth) * state.chartZoom)));
-        svg.setAttribute("height", String(Math.round(Number(svg.dataset.baseHeight) * state.chartZoom)));
-        byId("chart-zoom-level").textContent = `${Math.round(state.chartZoom * 100)}%`;
-        zoomOut.disabled = state.chartZoom <= 0.1;
-        zoomIn.disabled = state.chartZoom >= 2;
+      }
+
+      function updateChartZoom() {
+        const scale = chartTransform().k;
+        const percent = `${Math.round(scale * 100)}%`;
+        byId("chart-zoom-level").textContent = percent;
+        byId("chart-zoom-reset").setAttribute("aria-label", `Zoom is ${percent}. Reset to 100%`);
+        byId("chart-zoom-out").disabled = !chartStage || scale <= 0.1;
+        byId("chart-zoom-in").disabled = !chartStage || scale >= 2;
+        for (const id of ["chart-zoom-reset", "chart-fit", "chart-centre-focus"]) byId(id).disabled = !chartStage;
+      }
+
+      // Zoom about the middle of the visible chart.
+      function setChartZoom(scale) {
+        if (!chartStage) return;
+        const container = byId("tree-chart");
+        const insets = chartInsets();
+        const current = chartTransform();
+        const k = Math.min(2, Math.max(0.1, scale));
+        const centre = [
+          (container.clientWidth - insets.right) / 2,
+          (container.clientHeight + insets.top - insets.bottom) / 2,
+        ];
+        const point = current.invert(centre);
+        moveChart(window.d3.zoomIdentity.translate(centre[0] - point[0] * k, centre[1] - point[1] * k).scale(k));
       }
 
       function changeChartZoom(amount) {
-        if (state.chart === "pedigree" && familyChartInstance) {
-          const nextZoom = Math.min(2, Math.max(0.1, Math.round((state.chartZoom + amount) * 10) / 10));
-          window.f3.handlers.zoomTo(familyChartInstance.svg, nextZoom);
-          state.chartZoom = nextZoom;
-          updateChartZoom(false);
-          return;
-        }
-        state.chartZoom = Math.min(2, Math.max(0.1, Math.round((state.chartZoom + amount) * 10) / 10));
-        updateChartZoom();
+        setChartZoom(Math.round((chartTransform().k + amount) * 10) / 10);
       }
 
-      function chartScrollBehavior() {
-        return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      function centreChart(scale, animate) {
+        if (!chartStage) return;
+        const container = byId("tree-chart");
+        const insets = chartInsets();
+        const {focus} = chartStage;
+        moveChart(window.d3.zoomIdentity.translate(
+          (container.clientWidth - insets.right) / 2 - focus.x * scale,
+          (container.clientHeight + insets.top - insets.bottom) / 2 - focus.y * scale,
+        ).scale(scale), animate);
       }
 
-      function chartTransitionTime() {
-        return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+      function fitScale() {
+        const container = byId("tree-chart");
+        const insets = chartInsets();
+        return Math.max(0.1, Math.min(
+          1,
+          (container.clientWidth - insets.right) / chartStage.width,
+          (container.clientHeight - insets.top - insets.bottom) / chartStage.height,
+        ));
       }
 
       function fitChartToScreen() {
-        const container = byId("tree-chart");
-        const svg = container.querySelector("svg");
-        if (!svg) return;
-        if (state.chart === "pedigree" && familyChartInstance) {
-          familyChartInstance.updateTree({
-            initial: false,
-            tree_position: "fit",
-            scale: 1,
-            transition_time: chartTransitionTime(),
-          });
-          updateChartZoom();
-          return;
-        }
-        const width = Number(svg.dataset.baseWidth);
-        const height = Number(svg.dataset.baseHeight);
-        if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return;
-        svg.style.transform = "";
-        svg.style.marginLeft = "0";
-        svg.style.marginTop = "0";
-        const availableWidth = Math.max(1, container.clientWidth - 24);
-        const availableHeight = Math.max(1, container.clientHeight - 24);
-        state.chartZoom = Math.max(0.1, Math.min(1, availableWidth / width, availableHeight / height));
-        updateChartZoom(false);
-        svg.style.marginLeft = `${Math.max(0, (container.clientWidth - Number(svg.getAttribute("width"))) / 2)}px`;
-        svg.style.marginTop = `${Math.max(0, (container.clientHeight - Number(svg.getAttribute("height"))) / 2)}px`;
-        container.scrollTo({left: 0, top: 0, behavior: chartScrollBehavior()});
+        if (chartStage) centreChart(fitScale(), true);
       }
 
       function centreChartOnFocus() {
-        if (state.chart === "pedigree" && familyChartInstance) {
-          familyChartInstance.updateTree({
-            initial: false,
-            tree_position: "main_to_middle",
-            scale: state.chartZoom,
-            transition_time: chartTransitionTime(),
-          });
-          updateChartZoom();
-          return;
-        }
+        if (chartStage) centreChart(chartTransform().k, true);
+      }
+
+      function chartNode(personId) {
+        return [...byId("tree-chart").querySelectorAll("[data-person-id]")]
+          .find(node => node.dataset.personId === personId);
+      }
+
+      // Pan only as far as needed to bring a person clear of the edges and the drawer.
+      function revealPerson(personId, animate = true) {
+        const node = chartNode(personId);
+        if (!node || !chartStage) return;
+        const insets = chartInsets();
+        const view = byId("tree-chart").getBoundingClientRect();
+        const box = (node.querySelector(".fan-shape") || node).getBoundingClientRect();
+        const shift = (low, high, start, end) => {
+          if (high - low > end - start) return (start + end - low - high) / 2;
+          return low < start ? start - low : high > end ? end - high : 0;
+        };
+        const dx = shift(box.left, box.right, view.left + 12, view.right - insets.right - 12);
+        const dy = shift(box.top, box.bottom, view.top + insets.top + 12, view.bottom - insets.bottom - 12);
+        const {x, y, k} = chartTransform();
+        moveChart(window.d3.zoomIdentity.translate(x + dx, y + dy).scale(k), animate);
+      }
+
+      function enableChartInput() {
         const container = byId("tree-chart");
-        const target = [...container.querySelectorAll("[data-person-id]")]
-          .find(node => node.dataset.personId === state.treePersonId);
-        if (!target) return;
-        const svg = container.querySelector("svg");
-        const previousTransition = svg.style.transition;
-        svg.style.transition = "none";
-        svg.style.transform = "";
-        container.scrollTo({left: 0, top: 0, behavior: "auto"});
-        svg.getBoundingClientRect();
-        const containerRect = container.getBoundingClientRect();
-        const focusShape = target.matches(".fan-root")
-          ? target.querySelector("circle")
-          : target.querySelector("rect") || target.querySelector("path") || target;
-        const targetRect = focusShape.getBoundingClientRect();
-        const dx = containerRect.left + container.clientWidth / 2
-          - (targetRect.left + targetRect.width / 2);
-        const dy = containerRect.top + container.clientHeight / 2
-          - (targetRect.top + targetRect.height / 2);
-        svg.style.transform = `translate(${dx}px, ${dy}px)`;
-        svg.style.transition = previousTransition;
+        chartSelection().call(chartZoom).on("dblclick.zoom", null);
+        // A plain wheel pans the chart, then lets the page scroll once an edge is reached.
+        container.addEventListener("wheel", event => {
+          if (event.ctrlKey || event.metaKey || !chartStage) return;
+          const unit = event.deltaMode === 1 ? 24 : 1;
+          const {x, y, k} = chartTransform();
+          const next = constrainChart(window.d3.zoomIdentity
+            .translate(x - event.deltaX * unit, y - event.deltaY * unit).scale(k));
+          if (Math.abs(next.x - x) < 0.5 && Math.abs(next.y - y) < 0.5) return;
+          event.preventDefault();
+          moveChart(next, false);
+        }, {passive: false});
+        container.addEventListener("keydown", event => {
+          if (event.ctrlKey || event.metaKey || event.altKey || !chartStage) return;
+          const pan = {ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80]}[event.key];
+          if (pan) {
+            const {x, y, k} = chartTransform();
+            moveChart(window.d3.zoomIdentity.translate(x + pan[0], y + pan[1]).scale(k), false);
+          } else if (event.key === "+" || event.key === "=") {
+            changeChartZoom(0.1);
+          } else if (event.key === "-") {
+            changeChartZoom(-0.1);
+          } else {
+            return;
+          }
+          event.preventDefault();
+        });
+        container.addEventListener("focusin", event => {
+          const node = event.target.closest("[data-person-id]");
+          if (node && node.matches(":focus-visible")) revealPerson(node.dataset.personId, false);
+        });
+        // Browsers may still scroll a clipped box to reach a focused card.
+        container.addEventListener("scroll", () => container.scrollTo(0, 0));
+        new ResizeObserver(() => {
+          const size = `${container.clientWidth}x${container.clientHeight}`;
+          if (!container.clientWidth || size === chartSize) return;
+          chartSize = size;
+          drawChart();
+        }).observe(container);
+      }
+
+      function showChartMessage(message) {
+        chartStage = null;
+        const container = byId("tree-chart");
+        delete container.dataset.orientation;
+        container.replaceChildren(element("p", "chart-message empty-state", message));
+        updateChartZoom();
       }
 
       function generationText(generation) {
-        const steps = Math.abs(generation);
-        if (steps === 0) return "Focus person";
-        return `${steps} generation${steps === 1 ? "" : "s"} back`;
+        if (generation === 0) return "Centre person";
+        return `${generation} generation${generation === 1 ? "" : "s"} back`;
+      }
+
+      function generationName(generation, short = false) {
+        const names = short
+          ? ["Centre", "Parents", "Grand", "Great"]
+          : ["Centre person", "Parents", "Grandparents", "Great-grandparents"];
+        return names[generation] || `${generation - 2}× great${short ? "" : "-grandparents"}`;
+      }
+
+      function birthRange(people) {
+        const known = people.filter(person => Number.isFinite(dateSortKey(person.birthDate)))
+          .sort((a, b) => dateSortKey(a.birthDate) - dateSortKey(b.birthDate));
+        if (!known.length) return "Birth dates not recorded";
+        const [first, last] = [known[0], known[known.length - 1]]
+          .map(person => shortDate(person.birthDate, person.birthPrecision));
+        return first === last ? `Born ${first}` : `Born ${first} – ${last}`;
+      }
+
+      // The vendored library arranges ordinary trees. Loops, repeated ancestors and
+      // more than two recorded parents use the simple slot layout instead.
+      function crossPositions(root) {
+        const positions = new Map();
+        if (canUseFamilyChart(root) && window.f3 && typeof window.f3.calculateTree === "function") {
+          const nodes = new Map();
+          walkTree(root, node => nodes.set(node.person.id, node));
+          const people = new Map([...nodes.keys()].map(id => [id, {
+            id, data: {}, rels: {parents: [], spouses: [], children: []},
+          }]));
+          for (const [id, node] of nodes) {
+            for (const parent of node.children) {
+              people.get(id).rels.parents.push(parent.person.id);
+              people.get(parent.person.id).rels.children.push(id);
+            }
+          }
+          const layout = window.f3.calculateTree([...people.values()], {
+            main_id: root.person.id, node_separation: 100, level_separation: 100,
+            single_parent_empty_card: false, is_horizontal: false, progeny_depth: 0,
+          });
+          for (const item of layout.data) positions.set(nodes.get(item.data.id), item.x / 100);
+        }
+        const all = [];
+        walkTree(root, node => all.push(node));
+        if (all.some(node => !Number.isFinite(positions.get(node)))) {
+          measure(root);
+          assignSlots(root);
+          for (const node of all) positions.set(node, node.slotCenter);
+        }
+        const least = Math.min(...positions.values());
+        for (const node of all) positions.set(node, positions.get(node) - least + 0.5);
+        return positions;
+      }
+
+      function createTreeCard(node, withAvatar) {
+        const {person} = node;
+        const card = createPersonCard(person);
+        card.classList.add("tree-card", statusClass(person.status));
+        if (!withAvatar) card.querySelector(".avatar").remove();
+        if (node.branch !== undefined) card.dataset.branch = String(node.branch);
+        const detail = card.querySelector(".person-card-detail");
+        const meta = element("span", "person-card-meta");
+        detail.replaceWith(meta);
+        meta.append(detail);
+        addStatus(meta, person.status);
+        card.title = person.name;
+        card.dataset.personId = person.id;
+        card.setAttribute("aria-label", chartLabel(node));
+        card.addEventListener("click", () => showPersonDetails(person.id));
+        return card;
+      }
+
+      function chartLabel(node) {
+        const {person, relationship} = node;
+        const count = person.citations.length;
+        return [
+          person.name,
+          vitalSentence(person),
+          generationText(node.generation),
+          `Research status ${person.status || "Unspecified"}`,
+          relationship && `Parent link ${relationship.status || "Unspecified"}`,
+          node.cycle && "A loop in the recorded parents was left out",
+          `${count} source ${count === 1 ? "link" : "links"}`,
+          "Show details.",
+        ].filter(Boolean).join(". ");
+      }
+
+      function linkIsVerified(node) {
+        return node.relationship && node.relationship.status === "Verified";
+      }
+
+      function renderPedigree(root) {
+        const container = byId("tree-chart");
+        const landscape = state.orientation === "landscape";
+        const phone = !wideScreen.matches;
+        const cross = crossPositions(root);
+        const nodes = [...cross.keys()].sort((a, b) => a.generation - b.generation);
+        const deepest = Math.max(...nodes.map(node => node.generation));
+        const rows = Math.max(...cross.values()) + 0.5;
+        const viewWidth = container.clientWidth;
+        const viewHeight = container.clientHeight - (landscape ? LANDSCAPE_HEADER : 0);
+        const cardHeight = landscape ? 80 : 86;
+        const minimum = landscape ? 90 : phone ? 168 : 180;
+        // Shrink a little to avoid scrolling, but never below a readable size.
+        const room = landscape ? viewHeight / (rows * minimum) : viewWidth / (rows * minimum);
+        const scale = phone ? 1 : Math.min(1, Math.max(0.85, room));
+        const step = Math.max(minimum, Math.min(landscape ? 130 : 280, (landscape ? viewHeight : viewWidth) / scale / rows));
+        const focusSize = landscape ? (phone ? 184 : 264) : 0;
+        const depth = landscape
+          ? Math.max(phone ? 228 : 236, deepest ? (viewWidth / scale - focusSize) / deepest : 0)
+          : Math.max(148, Math.min(190, viewHeight / scale / (deepest + 1)));
+        const bandSize = generation => landscape && generation === 0 ? focusSize : depth;
+        const bandStart = generation => (deepest - generation) * depth;
+        const cardWidth = generation => landscape
+          ? Math.min(320, bandSize(generation) - (generation ? 40 : 24))
+          : step - 16;
+        const position = node => landscape
+          ? {x: bandStart(node.generation) + bandSize(node.generation) / 2, y: cross.get(node) * step}
+          : {x: cross.get(node) * step, y: bandStart(node.generation) + 42 + cardHeight / 2};
+
+        const layer = element("div", "chart-layer");
+        const extent = deepest * depth + bandSize(0);
+        const width = landscape ? extent : rows * step;
+        const height = landscape ? rows * step : extent;
+        const links = svgElement("svg", {width, height, "aria-hidden": "true"});
+        layer.append(links);
+        for (const child of nodes) {
+          for (const parent of child.children) {
+            const from = position(parent);
+            const to = position(child);
+            // Turn just before the divider so the line never hides behind it.
+            const turn = bandStart(parent.generation) + depth - 9;
+            const path = landscape
+              ? `M ${from.x + cardWidth(parent.generation) / 2} ${from.y} H ${turn} V ${to.y} H ${to.x - cardWidth(child.generation) / 2}`
+              : `M ${from.x} ${from.y + cardHeight / 2} V ${turn} H ${to.x} V ${to.y - cardHeight / 2}`;
+            links.append(svgElement("path", {
+              d: path, class: linkIsVerified(parent) ? "tree-edge" : "tree-edge unverified",
+            }));
+          }
+        }
+        for (const node of nodes) {
+          const point = position(node);
+          const card = createTreeCard(node, landscape);
+          const size = cardWidth(node.generation);
+          Object.assign(card.style, {
+            left: `${point.x - size / 2}px`, top: `${point.y - cardHeight / 2}px`,
+            width: `${size}px`, height: `${cardHeight}px`,
+          });
+          layer.append(card);
+        }
+        const bands = [];
+        for (let generation = deepest; generation >= 0; generation -= 1) {
+          const people = nodes.filter(node => node.generation === generation).map(node => node.person);
+          const band = element("div", "chart-band");
+          band.dataset.generation = String(generation);
+          band.toggleAttribute("data-odd", generation % 2 === 0);
+          const label = element("div", "band-label");
+          const title = element("strong", "", generationName(generation));
+          label.append(title, element("span", "", birthRange(people)));
+          band.append(label);
+          bands.push({
+            node: band, label, title, name: generationName(generation), shortName: generationName(generation, true),
+            start: bandStart(generation), size: bandSize(generation), last: generation === 0,
+          });
+        }
+        chartStage = {orientation: state.orientation, layer, bands, width, height, focus: position(root)};
+        container.dataset.orientation = state.orientation;
+        container.replaceChildren(...bands.map(band => band.node), layer);
+        if (!deepest) {
+          const message = element("p", "chart-message", `No parents are recorded for ${root.person.name}.`);
+          container.prepend(message);
+        }
+        centreChart(scale, false);
+        if (landscape && !deepest) moveChart(window.d3.zoomIdentity.scale(scale), false);
       }
 
       function snapshotText(value) {
@@ -1675,11 +1785,29 @@
         return `Snapshot from ${label}, ${match[4]}`;
       }
 
+      // Short dates keep their precision, so "circa 1870" never reads as 1870.
+      function shortDate(value, precision) {
+        if (!value) return "";
+        const year = /^\d{4}(-\d{2}){0,2}$/.test(value) ? value.slice(0, 4) : value;
+        const prefix = {circa: "c. ", before: "before ", after: "after "}[precision] || "";
+        return prefix + year;
+      }
+
       function vitalLine(person) {
-        const parts = [];
-        if (person.birthDate) parts.push(`b. ${person.birthDate}`);
-        if (person.deathDate) parts.push(`d. ${person.deathDate}`);
-        return parts.join(" · ") || "Dates not recorded";
+        const birth = shortDate(person.birthDate, person.birthPrecision);
+        const death = shortDate(person.deathDate, person.deathPrecision);
+        if (birth && death) return `${birth} – ${death}`;
+        if (birth) return `b. ${birth}`;
+        return death ? `d. ${death}` : "Dates not recorded";
+      }
+
+      function vitalSentence(person) {
+        const part = (label, date, precision) => date
+          ? [`${label} ${date}${precision ? ` (${precision})` : ""}`] : [];
+        return [
+          ...part("Birth", person.birthDate, person.birthPrecision),
+          ...part("Death", person.deathDate, person.deathPrecision),
+        ].join(". ") || "Dates not recorded";
       }
 
       function wrapName(value, maxCharacters, maxLines) {
@@ -1719,172 +1847,6 @@
         return lines.length ? lines : ["Name not recorded"];
       }
 
-      function truncateName(value, maxCharacters) {
-        const characters = Array.from(String(value));
-        if (characters.length <= maxCharacters) return characters.join("");
-        if (maxCharacters < 2) return "…";
-        return `${characters.slice(0, maxCharacters - 1).join("")}…`;
-      }
-
-      function svgCard(node, x, y, width, height) {
-        const person = node.person;
-        const details = [vitalLine(person)];
-        if (node.cycle) details.push("Possible relationship cycle omitted");
-        const statusText = person.status || "Unspecified";
-        const citationCount = person.citations.length;
-        const citationDescription = `${citationCount} source ${citationCount === 1 ? "link" : "links"}`;
-        const aria = `${person.name}. ${details.join(". ")}. Research status ${statusText}. ${citationDescription}. Select as focus person.`;
-        const group = svgElement("g", {
-          class: `tree-card ${statusClass(person.status)}`,
-          tabindex: "0",
-          role: "button",
-          "aria-label": aria,
-        });
-        group.dataset.personId = person.id;
-        const rect = svgElement("rect", {x, y, width, height, rx: 12, ry: 12});
-        group.append(rect);
-        group.append(svgElement("circle", {
-          cx: x + 28, cy: y + 26, r: 14, class: "card-avatar-bg",
-        }));
-        const initials = svgElement("text", {
-          x: x + 28, y: y + 31, class: "card-avatar-initials",
-          "text-anchor": "middle",
-        });
-        initials.textContent = personInitials(person.name);
-        group.append(initials);
-        const name = svgElement("text", {x: x + 49, y: y + 20, class: "card-name"});
-        const nameLines = wrapName(person.name, 18, 2);
-        nameLines.forEach((line, index) => {
-          const row = svgElement("tspan", {x: x + 49, dy: index === 0 ? 0 : 16});
-          row.textContent = line;
-          name.append(row);
-        });
-        group.append(name);
-        const date = svgElement("text", {x: x + 13, y: y + 57, class: "card-detail"});
-        date.textContent = vitalLine(person);
-        group.append(date);
-        const statusIcon = createStatusIcon(person.status, "card-status-icon");
-        statusIcon.setAttribute("x", String(x + 13));
-        statusIcon.setAttribute("y", String(y + 72));
-        statusIcon.setAttribute("width", "12");
-        statusIcon.setAttribute("height", "12");
-        group.append(statusIcon);
-        const status = svgElement("text", {x: x + 29, y: y + 83, class: "card-status"});
-        status.textContent = statusText;
-        group.append(status);
-        const sources = svgElement("text", {
-          x: x + 14, y: y + 99, class: "card-source-count",
-        });
-        sources.textContent = `${citationCount} source${citationCount === 1 ? "" : "s"}`;
-        group.append(sources);
-        const title = svgElement("title");
-        title.textContent = aria;
-        group.append(title);
-        const choose = () => focusTreePerson(person.id);
-        group.addEventListener("click", choose);
-        group.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            choose();
-          }
-        });
-        return group;
-      }
-
-      function renderPedigree(root) {
-        measure(root);
-        assignSlots(root);
-        const cardWidth = 214;
-        const cardHeight = 110;
-        const gap = 58;
-        const slotSize = cardHeight + 26;
-        const padding = state.orientation === "portrait" ? 64 : 28;
-        let width;
-        let height;
-        const positions = new Map();
-        walkTree(root, node => {
-          const generation = node.generation;
-          if (state.orientation === "landscape") {
-            positions.set(node, {
-              x: padding + generation * (cardWidth + gap),
-              y: padding + node.slotCenter * slotSize - cardHeight / 2,
-            });
-          } else {
-            positions.set(node, {
-              x: padding + node.slotCenter * (cardWidth + 30) - cardWidth / 2,
-              y: padding + generation * (cardHeight + gap),
-            });
-          }
-        });
-        const nodes = [];
-        walkTree(root, node => nodes.push(node));
-        const deepest = Math.max(...nodes.map(node => node.generation));
-        if (state.orientation === "landscape") {
-          width = padding * 2 + (deepest + 1) * cardWidth + deepest * gap;
-          height = padding * 2 + root.span * slotSize;
-        } else {
-          width = padding * 2 + root.span * (cardWidth + 30);
-          height = padding * 2 + (deepest + 1) * cardHeight + deepest * gap;
-        }
-        const svg = svgElement("svg", {
-          class: "tree-svg",
-          width,
-          height,
-          viewBox: `0 0 ${width} ${height}`,
-          role: "group",
-          "aria-label": `${state.orientation} ancestor pedigree chart for ${root.person.name}`,
-        });
-        svg.dataset.baseWidth = String(width);
-        svg.dataset.baseHeight = String(height);
-        const title = svgElement("title");
-        title.textContent = `Ancestor pedigree for ${root.person.name}`;
-        svg.append(title);
-        for (let generation = 0; generation <= deepest; generation += 1) {
-          const label = svgElement("text", {
-            class: "tree-generation-label",
-            "aria-hidden": "true",
-            "text-anchor": state.orientation === "landscape" ? "middle" : "end",
-            x: state.orientation === "landscape"
-              ? padding + generation * (cardWidth + gap) + cardWidth / 2
-              : padding - 8,
-            y: state.orientation === "landscape"
-              ? 18
-              : padding + generation * (cardHeight + gap) + cardHeight / 2 + 4,
-          });
-          label.textContent = generationText(generation);
-          svg.append(label);
-        }
-        for (const child of nodes) {
-          for (const parent of child.children) {
-            const childPosition = positions.get(child);
-            const parentPosition = positions.get(parent);
-            let path;
-            if (state.orientation === "landscape") {
-              const x1 = childPosition.x + cardWidth;
-              const y1 = childPosition.y + cardHeight / 2;
-              const x2 = parentPosition.x;
-              const y2 = parentPosition.y + cardHeight / 2;
-              const middle = (x1 + x2) / 2;
-              path = `M ${x1} ${y1} C ${middle} ${y1}, ${middle} ${y2}, ${x2} ${y2}`;
-            } else {
-              const x1 = childPosition.x + cardWidth / 2;
-              const y1 = childPosition.y + cardHeight;
-              const x2 = parentPosition.x + cardWidth / 2;
-              const y2 = parentPosition.y;
-              const middle = (y1 + y2) / 2;
-              path = `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}`;
-            }
-            svg.append(svgElement("path", {d: path, class: "tree-edge"}));
-          }
-        }
-        for (const node of nodes) {
-          const position = positions.get(node);
-          svg.append(svgCard(node, position.x, position.y, cardWidth, cardHeight));
-        }
-        byId("tree-chart").replaceChildren(svg);
-        updateChartZoom();
-      }
-
       function polar(cx, cy, radius, angle) {
         return {x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle)};
       }
@@ -1920,51 +1882,40 @@
 
       function fanNodes(root) {
         const result = [];
-        function addParents(node, start, end, generation) {
-          if (generation >= Number(byId("tree-generations").value)) return;
-          const angleSize = (end - start) / node.children.length;
+        const addParents = (node, start, end) => {
+          // Keep the other half open when only one parent is recorded.
+          const share = (end - start) / Math.max(2, node.children.length);
           node.children.forEach((child, index) => {
-            const childStart = start + angleSize * index;
-            const childEnd = childStart + angleSize;
-            result.push({node: child, generation: generation + 1, start: childStart, end: childEnd});
-            addParents(child, childStart, childEnd, generation + 1);
+            const from = start + share * index;
+            result.push({node: child, start: from, end: from + share});
+            addParents(child, from, from + share);
           });
-        }
-        if (root.children.length) addParents(root, -Math.PI / 2, 3 * Math.PI / 2, 0);
+        };
+        addParents(root, -Math.PI, Math.PI);
         return result;
       }
 
-      function fanPersonLabel(person, generation) {
-        const birth = [person.birthDate, person.birthPlace].filter(Boolean).join(" · ");
-        const death = [person.deathDate, person.deathPlace].filter(Boolean).join(" · ");
-        const facts = [];
-        if (birth) facts.push(`Birth ${birth}`);
-        if (death) facts.push(`Death ${death}`);
-        if (!facts.length) facts.push("Dates and places not recorded");
-        const generationLabel = generationText(generation);
-        return `${person.name}. ${facts.join(". ")}. Research status ${person.status || "Unspecified"}. ${person.citations.length} source ${person.citations.length === 1 ? "link" : "links"}. ${generationLabel}. Select as focus person.`;
-      }
-
-      function showFanTooltip(person, generation) {
+      function showFanTooltip(node) {
+        const {person} = node;
         fanTooltip.replaceChildren();
         fanTooltip.append(element("h3", "", person.name));
-        const birth = [person.birthDate, person.birthPrecision, person.birthPlace]
-          .filter(Boolean).join(" · ");
-        const death = [person.deathDate, person.deathPrecision, person.deathPlace]
-          .filter(Boolean).join(" · ");
+        const birth = [person.birthDate, person.birthPrecision, person.birthPlace].filter(Boolean).join(" · ");
+        const death = [person.deathDate, person.deathPrecision, person.deathPlace].filter(Boolean).join(" · ");
         if (birth) fanTooltip.append(element("p", "", `Birth: ${birth}`));
         if (death) fanTooltip.append(element("p", "", `Death: ${death}`));
         if (!birth && !death) fanTooltip.append(element("p", "", "Dates and places are not recorded."));
-        const status = element("p");
-        status.append(element("span", "", "Research status: "));
+        const status = element("p", "", "Research status: ");
         addStatus(status, person.status);
         fanTooltip.append(status);
-        fanTooltip.append(element("p", "", `${person.citations.length} source ${person.citations.length === 1 ? "link" : "links"}`));
-        if (person.nameVariants) {
-          fanTooltip.append(element("p", "", `Other recorded names: ${person.nameVariants}`));
+        if (node.relationship) {
+          const link = element("p", "", "Parent link: ");
+          addStatus(link, node.relationship.status);
+          fanTooltip.append(link);
         }
+        fanTooltip.append(element("p", "", `${person.citations.length} source ${person.citations.length === 1 ? "link" : "links"}`));
+        if (person.nameVariants) fanTooltip.append(element("p", "", `Other recorded names: ${person.nameVariants}`));
         if (person.notes) fanTooltip.append(element("p", "", `Notes: ${person.notes}`));
-        fanTooltip.append(element("p", "", generationText(generation)));
+        fanTooltip.append(element("p", "", generationText(node.generation)));
         fanTooltip.hidden = false;
       }
 
@@ -1972,173 +1923,231 @@
         fanTooltip.hidden = true;
       }
 
-      function attachFanInteractions(node, person, generation) {
-        node.setAttribute("tabindex", "0");
-        node.setAttribute("role", "button");
-        node.setAttribute("aria-label", fanPersonLabel(person, generation));
-        node.setAttribute("aria-describedby", fanTooltip.id);
-        node.dataset.personId = person.id;
-        node.addEventListener("pointerenter", () => showFanTooltip(person, generation));
-        node.addEventListener("pointerleave", () => {
-          if (document.activeElement !== node) hideFanTooltip();
+      function createFanSegment(node, shape) {
+        const {person} = node;
+        const group = svgElement("g", {
+          class: "fan-segment", tabindex: "0", role: "button",
+          "aria-label": chartLabel(node), "aria-describedby": fanTooltip.id,
         });
-        node.addEventListener("focus", () => showFanTooltip(person, generation));
-        node.addEventListener("blur", () => {
-          if (!node.matches(":hover")) hideFanTooltip();
+        group.dataset.personId = person.id;
+        shape.classList.add("fan-shape");
+        group.append(shape);
+        group.addEventListener("pointerenter", event => {
+          if (event.pointerType !== "touch") showFanTooltip(node);
         });
-        const choose = () => focusTreePerson(person.id);
-        node.addEventListener("click", choose);
-        node.addEventListener("keydown", event => {
+        group.addEventListener("pointerleave", hideFanTooltip);
+        group.addEventListener("focus", () => {
+          if (group.matches(":focus-visible")) showFanTooltip(node);
+        });
+        group.addEventListener("blur", hideFanTooltip);
+        const choose = () => {
+          hideFanTooltip();
+          showPersonDetails(person.id);
+        };
+        group.addEventListener("click", choose);
+        group.addEventListener("keydown", event => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             choose();
           }
         });
+        return group;
+      }
+
+      // Lines are stacked around the segment's middle and drop out when they do not fit.
+      function addFanLabel(group, person, length, height, point, turn = 0) {
+        const label = svgElement("g", {transform: `translate(${point.x} ${point.y}) rotate(${turn})`});
+        const nameLines = wrapName(person.name, Math.max(2, Math.floor(length / 7.6)), height >= 66 ? 2 : 1);
+        const dates = vitalLine(person);
+        const lines = nameLines.map(text => ({text, name: true}));
+        if (height >= 34 && dates.length * 6.4 <= length) lines.push({text: dates});
+        const withIcon = height >= 18 * (lines.length + 1);
+        const top = -((lines.length + (withIcon ? 1 : 0)) * 17) / 2;
+        lines.forEach((line, index) => {
+          const text = svgElement("text", {x: 0, y: top + 17 * index + 13, class: line.name ? "fan-name" : ""});
+          text.textContent = line.text;
+          label.append(text);
+        });
+        if (withIcon) {
+          const icon = createStatusIcon(person.status, `fan-status ${statusClass(person.status)}`);
+          for (const [name, value] of [["x", -6.5], ["y", top + 17 * lines.length + 2], ["width", 13], ["height", 13]]) {
+            icon.setAttribute(name, String(value));
+          }
+          // Keep status icons upright so a turned tick still reads as a tick.
+          const upright = svgElement("g", {transform: `rotate(${-turn} 0 ${top + 17 * lines.length + 8.5})`});
+          upright.append(icon);
+          label.append(upright);
+        }
+        group.append(label);
       }
 
       function renderFan(root) {
+        const container = byId("tree-chart");
         const entries = fanNodes(root);
-        const maxGeneration = Math.max(1, ...entries.map(entry => entry.generation));
-        const innerRadius = 66;
-        const ringWidth = 112;
-        const outerRadius = innerRadius + maxGeneration * ringWidth;
-        const padding = 32;
-        const size = (outerRadius + padding) * 2;
-        const cx = size / 2;
-        const cy = size / 2;
+        const deepest = Math.max(1, ...entries.map(entry => entry.node.generation));
+        const centreRadius = 72;
+        // Inner rings read along the curve; narrow outer segments read outwards.
+        const ringSize = generation => generation <= 3 ? 84 : generation <= 7 ? 150 : 110;
+        const radii = [centreRadius];
+        for (let generation = 1; generation <= deepest; generation += 1) {
+          radii.push(radii[generation - 1] + ringSize(generation));
+        }
+        const middle = radii[deepest] + 16;
+        const size = middle * 2;
         const svg = svgElement("svg", {
-          class: "fan-svg",
-          width: size,
-          height: size,
-          viewBox: `0 0 ${size} ${size}`,
-          role: "group",
+          width: size, height: size, viewBox: `0 0 ${size} ${size}`, role: "group",
           "aria-label": `Fan chart of recorded ancestors for ${root.person.name}`,
         });
-        svg.dataset.baseWidth = String(size);
-        svg.dataset.baseHeight = String(size);
-        const title = svgElement("title");
-        title.textContent = `Fan chart of recorded ancestors for ${root.person.name}`;
-        svg.append(title);
-        const centre = svgElement("g", {
-          class: `tree-card fan-root ${statusClass(root.person.status)}`,
-        });
-        attachFanInteractions(centre, root.person, 0);
-        centre.append(svgElement("circle", {
-          cx, cy, r: innerRadius - 5,
-          fill: "var(--accent-soft)",
-          stroke: "var(--accent)",
-          "stroke-width": 2,
-        }));
-        const centreName = svgElement("text", {
-          x: cx, y: cy - 2, "text-anchor": "middle",
-          fill: "var(--ink)", "font-size": 13, "font-weight": 750,
-        });
-        centreName.textContent = truncateName(root.person.name, 16);
-        centre.append(centreName);
-        const centreDate = svgElement("text", {
-          x: cx, y: cy + 18, "text-anchor": "middle",
-          fill: "var(--muted)", "font-size": 10,
-        });
-        centreDate.textContent = root.person.birthDate || "Focus person";
-        centre.append(centreDate);
-        const centreStatusIcon = createStatusIcon(root.person.status, "fan-status-icon");
-        centreStatusIcon.setAttribute("x", String(cx - 32));
-        centreStatusIcon.setAttribute("y", String(cy + 24));
-        centreStatusIcon.setAttribute("width", "12");
-        centreStatusIcon.setAttribute("height", "12");
-        centre.append(centreStatusIcon);
-        const centreStatus = svgElement("text", {
-          x: cx - 15, y: cy + 34, class: "fan-status-text",
-          fill: "var(--review)", "font-size": 9, "font-weight": 700,
-        });
-        centreStatus.textContent = root.person.status || "Unspecified";
-        centre.append(centreStatus);
+        const centre = createFanSegment(root, svgElement("circle", {cx: middle, cy: middle, r: centreRadius - 2}));
+        centre.classList.add("fan-root");
+        addFanLabel(centre, root.person, 116, 84, {x: middle, y: middle});
         svg.append(centre);
-        for (const entry of entries) {
-          const r0 = innerRadius + (entry.generation - 1) * ringWidth;
-          const r1 = r0 + ringWidth - 3;
-          const middle = (entry.start + entry.end) / 2;
-          const person = entry.node.person;
-          const group = svgElement("g", {
-            class: `tree-card ${statusClass(person.status)}`,
-          });
-          attachFanInteractions(group, person, entry.generation);
-          const segment = svgElement("path", {
-            d: arcPath(cx, cy, r0, r1, entry.start, entry.end),
-            fill: person.status === "Verified"
-              ? "var(--verified-bg)"
-              : person.status === "Probable"
-                ? "var(--probable-bg)"
-                : "var(--review-bg)",
-            stroke: person.status === "Verified"
-              ? "var(--verified)"
-              : person.status === "Probable"
-                ? "var(--probable)"
-                : "var(--review)",
-            "stroke-width": 1.5,
-          });
-          if (statusClass(person.status) === "status-other") {
-            segment.setAttribute("stroke-dasharray", "4 3");
+        const uncertain = [];
+        for (const {node, start, end} of entries) {
+          const inner = radii[node.generation - 1];
+          const outer = radii[node.generation];
+          const angle = (start + end) / 2;
+          const radius = (inner + outer) / 2;
+          const group = createFanSegment(node, svgElement("path", {d: arcPath(middle, middle, inner, outer, start, end)}));
+          if (node.branch !== undefined) {
+            const strength = Math.max(24, 100 - (node.generation - 2) * 24);
+            group.style.setProperty("--fan-fill", `color-mix(in srgb, var(--branch-${node.branch}) ${strength}%, var(--surface))`);
           }
-          group.append(segment);
-          // Labels follow the ring, where there is far more room than across it.
-          const radius = (r0 + r1) / 2;
-          const point = polar(cx, cy, radius, middle);
-          let rotation = ((middle * 180 / Math.PI + 90) % 360 + 360) % 360;
-          if (rotation > 90 && rotation < 270) rotation += 180;
-          const sweep = Math.min(Math.PI, entry.end - entry.start);
-          const availableLength = Math.max(12, Math.min(
-            2 * (r0 + 40) * Math.sin(sweep / 2),
-            2 * Math.sqrt(r1 * r1 - radius * radius),
-          ) - 24);
-          const label = svgElement("g", {
-            transform: `translate(${point.x} ${point.y}) rotate(${rotation})`,
-          });
-          const addLine = (value, y, size, characterWidth, attributes) => {
-            const line = svgElement("text", {
-              x: 0, y, "text-anchor": "middle", "font-size": size, ...attributes,
-            });
-            line.textContent = truncateName(value, Math.max(2, Math.floor(availableLength / characterWidth)));
-            label.append(line);
-          };
-          addLine(person.name, -10, 14, 8, {fill: "var(--ink)", "font-weight": 700});
-          const dates = vitalLine(person);
-          const datesFit = dates.length * 6.5 <= availableLength;
-          if (datesFit) addLine(dates, 8, 12, 6.5, {fill: "var(--muted)"});
-          const statusIcon = createStatusIcon(person.status, "fan-status-icon");
-          statusIcon.setAttribute("x", "-7");
-          statusIcon.setAttribute("y", datesFit ? "16" : "2");
-          statusIcon.setAttribute("width", "14");
-          statusIcon.setAttribute("height", "14");
-          label.append(statusIcon);
-          group.append(label);
-          const titleNode = svgElement("title");
-          titleNode.textContent = fanPersonLabel(person, entry.generation);
-          group.append(titleNode);
+          const point = polar(middle, middle, radius, angle);
+          const degrees = angle * 180 / Math.PI;
+          const arc = (end - start) * inner;
+          if (node.generation <= 3) {
+            let turn = ((degrees + 90) % 360 + 360) % 360;
+            if (turn > 90 && turn < 270) turn += 180;
+            const chord = 2 * (inner + 26) * Math.sin(Math.min(Math.PI, end - start) / 2) - 16;
+            const curve = 2 * Math.sqrt(outer * outer - radius * radius) - 12;
+            addFanLabel(group, node.person, Math.min(chord, curve), outer - inner - 8, point, turn);
+          } else if (arc >= 15) {
+            const turn = Math.cos(angle) < 0 ? degrees + 180 : degrees;
+            addFanLabel(group, node.person, outer - inner - 14, arc, point, turn);
+          }
           svg.append(group);
+          if (!linkIsVerified(node)) {
+            const from = polar(middle, middle, inner, start + 3 / inner);
+            const to = polar(middle, middle, inner, end - 3 / inner);
+            uncertain.push(svgElement("path", {
+              class: "fan-link",
+              d: `M ${from.x} ${from.y} A ${inner} ${inner} 0 ${end - start > Math.PI ? 1 : 0} 1 ${to.x} ${to.y}`,
+            }));
+          }
         }
-        byId("tree-chart").replaceChildren(svg);
-        updateChartZoom();
+        svg.append(...uncertain);
+        const layer = element("div", "chart-layer");
+        layer.append(svg);
+        chartStage = {orientation: "fan", layer, bands: [], width: size, height: size, focus: {x: middle, y: middle}};
+        container.dataset.orientation = "fan";
+        container.replaceChildren(layer);
+        // Start readable on phones; the fit button still shows the whole fan.
+        centreChart(wideScreen.matches ? fitScale() : Math.max(0.85, fitScale()), false);
+      }
+
+      function renderYearStrip(root) {
+        const strip = byId("year-strip");
+        const people = new Map();
+        walkTree(root, node => people.has(node.person.id) || people.set(node.person.id, node));
+        const born = [...people.values()].filter(node => Number.isFinite(dateSortKey(node.person.birthDate)));
+        strip.hidden = !born.length;
+        if (!born.length) return;
+        const years = born.flatMap(({person}) => [dateSortKey(person.birthDate), dateSortKey(person.deathDate)])
+          .filter(Number.isFinite);
+        const span = Math.max(...years) - Math.min(...years);
+        const width = strip.clientWidth || 1000;
+        const step = [10, 20, 50, 100, 200].find(value => span / value * 58 < width - 60) || 500;
+        const first = Math.floor(Math.min(...years) / 10) * 10;
+        const last = Math.max(first + 10, Math.ceil((Math.max(...years) + 1) / 10) * 10);
+        const track = element("div", "year-strip-track");
+        const place = year => `${(year - first) / (last - first) * 100}%`;
+        for (let year = Math.ceil(first / step) * step; year <= last; year += step) {
+          const tick = element("span", "year-strip-tick", String(year));
+          tick.style.left = place(year);
+          track.append(tick);
+        }
+        for (const {person, branch} of born) {
+          const dot = element("span", "year-strip-dot");
+          dot.style.left = place(dateSortKey(person.birthDate));
+          if (branch !== undefined) dot.dataset.branch = String(branch);
+          track.append(dot);
+        }
+        strip.replaceChildren(track);
+        strip.dataset.first = String(first);
+        strip.dataset.last = String(last);
+        updateYearStrip();
+      }
+
+      // Show the selected person's recorded life; an unrecorded death fades out.
+      function updateYearStrip() {
+        const strip = byId("year-strip");
+        const track = strip.firstElementChild;
+        if (!track) return;
+        const previous = track.querySelector(".year-strip-life");
+        if (previous) previous.remove();
+        const first = Number(strip.dataset.first);
+        const last = Number(strip.dataset.last);
+        const person = peopleById.get(state.selectedPersonId);
+        const birth = person ? dateSortKey(person.birthDate) : NaN;
+        const missing = byId("tree-chart").querySelectorAll("[data-person-id]").length
+          - track.querySelectorAll(".year-strip-dot").length;
+        let label = `Birth years of the people in this chart, from ${first} to ${last}.`;
+        if (missing > 0) label += ` ${missing} without a recorded birth date.`;
+        if (Number.isFinite(birth) && birth >= first && birth <= last) {
+          const death = dateSortKey(person.deathDate);
+          const end = Number.isFinite(death) ? Math.min(last, death) : Math.min(last, birth + (last - first) * 0.1);
+          const life = element("span", "year-strip-life");
+          life.style.left = `${(birth - first) / (last - first) * 100}%`;
+          life.style.width = `${Math.max(0, end - birth) / (last - first) * 100}%`;
+          life.toggleAttribute("data-open", !Number.isFinite(death));
+          track.append(life);
+          label += ` Highlighted: ${person.name}, ${vitalLine(person)}.`;
+        }
+        strip.setAttribute("aria-label", label);
+      }
+
+      function renderBranchLegend(root) {
+        const items = root.children.flatMap(parent => parent.children)
+          .filter(node => node.branch !== undefined)
+          .map(node => {
+            const item = element("span", "legend-item");
+            const swatch = element("span", "legend-swatch");
+            swatch.dataset.branch = String(node.branch);
+            item.append(swatch, element("span", "", `${node.person.name}’s line`));
+            return item;
+          });
+        byId("branch-legend").replaceChildren(...items);
+      }
+
+      function assignChartBranches(root) {
+        let next = 0;
+        for (const parent of root.children) {
+          for (const grandparent of parent.children) {
+            const branch = next < 4 ? next : undefined;
+            next += 1;
+            walkTree(grandparent, node => { node.branch = branch; });
+          }
+        }
       }
 
       function renderTreeOutline(root) {
         const holder = byId("tree-outline-content");
-        holder.replaceChildren();
         const list = element("ul");
-        function addNode(parent, node) {
+        const addNode = (parent, node) => {
           const item = element("li");
-          const label = element("span", "", `${node.person.name} · ${node.person.status}`);
-          item.append(label);
-          if (node.cycle) item.append(element("span", "precision", " · A cycle was omitted."));
+          const link = node.relationship ? ` · parent link ${node.relationship.status}` : "";
+          item.append(element("span", "", `${node.person.name} · ${vitalLine(node.person)} · ${node.person.status}${link}`));
+          if (node.cycle) item.append(element("span", "precision", " · A loop in the recorded parents was left out."));
           if (node.children.length) {
             const childList = element("ul");
             for (const child of node.children) addNode(childList, child);
             item.append(childList);
           }
           parent.append(item);
-        }
+        };
         addNode(list, root);
-        holder.append(list);
+        holder.replaceChildren(list);
       }
 
       function relationLabel(relation, personId) {
@@ -2150,29 +2159,60 @@
         return titleCase(relation.type);
       }
 
-      function renderImmediateFamily(personId, holder = byId("immediate-family")) {
-        holder.replaceChildren();
-        const linked = relationships.filter(
-          relation => relation.person1Id === personId || relation.person2Id === personId
-        );
+      function relativeRole(relation, personId) {
+        if (relation.type === "parent-child") return relation.person1Id === personId ? "Child" : "Parent";
+        return relationLabel(relation, personId);
+      }
+
+      function relationDates(relation) {
+        if (relation.startDate && relation.endDate) return `${relation.startDate} to ${relation.endDate}`;
+        if (relation.startDate) return `from ${relation.startDate}`;
+        return relation.endDate ? `until ${relation.endDate}` : "";
+      }
+
+      function renderRelatives(personId) {
+        const list = element("div", "relative-list");
+        const order = ["Parent", "Spouse / partner", "Sibling", "Child"];
+        const rank = relation => {
+          const index = order.indexOf(relativeRole(relation, personId));
+          return index < 0 ? order.length : index;
+        };
+        const linked = profileRelationships(personId).sort((a, b) => rank(a) - rank(b));
         if (!linked.length) {
-          holder.append(element("p", "empty-state", "No family relationships are recorded for this person in this report."));
-          return;
+          list.append(element("p", "empty-state", "No family relationships are recorded for this person in this report."));
         }
         for (const relation of linked) {
           const otherId = relation.person1Id === personId ? relation.person2Id : relation.person1Id;
-          const card = element("article", "relative-card");
-          const label = element("p", "relation-label", relationLabel(relation, personId));
-          const name = element("button", "person-link", peopleById.get(otherId).name);
-          name.type = "button";
-          name.addEventListener("click", () => openProfile(otherId));
-          card.append(label, name);
-          const metadata = element("p");
-          addStatus(metadata, relation.status);
-          if (relation.startDate) metadata.append(document.createTextNode(` · Since ${relation.startDate}`));
-          card.append(metadata, renderCitations(relation.citations));
-          holder.append(card);
+          const row = element("article", "relative");
+          const main = element("div", "relative-main");
+          const detail = [relativeRole(relation, personId), relationDates(relation)].filter(Boolean).join(", ");
+          const card = createPersonCard(peopleById.get(otherId), detail);
+          card.addEventListener("click", () => openProfile(otherId));
+          main.append(card);
+          addStatus(main, relation.status);
+          row.append(main);
+          if (relation.notes) row.append(element("p", "relative-notes", relation.notes));
+          row.append(renderCitations(relation.citations));
+          list.append(row);
         }
+        return list;
+      }
+
+      function renderFacts(person) {
+        const facts = element("dl", "facts");
+        for (const [label, date, precision, place] of [
+          ["Born", person.birthDate, person.birthPrecision, person.birthPlace],
+          ["Died", person.deathDate, person.deathPrecision, person.deathPlace],
+        ]) {
+          const row = element("div", "fact");
+          row.append(element("dt", "", label));
+          const value = element("dd", "", date || "Not recorded");
+          if (date) addPrecision(value, precision);
+          if (place) value.append(element("span", "fact-place", place));
+          row.append(value);
+          facts.append(row);
+        }
+        return facts;
       }
 
       function renderFocusDetails(person) {
@@ -2184,105 +2224,147 @@
         }
         const heading = element("div", "drawer-heading");
         const headingText = element("div");
-        headingText.append(element("h2", "", person.name));
-        headingText.lastChild.id = "drawer-person-name";
-        const closeButton = element("button", "drawer-close");
+        const name = element("h2", "", person.name);
+        name.id = "drawer-person-name";
+        headingText.append(name);
+        addStatus(headingText, person.status);
+        const closeButton = element("button", "icon-button");
         closeButton.type = "button";
         closeButton.id = "close-tree-details";
         closeButton.setAttribute("aria-label", "Close selected person details");
-        closeButton.append(svgElement("svg", {
-          viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false",
-        }));
-        closeButton.firstChild.append(svgElement("path", {d: "M6 6l12 12M18 6L6 18"}));
+        const closeIcon = svgElement("svg", {viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false"});
+        closeIcon.append(svgElement("path", {d: "M6 6l12 12M18 6L6 18"}));
+        closeButton.append(closeIcon);
         closeButton.addEventListener("click", () => closePersonDetails());
-        heading.append(headingText, closeButton);
-        holder.append(heading);
-        const status = element("p");
-        addStatus(status, person.status);
-        holder.append(status);
+        heading.append(createAvatar(person, true), headingText, closeButton);
+        holder.append(heading, renderFacts(person));
 
-        const facts = element("dl", "focus-facts");
-        for (const [label, date, precision, place] of [
-          ["Birth", person.birthDate, person.birthPrecision, person.birthPlace],
-          ["Death", person.deathDate, person.deathPrecision, person.deathPlace],
-        ]) {
-          const row = element("div", "focus-fact");
-          row.append(element("dt", "", label));
-          const value = element("dd", "", date || "Not recorded");
-          if (date) addPrecision(value, precision);
-          if (place) value.append(document.createTextNode(` · ${place}`));
-          row.append(value);
-          facts.append(row);
-        }
-        holder.append(facts);
-
-        const evidence = element("section", "drawer-section");
-        evidence.append(element("h3", "", "Sources and citations"));
-        evidence.append(renderCitations(person.citations, true));
-        holder.append(evidence);
-
-        const relatives = element("section", "drawer-section");
-        relatives.append(element("h3", "", "Recorded family connections"));
-        relatives.append(element("p", "profile-caption", "Includes siblings and other explicit relationships not shown in the ancestor chart."));
-        const relativeList = element("div", "family-grid");
-        relativeList.id = "immediate-family";
-        relatives.append(relativeList);
-        holder.append(relatives);
-        renderImmediateFamily(person.id, relativeList);
-
-        const profileButton = element("button", "focus-profile-link", "Open full profile");
+        const profileButton = element("button", "button", "Open full profile");
         profileButton.type = "button";
         profileButton.addEventListener("click", () => {
           closePersonDetails(false);
           openProfile(person.id);
-          byId("profile-panel").focus();
         });
-        holder.append(profileButton);
+        const actions = element("div", "button-row");
+        actions.append(profileButton);
+        const inTree = !byId("tree-view").hidden;
+        if (!inTree || person.id !== state.treePersonId) {
+          const centreButton = element("button", "button button-plain", inTree ? "Centre tree here" : "Show in family tree");
+          centreButton.type = "button";
+          centreButton.addEventListener("click", () => {
+            focusTreePerson(person.id, {openDetails: false});
+            focusTreeCard(person.id);
+          });
+          actions.append(centreButton);
+        }
+        holder.append(actions);
+
+        const relatives = element("section", "drawer-section");
+        relatives.append(element("h3", "", "Family"));
+        relatives.append(element("p", "section-caption", "Includes relatives not shown in the chart. Each status describes the relationship, not the person."));
+        relatives.append(renderRelatives(person.id));
+        const evidence = element("section", "drawer-section");
+        evidence.append(element("h3", "", "Sources"));
+        evidence.append(renderCitations(person.citations, true));
+        holder.append(relatives, evidence);
+      }
+
+      // On phones the sheet follows the finger from its heading and can be flicked away.
+      function enableSheetDrag(drawer) {
+        let drag = null;
+        const finish = event => {
+          if (!drag || event.pointerId !== drag.id) return;
+          const {offset, velocity, time} = drag;
+          // A slow phone can take 50ms between the last move and the release.
+          const speed = event.type === "pointercancel" || event.timeStamp - time > 100 ? 0 : velocity;
+          const dismiss = event.type !== "pointercancel" && speed > -0.2
+            && (offset > drawer.offsetHeight * 0.4 || (speed > 0.5 && offset > 0));
+          drag = null;
+          delete drawer.dataset.dragging;
+          drawer.style.transform = "";
+          if (dismiss) closePersonDetails();
+        };
+        drawer.addEventListener("pointerdown", event => {
+          if (drag || event.button !== 0 || !window.matchMedia("(max-width: 600px)").matches) return;
+          if (!event.target.closest(".drawer-heading") || event.target.closest("button")) return;
+          const resting = new DOMMatrix(getComputedStyle(drawer).transform).m42;
+          drag = {id: event.pointerId, start: event.clientY - resting, y: event.clientY, offset: resting, velocity: 0, time: event.timeStamp};
+          drawer.dataset.dragging = "true";
+          drawer.style.transform = `translateY(${resting}px)`;
+          drawer.setPointerCapture(event.pointerId);
+        });
+        drawer.addEventListener("pointermove", event => {
+          if (!drag || event.pointerId !== drag.id) return;
+          drag.velocity = (event.clientY - drag.y) / Math.max(event.timeStamp - drag.time, 8);
+          drag.y = event.clientY;
+          drag.time = event.timeStamp;
+          drag.offset = event.clientY - drag.start;
+          drawer.style.transform = `translateY(${drag.offset < 0 ? drag.offset * 0.1 : drag.offset}px)`;
+        });
+        drawer.addEventListener("pointerup", finish);
+        drawer.addEventListener("pointercancel", finish);
+        drawer.addEventListener("click", event => {
+          // Pointer capture can retarget clicks, so test the position instead of the target.
+          const box = drawer.getBoundingClientRect();
+          const inside = event.clientX >= box.left && event.clientX <= box.right
+            && event.clientY >= box.top && event.clientY <= box.bottom;
+          if (event.target === drawer && !inside) closePersonDetails();
+        });
+      }
+
+      function drawChart() {
+        hideFanTooltip();
+        const root = state.treeRoot;
+        if (!root) {
+          showChartMessage("No people are included in this report yet. A family member can add a researched record and refresh it.");
+        } else if (state.chart === "fan" && !root.children.length) {
+          showChartMessage("No recorded ancestors are available for a fan chart. Try the pedigree view or choose another person.");
+        } else if (byId("tree-chart").clientWidth) {
+          if (state.chart === "fan") renderFan(root);
+          else renderPedigree(root);
+        }
+        if (root) renderYearStrip(root);
+        markSelectedPerson();
+      }
+
+      function markSelectedPerson() {
+        const selected = byId("tree-person-detail").open ? state.selectedPersonId : null;
+        for (const node of byId("tree-chart").querySelectorAll("[data-person-id]")) {
+          node.setAttribute("aria-pressed", String(node.dataset.personId === selected));
+        }
+        updateYearStrip();
       }
 
       function renderTree() {
-        familyChartInstance = null;
-        hideFanTooltip();
-        fanTooltip.replaceChildren();
-        byId("tree-chart").classList.remove("f3", "f3-cont");
-        byId("chart-mode-note").hidden = true;
-        const focusId = state.treePersonId;
-        const rootPerson = peopleById.get(focusId);
-        if (!rootPerson) {
-          byId("tree-chart").replaceChildren(element("p", "empty-state", "No people are included in this report yet. A family member can add a researched record and refresh it."));
-          updateChartZoom();
-          renderFocusDetails(null);
-          byId("tree-focus-label").textContent = "Family tree";
-          return;
-        }
-        state.treePersonId = focusId;
-        byId("tree-focus-label").textContent = rootPerson.name;
-        renderFocusDetails(rootPerson);
-        const root = buildAncestorTree(focusId, Number(byId("tree-generations").value));
-        if (!root.children.length && state.chart === "fan") {
-          byId("tree-chart").replaceChildren(element("p", "empty-state", "No recorded ancestors are available for a fan chart. Try the pedigree view or choose another person."));
-          updateChartZoom();
-        } else if (state.chart === "fan") {
-          renderFan(root);
-          fitChartToScreen();
-        } else if (canUseFamilyChart(root)) {
-          renderFamilyChart(focusId, Number(byId("tree-generations").value));
-        } else {
-          const note = byId("chart-mode-note");
-          note.textContent = "This branch uses the accessible pedigree layout because it contains a cycle, repeated ancestor, or more than two recorded parents that the chart library cannot safely represent.";
-          note.hidden = false;
-          renderPedigree(root);
-          if (!window.matchMedia("(max-width: 760px)").matches) fitChartToScreen();
-        }
-        renderTreeOutline(root);
-        byId("chart-help").textContent = familyChartInstance
-          ? "Drag or swipe to pan; use the chart controls to zoom, fit, or centre on focus."
-          : "Scroll or swipe to pan; use the chart controls to zoom, fit, or centre on focus.";
+        const person = peopleById.get(state.treePersonId);
+        state.selectedPersonId = person ? person.id : null;
+        state.treeRoot = person
+          ? buildAncestorTree(person.id, Number(byId("tree-generations").value))
+          : null;
+        byId("tree-focus-label").textContent = person ? person.name : "Family tree";
         byId("orientation-controls").hidden = state.chart === "fan";
-        if (byId("tree-person-detail").open) {
-          const closeButton = byId("close-tree-details");
-          if (closeButton) closeButton.focus({preventScroll: true});
+        byId("chart-mode-note").hidden = true;
+        byId("year-strip").hidden = !person;
+        renderFocusDetails(person);
+        if (person) {
+          const seen = new Set();
+          let repeated = false;
+          let cycle = false;
+          walkTree(state.treeRoot, node => {
+            repeated ||= seen.has(node.person.id);
+            cycle ||= node.cycle;
+            seen.add(node.person.id);
+          });
+          assignChartBranches(state.treeRoot);
+          renderBranchLegend(state.treeRoot);
+          renderTreeOutline(state.treeRoot);
+          byId("chart-mode-note").textContent = [
+            repeated && "Someone appears more than once because they are recorded on more than one line.",
+            cycle && "The records contain a loop, where a person is their own ancestor. The chart stops there; please check those links.",
+          ].filter(Boolean).join(" ");
+          byId("chart-mode-note").hidden = !repeated && !cycle;
         }
+        drawChart();
       }
 
       function dateSortKey(value) {
@@ -2290,63 +2372,217 @@
         return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
       }
 
-      function decadeForDate(value) {
-        const match = String(value || "").match(/(\d{4})/);
-        if (!match) return "Date unknown";
-        return `${Math.floor(Number(match[1]) / 10) * 10}s`;
+      // Colour groups related event types; the icon and the written type tell them apart.
+      const eventKinds = [
+        [/bapti|christen/, "birth", "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],
+        [/birth|born/, "birth", "M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 15c0-3 2-5 7-5 0 4-3 5-7 5z"],
+        [/marri|wedding|engage|divorc|banns/, "union", "M4 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"],
+        [/death|died|buri|cremat|funeral|probate|obituar/, "death", "M6 20V10a6 6 0 0 1 12 0v10M4 20h16M9.5 10.5h5M9.5 14h5"],
+        [/migra|natural|passage|travel|voyage/, "place", "M4 12h15M13 6l6 6-6 6"],
+        [/resid|address|home/, "place", "M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"],
+        [/educat|school|graduat/, "work", "M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0"],
+        [/militar|army|navy|war service/, "work", "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"],
+        [/occupat|work|employ|job/, "work", "M4 8h16v11H4zM9 8V5h6v3M4 13h16"],
+        [/census|regist|record/, "other", "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"],
+        [/(?:)/, "other", "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"],
+      ];
+
+      function createEventMark(event) {
+        const type = String(event.type || "").toLowerCase();
+        const [, kind, path] = eventKinds.find(([pattern]) => pattern.test(type));
+        const mark = element("span", "event-mark");
+        mark.setAttribute("aria-hidden", "true");
+        mark.dataset.kind = kind;
+        mark.toggleAttribute("data-unverified", event.status !== "Verified");
+        const icon = svgElement("svg", {viewBox: "0 0 24 24", focusable: "false"});
+        icon.append(svgElement("path", {d: path}));
+        mark.append(icon);
+        return mark;
       }
 
-      function renderEventCard(event) {
-        const item = element("li", "timeline-item");
-        const date = element("div", "timeline-date", event.date || "Date not recorded");
-        addPrecision(date, event.datePrecision);
-        const card = element("article", "timeline-card");
-        const heading = element("h3", "", titleCase(event.type));
-        card.append(heading);
-        const personButton = element("button", "person-link", event.personName);
-        personButton.type = "button";
-        personButton.addEventListener("click", () => openProfile(event.personId));
-        const meta = element("div", "timeline-meta");
-        meta.append(personButton);
-        addStatus(meta, event.status);
-        card.append(meta);
-        if (event.place) card.append(element("p", "", event.place));
-        if (event.description) card.append(element("p", "", event.description));
-        card.append(renderCitations(event.citations));
-        item.append(date, card);
+      function sortEvents(list) {
+        const rank = {before: 0, circa: 1, range: 3, after: 4};
+        const order = event => rank[event.datePrecision] ?? 2;
+        const year = event => dateSortKey(event.date);
+        return [...list].sort((a, b) => (year(a) === year(b) ? 0 : year(a) - year(b))
+          || order(a) - order(b) || String(a.date || "").localeCompare(String(b.date || "")));
+      }
+
+      function countText(count) {
+        return `${count} event${count === 1 ? "" : "s"}`;
+      }
+
+      function renderEvent(event, showPerson, headingTag) {
+        const item = element("li");
+        const article = element("article", "event");
+        const body = element("div");
+        const head = element("div", "event-head");
+        head.append(element(headingTag, "", titleCase(event.type)));
+        addStatus(head, event.status);
+        body.append(head);
+        // The group label already says "c. 1870"; show the date again only when it holds more.
+        const labelled = ["year", "circa", "before", "after"].includes(event.datePrecision);
+        if (event.date && !(labelled && /^\d{4}$/.test(event.date))) {
+          const date = element("p", "", event.date);
+          addPrecision(date, event.datePrecision);
+          body.append(date);
+        }
+        const person = peopleById.get(event.personId);
+        if (showPerson && person) {
+          const card = createPersonCard(person);
+          card.setAttribute("aria-haspopup", "dialog");
+          card.addEventListener("click", () => showPersonDetails(person.id, card));
+          body.append(card);
+        }
+        if (event.place) body.append(element("p", "", event.place));
+        if (event.description) body.append(element("p", "", event.description));
+        body.append(event.citations.length
+          ? renderCitations(event.citations) : element("p", "quiet-note", "No source linked"));
+        article.append(createEventMark(event), body);
+        item.append(article);
         return item;
+      }
+
+      // Events share a year group only when their dates read the same, so "c. 1899" stays apart from "1899".
+      function renderYearGroups(list, showPerson, headingTag = "h3") {
+        const groups = new Map();
+        for (const event of sortEvents(list)) {
+          const label = shortDate(event.date, event.datePrecision) || "Date not recorded";
+          if (!groups.has(label)) groups.set(label, []);
+          groups.get(label).push(event);
+        }
+        const holder = element("ol", "year-groups");
+        for (const [label, members] of groups) {
+          const group = element("li", "year-group");
+          const heading = element("p", "year-label", label);
+          group.dataset.events = members.length > 2 ? "many" : String(members.length);
+          if (members.length > 1) heading.append(" ", element("span", "", countText(members.length)));
+          const eventList = element("ol", "event-list");
+          eventList.append(...members.map(event => renderEvent(event, showPerson, headingTag)));
+          group.append(heading, eventList);
+          holder.append(group);
+        }
+        return holder;
+      }
+
+      let timelineJump = null;
+
+      function renderTimelineStrip(decades) {
+        const strip = byId("timeline-strip");
+        const dated = [...decades.keys()].filter(Number.isFinite);
+        strip.hidden = !decades.size;
+        const row = element("div", "strip-scroll");
+        const perYear = new Map();
+        for (const event of [...decades.values()].flat()) {
+          const year = dateSortKey(event.date);
+          const counts = perYear.get(year) || {firm: 0, approximate: 0};
+          counts[["circa", "before", "after", "range"].includes(event.datePrecision) ? "approximate" : "firm"] += 1;
+          perYear.set(year, counts);
+        }
+        const tallest = Math.max(1, ...[...perYear].filter(([year]) => Number.isFinite(year))
+          .map(([, counts]) => counts.firm + counts.approximate));
+        const jumpButton = (decade, label, className) => {
+          const button = element("button", className);
+          button.type = "button";
+          button.dataset.decade = String(decade);
+          button.setAttribute("aria-label", `${label}, ${countText(decades.get(decade).length)}`);
+          button.addEventListener("click", () => jumpToDecade(decade));
+          return button;
+        };
+        for (let decade = Math.min(...dated); decade <= Math.max(...dated); decade += 10) {
+          const filled = decades.has(decade);
+          const cell = filled ? jumpButton(decade, `${decade}s`, "strip-decade") : element("span", "strip-decade");
+          if (!filled) cell.setAttribute("aria-hidden", "true");
+          const bars = element("span", "strip-bars");
+          for (let year = decade; year < decade + 10; year += 1) {
+            const bar = element("span", "strip-bar");
+            const counts = perYear.get(year);
+            if (counts) {
+              bar.title = `${year}: ${countText(counts.firm + counts.approximate)}`;
+              for (const kind of ["approximate", "firm"]) {
+                if (!counts[kind]) continue;
+                const block = element("i", kind);
+                block.style.height = `${counts[kind] / tallest * 100}%`;
+                bar.append(block);
+              }
+            }
+            bars.append(bar);
+          }
+          cell.append(bars, element("span", "", String(decade)));
+          row.append(cell);
+        }
+        const undated = decades.get(Number.POSITIVE_INFINITY);
+        if (undated) {
+          const button = jumpButton(Number.POSITIVE_INFINITY, "No date recorded", "strip-decade strip-undated");
+          button.append(element("span", "", String(undated.length)), element("span", "", "No date"));
+          row.append(button);
+        }
+        strip.replaceChildren(row);
+      }
+
+      function jumpToDecade(decade) {
+        const section = byId("timeline-list").querySelector(`[data-decade="${decade}"]`);
+        if (!section) return;
+        section.scrollIntoView({block: "start", behavior: "instant"});
+        section.querySelector("h2").focus({preventScroll: true});
+        // Short decades near the end cannot reach the top, so remember what was asked for.
+        timelineJump = {decade: String(decade), y: window.scrollY};
+        markCurrentDecade();
+      }
+
+      function markCurrentDecade() {
+        if (byId("timeline-view").hidden) return;
+        const sections = [...byId("timeline-list").querySelectorAll("[data-decade]")];
+        if (!sections.length) return;
+        const line = byId("timeline-strip").getBoundingClientRect().bottom + 48;
+        if (timelineJump && Math.abs(window.scrollY - timelineJump.y) > 2) timelineJump = null;
+        const passed = sections.filter(section => section.getBoundingClientRect().top <= line);
+        const current = timelineJump ? timelineJump.decade : (passed.at(-1) || sections[0]).dataset.decade;
+        const row = byId("timeline-strip").firstElementChild;
+        const button = row.querySelector(`[data-decade="${current}"]`);
+        if (!button || button.hasAttribute("aria-current")) return;
+        for (const other of row.querySelectorAll("[aria-current]")) other.removeAttribute("aria-current");
+        button.setAttribute("aria-current", "true");
+        row.scrollLeft = button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2;
       }
 
       function renderTimeline() {
         const personFilter = byId("timeline-person").value;
         const typeFilter = byId("timeline-type").value;
-        const selected = events
-          .filter(event => (!personFilter || event.personId === personFilter)
-            && (!typeFilter || event.type === typeFilter))
-          .slice()
-          .sort((a, b) => dateSortKey(a.date) - dateSortKey(b.date) || String(a.date || "").localeCompare(String(b.date || "")));
-        byId("timeline-count").textContent = `${selected.length} event${selected.length === 1 ? "" : "s"}`;
+        const selected = events.filter(event => (!personFilter || event.personId === personFilter)
+          && (!typeFilter || event.type === typeFilter));
+        const decades = new Map();
+        for (const event of sortEvents(selected)) {
+          const decade = Math.floor(dateSortKey(event.date) / 10) * 10;
+          if (!decades.has(decade)) decades.set(decade, []);
+          decades.get(decade).push(event);
+        }
+        byId("timeline-count").textContent = countText(selected.length);
         byId("timeline-clear-filters").hidden = !personFilter && !typeFilter;
+        timelineJump = null;
+        renderTimelineStrip(decades);
         const list = byId("timeline-list");
         list.replaceChildren();
         if (!selected.length) {
           const message = events.length
             ? "No events match these filters. Change the person or event type, or clear the filters."
             : "No events have been added to this report yet. A family member can record an event with its source and refresh the report.";
-          list.append(element("li", "empty-state", message));
+          list.append(element("p", "empty-state", message));
           return;
         }
-        let priorDecade = null;
-        for (const event of selected) {
-          const decade = decadeForDate(event.date);
-          if (decade !== priorDecade) {
-            const marker = element("li", "timeline-year-marker");
-            marker.append(element("h2", "", decade));
-            list.append(marker);
-            priorDecade = decade;
-          }
-          list.append(renderEventCard(event));
+        for (const [decade, members] of decades) {
+          const section = element("section", "timeline-decade");
+          section.dataset.decade = String(decade);
+          const label = element("div", "decade-label");
+          const heading = element("h2", "", Number.isFinite(decade) ? `${decade}s` : "No date");
+          heading.id = `decade-${decade}`;
+          heading.tabIndex = -1;
+          section.setAttribute("aria-labelledby", heading.id);
+          label.append(heading, element("p", "", countText(members.length)));
+          section.append(label, renderYearGroups(members, true));
+          list.append(section);
         }
+        markCurrentDecade();
       }
 
       function profileRelationships(personId) {
@@ -2423,16 +2659,11 @@
 
         const eventSection = element("section", "profile-section");
         eventSection.append(element("h3", "", "Events"));
-        const personEvents = events
-          .filter(event => event.personId === person.id)
-          .slice()
-          .sort((a, b) => dateSortKey(a.date) - dateSortKey(b.date) || String(a.date || "").localeCompare(String(b.date || "")));
+        const personEvents = events.filter(event => event.personId === person.id);
         if (!personEvents.length) {
           eventSection.append(element("p", "empty-state", "No events are recorded for this person in this report."));
         } else {
-          const eventList = element("ol", "timeline-list");
-          for (const event of personEvents) eventList.append(renderEventCard(event));
-          eventSection.append(eventList);
+          eventSection.append(renderYearGroups(personEvents, false, "h4"));
         }
         panel.append(eventSection);
 
@@ -2581,15 +2812,26 @@
 
       byId("generated-at").textContent = snapshotText(DATA.generatedAt);
       const themeSelect = byId("theme-select");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      function applyTheme() {
+        const root = document.documentElement;
+        root.dataset.theme = themeSelect.value === "system"
+          ? (systemDark.matches ? "dark" : "light")
+          : themeSelect.value;
+        document.querySelector('meta[name="theme-color"]').content =
+          getComputedStyle(root).getPropertyValue("--page").trim();
+      }
       themeSelect.value = "system";
-      document.documentElement.dataset.theme = themeSelect.value;
-      themeSelect.addEventListener("change", () => {
-        document.documentElement.dataset.theme = themeSelect.value;
-      });
+      applyTheme();
+      themeSelect.addEventListener("change", applyTheme);
+      systemDark.addEventListener("change", applyTheme);
+      enableSheetDrag(byId("tree-person-detail"));
+      enableChartInput();
       selectOptions(byId("timeline-person"), true);
       byId("timeline-person").value = "";
       selectValueOptions(byId("timeline-type"), "All event types", events.map(event => event.type));
       selectValueOptions(byId("source-type"), "All source types", DATA.sources.map(source => source.type));
+      assignBranches(DATA.defaultPersonId);
       renderPeopleList();
       renderSources();
 
@@ -2600,7 +2842,7 @@
             const route = state.treePersonId
               ? `tree/${encodeURIComponent(state.treePersonId)}`
               : "tree";
-            navigateTo(route);
+            navigateTo(route, {openDetails: false});
           } else if (target === "people-view") {
             const personId = state.profilePersonId || state.treePersonId;
             if (personId) navigateTo(`person/${encodeURIComponent(personId)}`);
@@ -2664,30 +2906,24 @@
       });
       byId("tree-person-detail").addEventListener("close", () => {
         if (state.restoreFocusAfterDetailsClose) {
-          requestAnimationFrame(() => focusTreeCard(state.treePersonId));
+          const opener = state.detailsOpener;
+          requestAnimationFrame(() => {
+            if (opener && opener.isConnected) opener.focus({preventScroll: true});
+            else focusTreeCard(state.selectedPersonId);
+          });
         }
+        state.detailsOpener = null;
         state.restoreFocusAfterDetailsClose = true;
+        if (byId("tree-view").hidden) return;
+        setDrawerInset();
+        markSelectedPerson();
+        if (chartStage) moveChart(chartTransform());
       });
       byId("chart-zoom-out").addEventListener("click", () => changeChartZoom(-0.1));
       byId("chart-zoom-in").addEventListener("click", () => changeChartZoom(0.1));
       byId("chart-fit").addEventListener("click", fitChartToScreen);
       byId("chart-centre-focus").addEventListener("click", centreChartOnFocus);
-      byId("chart-zoom-reset").addEventListener("click", () => {
-        if (state.chart === "pedigree" && familyChartInstance) {
-          window.f3.handlers.zoomTo(familyChartInstance.svg, 1);
-          state.chartZoom = 1;
-          updateChartZoom(false);
-        } else {
-          state.chartZoom = 1;
-          const svg = byId("tree-chart").querySelector("svg");
-          if (svg) {
-            svg.style.transform = "";
-            svg.style.marginLeft = "0";
-            svg.style.marginTop = "0";
-          }
-          updateChartZoom();
-        }
-      });
+      byId("chart-zoom-reset").addEventListener("click", () => setChartZoom(1));
       byId("timeline-person").addEventListener("change", renderTimeline);
       byId("timeline-type").addEventListener("change", renderTimeline);
       byId("timeline-clear-filters").addEventListener("click", () => {
@@ -2717,8 +2953,8 @@
           renderTree();
         });
       }
+      window.addEventListener("scroll", () => requestAnimationFrame(markCurrentDecade), {passive: true});
       window.addEventListener("hashchange", () => applyHashRoute());
-      window.addEventListener("popstate", () => applyHashRoute());
       applyHashRoute();
     })();
   </script>
