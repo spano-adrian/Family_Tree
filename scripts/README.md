@@ -113,7 +113,9 @@ tab bar on narrow screens. The tree view has global person search, a selected
 person detail panel (shown as a bottom sheet on mobile), and ID-only hash
 routes for browser Back, Forward, and reload. Charts support keyboard/touch
 scrolling, bounded zoom, fit-to-screen and centre-on-focus controls. Recently
-focused people are available as breadcrumbs. Fan-chart labels fit their sectors;
+focused people are available as breadcrumbs once there is more than one. Charts
+open fitted to the available space; on phones the pedigree opens beside the focus
+person at a readable size. Fan-chart labels follow the rings and fit their sectors;
 hovering or keyboard-focusing a person reveals full recorded facts and status.
 Pedigrees label recorded generations and use curved connectors. The interface
 uses local system-font fallbacks and offers Light, Dark, and System themes
