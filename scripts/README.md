@@ -66,7 +66,7 @@ CSV import when any project data is already present.
 The SQLite file is not encrypted by this project. Protect it using the
 device's account and disk-encryption controls, keep backups in approved
 private storage, and do not upload it or original records to a hosted
-service without an explicit privacy decision.
+service.
 
 CSV import requires explicit `--db-path` and `--data-dir` arguments so the
 fictional examples cannot accidentally seed the default family database.

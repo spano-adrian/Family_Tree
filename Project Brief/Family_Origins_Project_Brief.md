@@ -19,7 +19,7 @@ future generations.
 Known starting point:
 
 -   The paternal side is Italian.
--   The maternal side is British and Irish.
+-   The maternal side is British and Scottish.
 -   The exact towns, regions, surnames and ancestral connections are not
     yet established and must be researched rather than assumed.
 -   The family wants to contribute information, memories, photographs
@@ -28,9 +28,7 @@ Known starting point:
     geographical and migration research, historical context, timelines
     and a family-history book.
 
-This is a research project, not an exercise in generating plausible
-ancestry. Accuracy, traceability and careful handling of uncertainty are
-more important than how quickly the tree grows.
+This is a research project, but takes the users input as fact. There can be outside sources but user is always the final approver and their word is gospel.
 
 ## 2. Core principles
 
@@ -39,7 +37,7 @@ All contributors and AI agents must follow these principles.
 1.  **Evidence before conclusions.** Never invent people, relationships,
     dates, places, occupations or stories.
 2.  **Cite every claim.** Every significant genealogical fact should
-    link to one or more identifiable sources.
+    link to one or more identifiable sources. Except if user says otherwise.
 3.  **Keep facts separate from hypotheses.** A possible match must never
     silently become a confirmed relationship.
 4.  **Preserve original material.** Keep original scans, photographs and
@@ -48,9 +46,7 @@ All contributors and AI agents must follow these principles.
     and explain what remains unknown.
 6.  **Avoid premature merging.** Similar names, dates or locations do
     not prove that two records refer to the same person.
-7.  **Respect privacy.** Treat information about living people as
-    private. Do not commit sensitive personal documents or identifying
-    information to a public repository.
+7.  **User is final approver.** Treat user as final say for all data, whatever their final word is taken as gospel.
 8.  **Keep the system portable.** Use open formats where practical and
     avoid dependence on one AI provider.
 9.  **Human approval is required.** AI may propose changes, but must not
@@ -126,26 +122,6 @@ decisions:
   stage.
 - No candidate repository needs to be cloned or added to this workspace
   for the current workflow.
-
-### Important repository privacy rule
-
-The GitHub repository should be private. Even then, do not assume that a
-private repository is an appropriate place for identity documents,
-certificates, medical information, private correspondence or detailed
-information about living relatives.
-
-Initially, Git should contain:
-
--   Code and scripts.
--   Project instructions and agent definitions.
--   Blank templates and schemas.
--   Research methodology.
--   Non-sensitive research notes.
--   Carefully reviewed, non-sensitive derived data where appropriate.
-
-Keep original family documents and sensitive records in a separate
-private archive with backups. Use stable source IDs in the repository to
-refer to those files without exposing them.
 
 ## 4. Initial repository structure
 
@@ -631,12 +607,11 @@ automation at once.
 
 -   Create the repository and directory structure.
 -   Add `README.md`, `AGENTS.md` and `.gitignore`.
--   Add privacy and evidence-handling rules.
 -   Add blank CSV templates and a short data dictionary.
 -   Confirm that no private archive files are being tracked by Git.
 
 **Acceptance criteria:** A family member can understand the project
-purpose, repository layout and privacy rules.
+purpose, repository layout.
 
 ### Milestone 2 --- First manual family dataset
 
@@ -712,7 +687,6 @@ Build the selected local-first database in small, reviewable steps:
     and the complete backend can be secured.
 -   Browser automation such as Playwright only for controlled testing
     of a web interface, not autonomous family-history research.
--   Local models for privacy-sensitive processing.
 -   A documented family-history book.
 
 **Acceptance criteria:** The database initializes idempotently outside

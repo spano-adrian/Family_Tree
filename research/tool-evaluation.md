@@ -15,10 +15,6 @@ store. The current implementation plan is documented in the project brief;
 this review remains a comparison of the seven requested third-party
 repositories, not an endorsement of Gramps.
 
-Keep original records and sensitive information about living people in the
-private archive, not in this repository. Do not send such records to hosted
-AI or browser services without an explicit privacy decision.
-
 **Current direction:** build the project-owned SQLite store and a human
 review workflow in stages; retain CSV and GEDCOM for portability. Gramps
 is optional interchange only. Tropy remains a candidate for a local
@@ -60,12 +56,6 @@ model/browser layer.
   small, recently created project, not evidence of a sustained release
   track. See [commits](https://github.com/pdgoldsmith/genealogy_agent/commits/main/)
   and [releases](https://github.com/pdgoldsmith/genealogy_agent/releases).
-- **Security and privacy:** Web extraction and LLM backends can expose
-  search terms, retrieved pages, or supplied context to remote services,
-  depending on configuration. Do not submit private family documents or
-  living-person details to a hosted provider. Treat extracted claims as
-  proposals and inspect the implementation, model endpoints, logging,
-  and file handling before any trial.
 - **Integration/use mode:** No dependency, API, or MCP server is justified
   now. The repository's `MCPClient` description is a client interface,
   not proof of an independently usable MCP server. Prefer the existing
@@ -90,10 +80,6 @@ model/browser layer.
   listed. It has recent curation activity, but every entry can change or
   become outdated. See [commits](https://github.com/lgg/awesome-genealogy/commits/master/)
   and [releases](https://github.com/lgg/awesome-genealogy/releases).
-- **Security and privacy:** A link in the list is not an endorsement or
-  security review. Before using a hosted service, check where family
-  data is stored, its sharing defaults, export/delete options, account
-  terms, and record-access restrictions.
 - **Integration/use mode:** Use the public list as a reference website.
   Do not add it as a code dependency, API, MCP server, or cloned
   repository.
@@ -116,13 +102,6 @@ model/browser layer.
   active maintenance, not that every dependency or browser version is
   risk-free. See [commits](https://github.com/microsoft/playwright/commits/main/)
   and [releases](https://github.com/microsoft/playwright/releases).
-- **Security and privacy:** Playwright explicitly says it is not a
-  security boundary for untrusted sites. Its security model warns that
-  Chromium sandboxing is off by default, reports can execute page content,
-  and a Playwright server has no authentication and is not
-  multi-tenant. Use isolated test data and a container/VM for untrusted
-  sites; do not expose a browser-control server to a network. See the
-  [security model](https://github.com/microsoft/playwright/blob/main/SECURITY_MODEL.md).
 - **Integration/use mode:** If a local web application later needs
   repeatable UI tests, add a pinned Playwright development/test dependency
   and test only fictional data. Do not use it as an autonomous genealogy
@@ -148,12 +127,6 @@ model/browser layer.
   source before relying on its README's “production-ready” claim. See
   [commits](https://github.com/ntegrals/openbrowser/commits/master/)
   and [releases](https://github.com/ntegrals/openbrowser/releases).
-- **Security and privacy:** Autonomous agents can follow page
-  instructions, submit forms, and encounter prompt-injection content.
-  Browser text and tasks may be sent to the configured model provider;
-  API keys, cookies, recordings, and traces are also sensitive. Domain
-  allowlists and a sandbox reduce exposure but should not be treated as
-  proof that an agent is safe for family research or credentials.
 - **Integration/use mode:** No API/MCP or dependency integration
   recommended. It duplicates browser-agent functionality while adding
   external model calls. If a future isolated experiment is justified,
@@ -182,12 +155,6 @@ model/browser layer.
 - **Maintenance:** Version `7.3` was released 2026-12-04; the latest
   commit observed was also 2026-12-04. See [release](https://github.com/mittagessen/kraken/releases/tag/7.3)
   and [commits](https://github.com/mittagessen/kraken/commits/main/).
-- **Security and privacy:** Inference can be run locally, which avoids
-  sending scans to an OCR service. Installing it brings a sizeable
-  machine-learning dependency tree; model downloads come from external
-  repositories and model licensing is separate. Keep the image and
-  output in the private archive, validate model provenance, and compare
-  results against a human transcription.
 - **Integration/use mode:** If a useful accuracy test is approved,
   evaluate Kraken as an isolated local CLI/optional OCR environment,
   not a core project dependency or hosted API. Test first on a
@@ -221,13 +188,6 @@ model/browser layer.
   release was the prerelease `v1.18.0-beta.10`, published 2026-12-10;
   treat that as beta, not a stable release. See [commits](https://github.com/tropy/tropy/commits/main/)
   and [releases](https://github.com/tropy/tropy/releases).
-- **Security and privacy:** Tropy documentation describes it as
-  operating on a personal computer rather than a server. This is a good
-  fit for private cataloguing, but the user remains responsible for
-  device security, backups, file permissions, and keeping the original
-  scans outside Git. Its documentation also notes that photo files and
-  the Tropy project are separate concerns; verify paths and backups
-  before reorganizing the archive. See [Tropy Basics](https://docs.tropy.org/readme.md).
 - **Integration/use mode:** Best candidate to trial as an installed
   desktop application alongside the private archive, not as a runtime
   dependency, API, or MCP server. It can help organize source metadata
@@ -257,12 +217,6 @@ model/browser layer.
 - **Maintenance:** Latest commit observed was 2026-12-30; release
   `v26.12.1` was published 2026-12-20. See [commits](https://github.com/gramps-project/gramps-web/commits/main/)
   and [releases](https://github.com/gramps-project/gramps-web/releases).
-- **Security and privacy:** Self-hosting gives greater control but
-  requires secure authentication, TLS, restricted access, updates, and
-  tested backups, especially if exposed to the internet. A hosted
-  provider stores/processes family data under that provider's
-  arrangements. The project documents role-based sharing and record
-  privacy, but those features do not replace server security or consent.
   See [installation choices](https://www.grampsweb.org/install_setup/setup/).
 - **Integration/use mode:** If relatives later need shared access,
   evaluate the complete Docker Compose/self-hosted application in an

@@ -50,7 +50,6 @@ Unbreakable strings: they have no spaces, so the browser has nowhere to wrap the
 | `Senior Product Design Engineer, Platform Infrastructure` | Long job title; wraps to three lines in a secondary slot |
 | `Invitation expired 12 days ago` | Long status badge; badge wraps or squeezes the name column |
 | `Benachrichtigungseinstellungen` | German compound (30 chars, no spaces); label overflow, unbreakable |
-| `Paramètres de confidentialité et de sécurité` | French expansion of "Privacy & security"; UI copy runs ~30% longer in translation |
 | Twelve tags on one item: `design`, `frontend`, `q3`, `urgent`, `needs-review`, … | Tag rows that wrap into a wall; needs a `+8` overflow |
 | A tag named `customer-feedback-from-enterprise-onboarding` | One tag wider than its container |
 | `Untitled` / empty string / `   ` | Title missing; collapsed heading, zero-height row |

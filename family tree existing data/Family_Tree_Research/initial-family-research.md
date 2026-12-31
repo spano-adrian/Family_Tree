@@ -136,14 +136,6 @@ name Vincent as their child. A South African birth record for Vincent
 would provide documentary corroboration; it is no longer needed to decide
 whether to represent the relationship in the working tree.
 
-### Privacy exclusions
-
-Identification numbers, full addresses, contact details and the recorded
-medical cause of death are present in some originals but are not copied
-into this note. The parent details on PDF page 8 belong to the continuation
-of Carmelo's death-information form; they do not establish Vincent's
-parentage.
-
 ## Next evidence to seek
 
 1. Locate Vincent's South African birth record for the reported
