@@ -207,6 +207,14 @@
       min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--rule); border-radius: var(--radius-md);
       background: var(--accent); color: var(--on-accent); font-weight: 600;
     }
+    .share-link { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; white-space: nowrap; }
+    .share-link svg { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .share-bar { display: none; }
+    @media (max-width: 1180px) { .share-link .share-more { display: none; } }
+    @media (max-width: 1060px) {
+      .header-actions .share-link { display: none; }
+      .share-bar { display: flex; justify-content: center; border-width: 0; border-radius: 0; }
+    }
     .button-plain { background: transparent; color: var(--ink); }
     .button-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .icon-button {
@@ -791,6 +799,10 @@
       <button class="nav-button" type="button" data-view-target="sources-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"></path></svg><span>Sources</span></button>
     </nav>
     <div class="header-actions">
+      <a class="button share-link" href="https://forms.gle/mu1xJnpcPtGwGJgV8" target="_blank" rel="noopener noreferrer" aria-label="Share a photo or story (opens a Google Form)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>Share<span class="share-more"> a photo or story</span></span>
+      </a>
       <button id="open-person-search" class="search-trigger" type="button" aria-haspopup="dialog" aria-controls="person-search-dialog" aria-keyshortcuts="Control+K Meta+K">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
         <span>Find a person</span>
@@ -803,6 +815,7 @@
       </select>
     </div>
   </header>
+  <a class="button share-link share-bar" href="https://forms.gle/mu1xJnpcPtGwGJgV8" target="_blank" rel="noopener noreferrer">Share a photo or story</a>
 
   <main id="main-content" class="workspace">
     <section id="tree-view" class="view" aria-labelledby="tree-focus-label">
@@ -3575,7 +3588,11 @@
       if (DATA.public) {
         document.title = "Family Origins | Family atlas";
         byId("report-use").textContent = "Family history page.";
-        byId("report-care").textContent = "Shared by the family. Contact us to correct or remove something.";
+        const form = element("a", "", "Tell us what to add, correct or remove");
+        form.href = "https://forms.gle/mu1xJnpcPtGwGJgV8";
+        form.target = "_blank";
+        form.rel = "noopener noreferrer";
+        byId("report-care").replaceChildren("Shared by the family. ", form, ".");
       }
       setUpMap();
       byId("photo-close").addEventListener("click", () => byId("photo-dialog").close());
