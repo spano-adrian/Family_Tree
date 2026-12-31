@@ -1,5 +1,13 @@
 # Data files
 
+CSV templates and examples were the initial portable data model. The
+selected working store is now local SQLite, using
+[`family_origins.sql`](./family_origins.sql). Keep the database outside this
+repository; the initialization, fictional-example import, editor, and
+offline-report commands are documented in
+[`../scripts/README.md`](../scripts/README.md#local-sqlite-store).
+No real family data is included in the examples or automatically imported.
+
 ## Templates and examples
 
 `templates/` contains the CSV headers for the initial data model.
@@ -43,9 +51,13 @@ IDs to that event.
 - Preserve uncertain original readings in `notes` (for example,
   `[uncertain: ...]`); do not silently normalise them into a fact.
 
-## Importing the example into Gramps
+## Historical Gramps import check
 
-The CSV files are the project's working data model. The companion
+This documents the Milestone 2 transfer test. Gramps is now optional
+interchange, not the canonical working tree.
+
+The CSV files were the project's initial data model; SQLite is now the
+selected working store and CSV remains a portable transfer format. The companion
 `examples/family-sample.ged` is a GEDCOM 5.5.1 transfer fixture, not a
 round-trip replacement for the CSVs. GEDCOM does not preserve every project
 field (including the research-status vocabulary and all project IDs).
@@ -75,10 +87,21 @@ matching the fixture: `Entry 1` twice, `Entry 2` once, and `Household 1`
 twice. This confirms the expected citation records and locators are present.
 An event-detail screenshot confirms the Ada birth event is linked to the
 fictional Ada birth-register source at `Entry 1`. The screenshots do not
-confirm the remaining citation-to-event/family links: Casey's birth
+show the remaining citation-to-event/family links. The user subsequently
+confirmed that the remaining citations are correct: Casey's birth
 (`Entry 2`), the marriage (`Entry 1`), and Bruno's residence and family
 relationship (`Household 1`).
 
-Gramps assigned its own internal record IDs. The CSV files remain the
-project's canonical data; the GEDCOM fixture is an import test, not a
-round-trip backup of every project field.
+Gramps assigned its own internal record IDs. The GEDCOM fixture remains a
+transfer test, not a round-trip backup of every project field. The SQLite
+database is the selected working store; CSV remains a portable import/export
+format, with export support to be added before relying on it for migration.
+
+## Validation and timeline tools
+
+The read-only Python validator, CSV helpers, and event timeline are
+documented in [`../scripts/README.md`](../scripts/README.md). By default,
+they use only the fictional examples. The validator checks IDs and
+references but does not establish that a source supports a genealogical
+claim. The timeline lists recorded events only and does not change the
+family-tree data.

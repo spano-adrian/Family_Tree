@@ -76,18 +76,17 @@ self-hosted AI platform at the beginning.
                                                   repository, agents,
                                                   skills and scripts
 
-  Genealogy application   Gramps                  Main family-tree
-                                                  application and GEDCOM
-                                                  import/export
+  Genealogy application   Custom local-first       Local Tkinter editor
+                          application (in progress) with SQLite; Gramps is
+                                                  optional interchange only
 
-  Automation              Python                  OCR workflow,
-                                                  extraction, validation,
-                                                  data conversion and
-                                                  reports
+  Automation              Python standard         CSV validation,
+                          library                 conversion and reports;
+                                                  assess local OCR
+                                                  separately if needed
 
-  Structured data         CSV initially; SQLite   People, relationships,
-                          if needed later         events, places and
-                                                  source catalogue
+  Structured data         SQLite (selected)       Local database outside
+                                                  Git; CSV/GEDCOM transfer
 
   Original archive        Private, backed-up      Original documents,
                           local folder or         photos, recordings and
@@ -98,6 +97,35 @@ self-hosted AI platform at the beginning.
 Do not add vector databases, complex agent frameworks, self-hosted
 language models, web crawlers or server infrastructure unless a real
 requirement emerges.
+
+### Evaluated third-party tools
+
+The detailed comparison and sources are recorded in
+[`research/tool-evaluation.md`](../research/tool-evaluation.md). Current
+decisions:
+
+- The family has selected a custom local-first application with SQLite
+  as its initial data store. Gramps is optional for interchange, not the
+  canonical tree; do not synchronize or change the existing Gramps tree
+  automatically.
+- Keep CSV and GEDCOM as portable transfer formats. Do not store the
+  SQLite database or original family records in Git.
+- Tropy is the preferred candidate for a later local desktop trial to
+  catalogue research photographs and notes. It does not replace the
+  project-owned SQLite genealogy store.
+  Before relying on it, verify photo paths, project backups and export
+  using non-sensitive material. It has not been installed.
+- Kraken is an optional local OCR/HTR candidate, not a current
+  dependency. Its declared Python support excludes Python 3.15; only
+  evaluate it in a separate compatible environment using a
+  non-sensitive sample, with human review of all output.
+- Use `awesome-genealogy` as a reference list only. Defer Gramps Web
+  until family collaboration is needed; its frontend repository alone
+  is not a complete service. Playwright is for future controlled web
+  tests only. Do not adopt `genealogy_agent` or Open Browser at this
+  stage.
+- No candidate repository needs to be cloned or added to this workspace
+  for the current workflow.
 
 ### Important repository privacy rule
 
@@ -197,7 +225,7 @@ Responsibilities:
 -   Propose research questions.
 -   Compare records that may refer to the same person.
 -   Flag possible duplicates and conflicting evidence.
--   Suggest updates to the genealogy data or Gramps.
+-   Propose updates to the project database for human review.
 -   Explain why a relationship is supported, uncertain or disputed.
 
 Restrictions:
@@ -649,8 +677,8 @@ Only after the manual workflow is understood:
 
 -   Add Python validation for IDs and relationships.
 -   Add CSV import/export helpers.
--   Add document metadata extraction where useful.
--   Explore OCR and transcription tools.
+-   Evaluate optional document metadata or OCR tools only when a
+    demonstrated need exists; test with non-sensitive material first.
 -   Generate basic timelines and reports.
 
 **Acceptance criteria:** Automation saves time without silently changing
@@ -658,15 +686,40 @@ or inventing genealogical facts.
 
 ### Milestone 6 --- Expansion
 
-Consider, only when justified:
+Build the selected local-first database in small, reviewable steps:
 
+-   Add a versioned SQLite schema for people, relationships, events,
+    locations, sources and source locators.
+-   Store the database outside the repository and refuse database paths
+    inside the Git worktree.
+-   Import only validated CSV data into an empty database; test first with
+    the fictional examples. Do not automatically import private family
+    records or alter the existing Gramps tree.
+-   Provide a basic local desktop editor for reviewed add/edit operations
+    and source links; no record deletion is available. Keep CSV/GEDCOM
+    export and change history as later steps.
+-   Generate an offline, read-only HTML atlas outside the repository from
+    the local SQLite database. Include relationship-based ancestor charts,
+    timelines, structured profiles and source citations. Do not include
+    original local file paths or make automatic network requests.
 -   A research coordinator agent.
--   SQLite.
--   More advanced document processing.
+-   More advanced document processing, such as a locally evaluated OCR
+    tool, if it improves a documented workflow.
 -   Maps and migration visualisations.
--   A family-facing interface.
+-   Expand the local editor after family testing. Any server or other
+    network access requires a separate security review.
+-   Reconsider Gramps Web only if collaboration becomes a real requirement
+    and the complete backend can be secured.
+-   Browser automation such as Playwright only for controlled testing
+    of a web interface, not autonomous family-history research.
 -   Local models for privacy-sensitive processing.
 -   A documented family-history book.
+
+**Acceptance criteria:** The database initializes idempotently outside
+the repository, preserves stable IDs and claim-to-source locators, rejects
+invalid references and duplicate imports, and passes tests using only
+fictional data. The offline report does not write to the database, invent
+missing ancestors, or expose local source-file paths.
 
 ## 12. Instructions for Claude Code
 
