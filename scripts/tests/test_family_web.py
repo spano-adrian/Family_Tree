@@ -7,9 +7,11 @@ from pathlib import Path
 from scripts.family_db import ROOT, connect_database, initialize_database
 from scripts.family_web import (
     DECEASED_NOTE,
+    PUBLIC_REPORT_PATH,
     REPORT_MARKER,
     _inline_script,
     load_report_data,
+    prepare_public,
     render_report,
     write_report,
 )
@@ -186,6 +188,71 @@ class FamilyWebTests(unittest.TestCase):
 
         self.assertEqual(first, refreshed)
         self.assertIn(REPORT_MARKER, output_path.read_text(encoding="utf-8")[:512])
+
+    def test_only_places_with_coordinates_reach_the_map(self):
+        connection = connect_database(self.database_path)
+        try:
+            with connection:
+                connection.execute(
+                    "INSERT INTO locations (location_id, place_name, modern_name, latitude, longitude, notes) "
+                    "VALUES ('L000099', 'Old Sampleton, Exampleland', 'Sampleton', 1.5, 2.5, "
+                    "'Country only: the exact place is not recorded.')"
+                )
+            places = load_report_data(connection)["places"]
+        finally:
+            connection.close()
+        self.assertEqual(places, [{
+            "id": "L000099", "name": "Old Sampleton, Exampleland", "label": "Sampleton",
+            "latitude": 1.5, "longitude": 2.5, "countryOnly": True,
+        }])
+
+    def test_public_page_can_show_chosen_people_by_name_only(self):
+        def build():
+            def person(number, born=None, deceased=False):
+                return {
+                    "id": f"P{number}", "name": f"Person {number}", "nameVariants": "Nickname",
+                    "birthDate": born, "birthPrecision": "exact", "birthPlace": "Sampletown",
+                    "deceased": deceased, "notes": "Private note", "portrait": "data:x",
+                    "stories": [{}], "citations": [{"sourceId": f"S{number}"}],
+                }
+
+            def event(number, kind="birth"):
+                return {"personId": f"P{number}", "type": kind, "placeId": f"L{number}", "citations": []}
+
+            return {
+                "people": [person(1, "1990-01-02"), person(2, "1950", True), person(3),
+                           person(4, "1960-05-06"), person(5, "1800")],
+                "relationships": [{"person1Id": "P1", "person2Id": "P2", "startDate": "2010",
+                                   "endDate": None, "notes": "x", "citations": []}],
+                "events": [event(1), event(2), event(4, "burial")],
+                "photos": [{"people": ["P1", "P2"], "placeId": "L9"}, {"people": ["P2"], "placeId": "L2"}],
+                "places": [{"id": f"L{number}"} for number in (1, 2, 4, 9)],
+                "sources": [{"id": f"S{number}"} for number in range(1, 6)],
+            }
+
+        data = build()
+        prepare_public(data, {"P1", "P3"})
+        living = data["people"][0]
+        self.assertEqual(living["name"], "Person 1")
+        self.assertTrue(living["nameOnly"])
+        text = json.dumps([living, data["relationships"]])
+        for private in ("1990", "Sampletown", "Nickname", "Private note", "data:x", "2010", "stories"):
+            self.assertNotIn(private, text)
+        self.assertEqual([event["personId"] for event in data["events"]], ["P2", "P4"])
+        self.assertEqual([photo["people"] for photo in data["photos"]], [["P2"]])
+        self.assertEqual([place["id"] for place in data["places"]], ["L2", "L4"])
+        self.assertEqual([source["id"] for source in data["sources"]], ["S2", "S4", "S5"])
+        data = build()
+        prepare_public(data, set())
+        self.assertEqual(data, {**build(), "public": True})
+        with self.assertRaisesRegex(ValueError, "P999"):
+            prepare_public(build(), {"P999"})
+
+    def test_full_report_cannot_be_saved_as_the_public_page(self):
+        with self.assertRaisesRegex(ValueError, "outside the Git repository"):
+            write_report({"people": []}, PUBLIC_REPORT_PATH)
+        with self.assertRaisesRegex(ValueError, "outside the Git repository"):
+            write_report({"people": [], "public": True}, ROOT / "elsewhere.html")
 
 
 if __name__ == "__main__":

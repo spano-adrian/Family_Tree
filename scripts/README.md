@@ -180,6 +180,51 @@ WCAG 2.2 practices for keyboard access, text alternatives, visible focus,
 and not relying on color alone ([W3C overview](https://www.w3.org/WAI/standards-guidelines/wcag/),
 accessed 2026-12-30). This is not a formal WCAG conformance claim.
 
+### Photos, portraits and stories
+
+The atlas also reads a private media folder: `Pics_Bio_Maps` beside this
+repository, or the folder given with `--media-dir`. `--no-media` leaves it out.
+Photos need Pillow (`python -m pip install Pillow`); nothing else does. The
+folder is never changed. The atlas embeds smaller copies without camera
+metadata such as GPS position.
+
+- `photos.csv` has the columns `file,people,caption,date,place`. `people` is one
+  or more person IDs separated by spaces, `date` is `2018`, `2018-12`,
+  `2018-12-18` or `c. 2018`, and `place` matches a place name in the database if
+  the photo should appear on the map. Photos not listed here are ignored.
+- `portraits.csv` has the columns `person,file,x,y,size`: the centre of the face
+  and the width of the square, as percentages of the photo.
+- A story is any `.md` file that starts with `Person: P000001` and an optional
+  `Title:` line, then a blank line and plain paragraphs. Other `.md` files are
+  ignored.
+
+A wrong person ID, missing photo or bad date stops the build with a message
+that names the row. Timeline entries belong in the database as events; the
+`_Template/Timeline.csv` form in the media folder is a way for relatives to
+write them down, not an automatic import.
+
+### Map
+
+Places with coordinates appear on the map. `modern_name` is the label, and
+places with the same coordinates become one stop. A location whose notes start
+with `Country only` gets a dashed marker. Lines join each person's recorded
+places in date order and do not claim a route.
+
+### Public web page
+
+```powershell
+python scripts\family_web.py --public
+```
+
+This writes `docs/index.html`, the page GitHub Pages serves, with everyone's
+details, photos and stories. Anyone can open it, and Git keeps every version
+that is pushed, so tell relatives this before they share something. To show
+someone by name only, add their ID: `--name-only P000018`. That also leaves out
+photos they are listed in.
+
+In the repository settings, under Pages, choose "Deploy from a branch", `main`
+and `/docs`.
+
 ## Deliberately deferred
 
 - No document metadata extractor is included yet: the existing source

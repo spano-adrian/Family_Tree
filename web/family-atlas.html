@@ -268,12 +268,72 @@
     .precision { display: inline-block; margin-left: 0.3rem; color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
     .empty-state { padding: 1.4rem 0; color: var(--muted); }
     .quiet-note { margin: 0.6rem 0 1rem; color: var(--muted); }
-    .citations { margin-top: 0.2rem; }
-    .citations summary { width: fit-content; padding: 0.6rem 0; color: var(--muted); font-size: var(--text-sm); }
-    .citation-list { display: grid; gap: 0.9rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
-    .citation-item { line-height: 1.45; overflow-wrap: anywhere; }
-    .citation-item strong { font-weight: 600; }
-    .citation-item p { margin: 0.1rem 0; color: var(--muted); font-size: var(--text-sm); }
+    .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; }
+    .drawer-content .photo-grid, .map-panel .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .photo-thumb { aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; background: var(--surface-muted); }
+    .photo-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .story { max-width: 65ch; }
+    .story h4 { margin: 0 0 0.35rem; font: 600 1rem/1.4 var(--body-font); }
+    .story p { margin-bottom: 0.75rem; white-space: pre-line; }
+    .photo-dialog {
+      width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0;
+      background: #131210; color: #F2EADB;
+    }
+    .photo-dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .photo-stage { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+    .photo-stage img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+    .photo-bar { display: flex; align-items: center; gap: 0.25rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+    .photo-bar > div { flex: 1; min-width: 0; }
+    .photo-bar p { margin: 0; }
+    #photo-caption { font-weight: 600; }
+    #photo-detail { color: #CDC5B5; font-size: var(--text-sm); }
+    .photo-bar .icon-button:hover { background: #322F28; }
+    .photo-bar .icon-button:focus-visible { outline-color: #A5CBFF; }
+
+    /* Map */
+    .map-toolbar .field { grid-template-columns: minmax(0, 1fr); width: 22rem; max-width: 100%; }
+    .map-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem 1.5rem; padding: 0.9rem 0; }
+    .map-toolbar h1 { margin: 0; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1; }
+    .map-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); margin: 0 calc(-1 * var(--gutter));
+      height: max(26rem, calc(100dvh - var(--header-height) - 5.5rem)); border-block: 1px solid var(--rule);
+    }
+    .map-stage { position: relative; min-width: 0; overflow: hidden; background: var(--page); }
+    #family-map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #family-map:active { cursor: grabbing; }
+    .map-land { fill: var(--surface-muted); stroke: var(--page); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .map-route { fill: none; stroke: var(--accent); stroke-linecap: round; opacity: 0.8; }
+    .map-route.approximate { stroke-dasharray: 2 6; }
+    .map-arrow { fill: var(--accent); }
+    .map-stop { cursor: pointer; outline: none; }
+    .map-stop circle { fill: var(--ink); stroke: var(--page); stroke-width: 2; }
+    .map-stop.approximate circle { fill: var(--page); stroke: var(--ink); stroke-dasharray: 3 3; }
+    .map-stop .stop-count { fill: var(--page); font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .map-stop.approximate .stop-count { fill: var(--ink); }
+    .map-stop .stop-name { fill: var(--ink); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round; }
+    .map-stop[aria-pressed="true"] circle { fill: var(--accent); stroke: var(--ink); }
+    .map-stop[aria-pressed="true"] .stop-count { fill: var(--on-accent); }
+    .map-stop:focus-visible circle { stroke: var(--focus); stroke-width: 4; }
+    .map-panel { overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem 1.5rem; border-left: 1px solid var(--rule); background: var(--surface); }
+    .map-panel h2 { margin-bottom: 0.5rem; font-size: 1.75rem; }
+    .map-panel .photo-grid { margin: 0.75rem 0; }
+    .map-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+    .map-list.stops { gap: 1rem; }
+    .map-place-button {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem;
+      padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left;
+    }
+    .map-place-button span:first-child { font-weight: 600; }
+    .map-place-button span:last-child { color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
+    .map-back { margin-bottom: 0.75rem; }
+    .stop-detail { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+    @media (max-width: 900px) {
+      .map-toolbar .field { flex: 1 1 100%; min-width: 0; }
+      .map-layout { display: block; height: auto; }
+      .map-stage { height: 56dvh; border-bottom: 1px solid var(--rule); }
+      .map-panel { border-left: 0; }
+    }
 
     /* Person details: a side drawer, or a bottom sheet on phones */
     .person-drawer {
@@ -311,7 +371,6 @@
     .fact dt { color: var(--muted); }
     .fact dd { margin: 0; overflow-wrap: anywhere; }
     .fact-place { display: block; }
-    .drawer-sources { margin-bottom: 0.25rem; font-weight: 400; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
     .drawer-family > summary { width: fit-content; padding: 0.4rem 0; }
     .drawer-family > summary h3 { display: inline; }
     .relative-list { display: grid; gap: 0.6rem; padding: 0.5rem 0; }
@@ -406,7 +465,7 @@
       display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
       font-size: 0.9375rem; line-height: 1.2;
     }
-    .tree-card .person-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+    .tree-card .person-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
     .tree-card .person-card-detail { color: var(--ink); font-size: 0.8125rem; line-height: 1.3; }
     .tree-card .status { line-height: 1.3; }
     .tree-card .status-icon { width: 0.8rem; height: 0.8rem; }
@@ -600,8 +659,8 @@
       background: transparent; color: var(--ink); text-align: left;
     }
     .people-list button[aria-current="true"] { background: var(--accent-soft); font-weight: 600; }
-    .profile-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-    .profile-title > :first-child { min-width: 0; overflow-wrap: anywhere; }
+    .profile-title { display: flex; align-items: center; gap: 1rem; }
+    .profile-title > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .profile-title h2 { margin-bottom: 0.2rem; font-size: 1.75rem; }
     .profile-caption { color: var(--muted); font-size: 0.82rem; }
     .vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.7rem; margin: 1rem 0; }
@@ -632,6 +691,8 @@
     .source-details { padding: 0.65rem 0 0 0.35rem; line-height: 1.5; }
     .source-details p { margin: 0.4rem 0; color: var(--muted); }
     @media (hover: hover) and (pointer: fine) {
+      .map-place-button:hover span:first-child { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+      .photo-thumb:hover img { opacity: 0.85; }
       .nav-button:not([aria-current]):hover { box-shadow: inset 0 -5px var(--surface-muted); }
       .button-plain:hover { background: var(--surface-muted); }
       .button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
@@ -669,7 +730,7 @@
       }
       .app-header { padding-top: env(safe-area-inset-top, 0px); }
       .primary-nav {
-        position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 0; height: var(--tab-bar-height); padding-bottom: env(safe-area-inset-bottom, 0px);
         border-top: 1px solid var(--rule); background: var(--page);
       }
@@ -725,6 +786,7 @@
     <nav class="primary-nav" aria-label="Main navigation">
       <button class="nav-button" type="button" data-view-target="tree-view" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5.5" cy="19" r="2.5"></circle><circle cx="18.5" cy="19" r="2.5"></circle><path d="M12 7.5V12M5.5 16.5V12h13v4.5"></path></svg><span>Family tree</span></button>
       <button class="nav-button" type="button" data-view-target="timeline-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3v18"></path><circle cx="6" cy="7" r="2"></circle><circle cx="6" cy="16" r="2"></circle><path d="M11 7h9M11 16h6"></path></svg><span>Timeline</span></button>
+      <button class="nav-button" type="button" data-view-target="map-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c4.5-5 7-8.5 7-11.5a7 7 0 0 0-14 0C5 12.5 7.5 16 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span>Map</span></button>
       <button class="nav-button" type="button" data-view-target="people-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.9 .9 3 2.9 3 5.4"></path></svg><span>People</span></button>
       <button class="nav-button" type="button" data-view-target="sources-view"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"></path></svg><span>Sources</span></button>
     </nav>
@@ -857,11 +919,35 @@
       <div id="timeline-list"></div>
     </section>
 
+    <section id="map-view" class="view" aria-labelledby="map-heading" hidden>
+      <div class="map-toolbar">
+        <h1 id="map-heading">Family map</h1>
+        <div class="field">
+          <label class="visually-hidden" for="map-person">Show</label>
+          <select id="map-person"></select>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="map-stage">
+          <svg id="family-map" role="group" aria-label="Map of family places. The same places are listed beside the map."></svg>
+          <div class="chart-toolbar">
+            <div class="chart-zoom" role="group" aria-label="Map view controls">
+              <button id="map-zoom-out" class="zoom-button" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path></svg></button>
+              <button id="map-zoom-in" class="zoom-button" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <button id="map-fit" class="zoom-button" type="button" aria-label="Show all places" title="Show all places"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg></button>
+            </div>
+          </div>
+        </div>
+        <aside id="map-panel" class="map-panel" aria-label="Places" tabindex="-1"></aside>
+      </div>
+      <p id="map-note" class="quiet-note"></p>
+    </section>
+
     <section id="people-view" class="view" aria-labelledby="people-heading" hidden>
       <div class="page-heading">
         <div>
           <h1 id="people-heading">People</h1>
-          <p class="lede">Each profile brings together recorded facts, family connections, events and sources. Uncertainty is shown rather than hidden.</p>
+          <p class="lede">Each profile brings together photos, life stories, family connections and events. Uncertainty is shown rather than hidden.</p>
         </div>
       </div>
       <div class="profile-layout">
@@ -878,7 +964,7 @@
       <div class="page-heading">
         <div>
           <h1 id="sources-heading">Sources</h1>
-          <p class="lede">Review the records and notes that support family details. Private file locations are not shown.</p>
+          <p class="lede">The records and notes that support the family details on every page. Private file locations are not shown.</p>
         </div>
       </div>
       <div class="panel">
@@ -899,7 +985,7 @@
     </section>
 
     <footer class="report-footer">
-      <p>Private, read-only report. <span id="generated-at"></span>. It may be incomplete. Keep it in private storage and share it only with permission.</p>
+      <p><span id="report-use">Private, read-only report.</span> <span id="generated-at"></span>. It may be incomplete. <span id="report-care">Keep it in private storage and share it only with permission.</span></p>
       <details>
         <summary>About this report</summary>
         <p>This offline snapshot is generated locally from the Family Origins SQLite database. To refresh it after research records change, run <code>python scripts\family_web.py</code>.</p>
@@ -908,7 +994,7 @@
       </details>
       <details>
         <summary>Third-party software notices</summary>
-        <p>The pedigree uses family-chart 0.9.0 and D3 7.9.0, embedded locally for offline use.</p>
+        <p>The pedigree uses family-chart 0.9.0 and D3 7.9.0, embedded locally for offline use. The base map is made with Natural Earth, which is in the public domain; it shows present-day borders.</p>
         <pre>__THIRD_PARTY_LICENSES__</pre>
       </details>
     </footer>
@@ -917,6 +1003,16 @@
 
   <dialog id="tree-person-detail" class="person-drawer" aria-labelledby="drawer-person-name">
     <div id="tree-person-detail-content" class="drawer-content"></div>
+  </dialog>
+
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-stage"><img id="photo-image" alt=""></div>
+    <div class="photo-bar">
+      <div><p id="photo-caption"></p><p id="photo-detail"></p></div>
+      <button id="photo-previous" class="icon-button" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button id="photo-next" class="icon-button" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"></path></svg></button>
+      <button id="photo-close" class="icon-button" type="button" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
   </dialog>
 
   <dialog id="person-search-dialog" class="search-dialog" aria-labelledby="person-search-heading">
@@ -934,6 +1030,7 @@
 
   <script>__D3_VENDOR_SCRIPT__</script>
   <script>__FAMILY_CHART_VENDOR_SCRIPT__</script>
+  <script id="world-map-data" type="application/json">__WORLD_MAP_DATA__</script>
   <script id="family-report-data" type="application/json">__FAMILY_REPORT_DATA__</script>
   <script>
     (() => {
@@ -1054,6 +1151,12 @@
       function createAvatar(person, large = false) {
         const avatar = element("span", large ? "avatar avatar-large" : "avatar", personInitials(person.name));
         avatar.setAttribute("aria-hidden", "true");
+        if (person.portrait) {
+          const image = element("img");
+          image.src = person.portrait;
+          image.alt = "";
+          avatar.replaceChildren(image);
+        }
         setBranch(avatar, person.id);
         return avatar;
       }
@@ -1078,37 +1181,60 @@
         }
       }
 
-      function renderCitations(citations, expanded = false) {
-        // Sections that already have a heading list their sources directly.
-        const details = element(expanded ? "div" : "details", "citations");
-        if (!expanded) {
-          details.append(element("summary", "", `Sources & citations (${citations.length})`));
+      function photoDetail(photo) {
+        return [displayDate(photo.date, photo.datePrecision), photo.place].filter(Boolean).join(" · ");
+      }
+
+      function renderPhotoGrid(photos) {
+        const grid = element("div", "photo-grid");
+        photos.forEach((photo, index) => {
+          const button = element("button", "photo-thumb");
+          button.type = "button";
+          button.setAttribute("aria-label", `Open photo: ${photo.caption || "Family photo"}`);
+          const image = element("img");
+          image.src = photo.src;
+          image.alt = "";
+          image.loading = "lazy";
+          button.append(image);
+          button.addEventListener("click", () => openPhotos(photos, index));
+          grid.append(button);
+        });
+        return grid;
+      }
+
+      let openedPhotos = [];
+      let openedPhoto = 0;
+
+      function openPhotos(photos, index) {
+        openedPhotos = photos;
+        showPhoto(index);
+        byId("photo-dialog").showModal();
+        byId("photo-close").focus();
+      }
+
+      function showPhoto(index) {
+        openedPhoto = (index + openedPhotos.length) % openedPhotos.length;
+        const photo = openedPhotos[openedPhoto];
+        const image = byId("photo-image");
+        image.src = photo.src;
+        image.alt = photo.caption || "Family photo";
+        byId("photo-caption").textContent = photo.caption;
+        const position = openedPhotos.length > 1 ? `${openedPhoto + 1} of ${openedPhotos.length}` : "";
+        byId("photo-detail").textContent = [photoDetail(photo), position].filter(Boolean).join(" · ");
+        for (const id of ["photo-previous", "photo-next"]) byId(id).hidden = openedPhotos.length < 2;
+      }
+
+      function photosOf(personId) {
+        return DATA.photos.filter(photo => photo.people.includes(personId));
+      }
+
+      function renderStories(person) {
+        const holder = element("div", "story");
+        for (const story of person.stories) {
+          if (story.title) holder.append(element("h4", "", story.title));
+          for (const paragraph of story.text.split(/\n{2,}/)) holder.append(element("p", "", paragraph));
         }
-        if (!citations.length) {
-          details.append(element("p", "quiet-note", "No source is linked to this detail in the report."));
-          return details;
-        }
-        const list = element("ul", "citation-list");
-        for (const citation of citations) {
-          const source = sourcesById.get(citation.sourceId);
-          if (!source) continue;
-          const item = element("li", "citation-item");
-          const heading = element("strong", "", source.title);
-          item.append(heading);
-          if (source.referenceNumber) item.append(element("p", "", `Reference: ${source.referenceNumber}`));
-          if (source.type) item.append(element("p", "", source.type));
-          if (citation.locator) item.append(element("p", "", `Locator: ${citation.locator}`));
-          if (citation.notes) item.append(element("p", "", citation.notes));
-          if (source.reliabilityNotes) item.append(element("p", "", source.reliabilityNotes));
-          if (source.url) {
-            const linkLine = element("p");
-            addSafeUrl(linkLine, source, "Open source website");
-            item.append(linkLine);
-          }
-          list.append(item);
-        }
-        details.append(list);
-        return details;
+        return holder;
       }
 
       function titleCase(value) {
@@ -1156,6 +1282,7 @@
         const page = parts[0];
         if (page === "timeline") return {viewId: "timeline-view"};
         if (page === "sources") return {viewId: "sources-view"};
+        if (page === "map") return {viewId: "map-view", mapPersonId: parts[1] || ""};
         if ((page === "tree" || page === "person") && parts[1]) {
           let personId;
           try {
@@ -1195,6 +1322,10 @@
           return;
         }
         if (route.viewId === "sources-view") return;
+        if (route.viewId === "map-view") {
+          showMap(route.mapPersonId);
+          return;
+        }
         state.treePersonId = route.personId || DATA.defaultPersonId;
         assignBranches(state.treePersonId);
         rememberRecentFocus(state.treePersonId);
@@ -1832,7 +1963,6 @@
 
       function chartLabel(node) {
         const {person, relationship} = node;
-        const count = person.citations.length;
         return [
           person.name,
           vitalSentence(person),
@@ -1840,7 +1970,6 @@
           `Research status ${person.status || "Unspecified"}`,
           relationship && `Parent link ${relationship.status || "Unspecified"}`,
           node.cycle && "A loop in the recorded parents was left out",
-          `${count} source ${count === 1 ? "link" : "links"}`,
           "Show details.",
         ].filter(Boolean).join(". ");
       }
@@ -1969,6 +2098,7 @@
       // Short dates keep their precision, so "circa 1870" never reads as 1870.
       function shortDate(value, precision) {
         if (!value) return "";
+        if (precision === "range") return [...new Set(value.split("/").map(part => part.slice(0, 4)))].join("–");
         const year = /^\d{4}(-\d{2}){0,2}$/.test(value) ? value.slice(0, 4) : value;
         const prefix = {circa: "c. ", before: "before ", after: "after "}[precision] || "";
         return prefix + year;
@@ -1976,6 +2106,7 @@
 
       // Full dates read as words: "6 January 1964", "August 1904", "about 1870".
       function displayDate(value, precision) {
+        if (precision === "range" && value) return value.split("/").map(part => displayDate(part)).join(" – ");
         const match = String(value || "").match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
         if (!match) return value || "";
         const [, year, month, day] = match;
@@ -1989,6 +2120,7 @@
       }
 
       function vitalLine(person) {
+        if (person.nameOnly) return "Details not shown";
         const birth = shortDate(person.birthDate, person.birthPrecision);
         const death = shortDate(person.deathDate, person.deathPrecision) || (person.deceased ? "Deceased" : "");
         if (birth && death) return `${birth} – ${death}`;
@@ -1999,6 +2131,7 @@
 
       function vitalSentence(person) {
         const part = (label, date, precision) => date ? [`${label} ${displayDate(date, precision)}`] : [];
+        if (person.nameOnly) return "Details not shown";
         return [
           ...part("Birth", person.birthDate, person.birthPrecision),
           ...part("Death", person.deathDate, person.deathPrecision),
@@ -2108,7 +2241,6 @@
           addStatus(link, node.relationship.status);
           fanTooltip.append(link);
         }
-        fanTooltip.append(element("p", "", `${person.citations.length} source ${person.citations.length === 1 ? "link" : "links"}`));
         if (person.nameVariants) fanTooltip.append(element("p", "", `Other recorded names: ${person.nameVariants}`));
         if (person.notes) fanTooltip.append(element("p", "", `Notes: ${person.notes}`));
         fanTooltip.append(element("p", "", generationText(node.generation)));
@@ -2429,7 +2561,11 @@
             && !(isMarriage(event) && dates.has(event.date)))
           .map(event => ({
             label: titleCase(event.type), sort: event.date || "9999",
-            lines: [displayDate(event.date, event.datePrecision) || "Date not recorded", event.place],
+            lines: [
+              displayDate(event.date, event.datePrecision) || "Date not recorded",
+              /education|occupation|graduat/i.test(event.type) && event.description,
+              event.place,
+            ],
           }));
         return [...marriages, ...others].sort((a, b) => a.sort.localeCompare(b.sort));
       }
@@ -2478,20 +2614,17 @@
         }
         holder.append(actions);
 
-        const citationCount = person.citations.length;
-        if (citationCount) {
-          const sourcesLink = element("button", "person-link drawer-sources", `Sources (${citationCount})`);
-          sourcesLink.type = "button";
-          sourcesLink.addEventListener("click", () => {
-            closePersonDetails(false);
-            openProfile(person.id);
-            byId("profile-sources").scrollIntoView({block: "start"});
-          });
-          holder.append(sourcesLink);
-        }
+        const addSection = (title, content) => {
+          const section = element("section", "drawer-section");
+          section.append(element("h3", "", title), content);
+          holder.append(section);
+        };
         const vitals = element("section", "drawer-section");
         vitals.append(element("h3", "", "Vitals"), renderFacts(person));
         holder.append(vitals);
+        const photos = photosOf(person.id);
+        if (photos.length) addSection(`Photos (${photos.length})`, renderPhotoGrid(photos));
+        if (person.stories) addSection("Life story", renderStories(person));
         const life = lifeEvents(person);
         if (life.length) {
           const section = element("section", "drawer-section");
@@ -2672,8 +2805,8 @@
         addStatus(head, event.status);
         body.append(head);
         // The group label already says "c. 1870"; show the date again only when it holds more.
-        const labelled = ["year", "circa", "before", "after"].includes(event.datePrecision);
-        if (event.date && !(labelled && /^\d{4}$/.test(event.date))) {
+        const labelled = ["year", "circa", "before", "after", "range"].includes(event.datePrecision);
+        if (event.date && !(labelled && /^\d{4}(\/\d{4})?$/.test(event.date))) {
           body.append(element("p", "", displayDate(event.date, event.datePrecision)));
         }
         const person = peopleById.get(event.personId);
@@ -2685,8 +2818,6 @@
         }
         if (event.place) body.append(element("p", "", event.place));
         if (event.description) body.append(element("p", "", event.description));
-        body.append(event.citations.length
-          ? renderCitations(event.citations) : element("p", "quiet-note", "No source linked"));
         article.append(createEventMark(event), body);
         item.append(article);
         return item;
@@ -2815,7 +2946,7 @@
         if (!selected.length) {
           const message = events.length
             ? "No events match these filters. Change the person or event type, or clear the filters."
-            : "No events have been added to this report yet. A family member can record an event with its source and refresh the report.";
+            : "No events have been added to this report yet. A family member can record an event and refresh the report.";
           list.append(element("p", "empty-state", message));
           return;
         }
@@ -2865,7 +2996,7 @@
         const heading = element("div", "profile-title");
         const headingText = element("div");
         headingText.append(element("h2", "", person.name));
-        heading.append(headingText);
+        heading.append(createAvatar(person, true), headingText);
         const badge = element("div");
         addStatus(badge, person.status);
         heading.append(badge);
@@ -2879,6 +3010,16 @@
         addVitalFact(vitals, "Death", displayDate(person.deathDate, person.deathPrecision) || (person.deceased && "Deceased"), person.deathPlace);
         if (!vitals.children.length) vitals.append(element("p", "empty-state", "No birth or death details are recorded in this report."));
         panel.append(vitals);
+
+        for (const [title, content] of [
+          ["Life story", person.stories && renderStories(person)],
+          ["Photos", photosOf(person.id).length && renderPhotoGrid(photosOf(person.id))],
+        ]) {
+          if (!content) continue;
+          const section = element("section", "profile-section");
+          section.append(element("h3", "", title), content);
+          panel.append(section);
+        }
 
         const relationshipsSection = element("section", "profile-section");
         relationshipsSection.append(element("h3", "", "Relationships"));
@@ -2899,7 +3040,6 @@
           if (relation.startDate) statusLine.append(document.createTextNode(` · ${displayDate(relation.startDate)}`));
           card.append(statusLine);
           if (relation.notes) card.append(element("p", "", relation.notes));
-          card.append(renderCitations(relation.citations));
           relationshipList.append(card);
         }
         relationshipsSection.append(relationshipList);
@@ -2921,11 +3061,6 @@
           notes.append(element("p", "profile-notes", person.notes));
           panel.append(notes);
         }
-        const evidence = element("section", "profile-section");
-        evidence.id = "profile-sources";
-        evidence.append(element("h3", "", "Person-level evidence"));
-        evidence.append(renderCitations(person.citations, true));
-        panel.append(evidence);
         for (const button of document.querySelectorAll("#people-list button")) {
           if (button.dataset.personId === person.id) button.setAttribute("aria-current", "true");
           else button.removeAttribute("aria-current");
@@ -2959,6 +3094,363 @@
           });
           list.append(button);
         }
+      }
+
+      // Places with the same coordinates are one stop, whatever wording the record used.
+      const stopsByKey = new Map();
+      const stopByPlaceId = new Map();
+      for (const place of DATA.places) {
+        const key = `${place.latitude},${place.longitude}`;
+        if (!stopsByKey.has(key)) {
+          stopsByKey.set(key, {
+            key, name: place.label, approximate: place.countryOnly, point: [place.longitude, place.latitude],
+            country: place.name.split(",").pop().trim(),
+          });
+        }
+        stopByPlaceId.set(place.id, stopsByKey.get(key));
+      }
+
+      const mapProjection = window.d3.geoMercator().scale(160).translate([0, 0]);
+      let mapPersonId = "";
+      let mapStopKey = "";
+      let mapSize = "";
+      let mapLand = null;
+      let mapOverlay = null;
+
+      // A register entry says where paperwork was filed, not where the person was.
+      function lifeStops(personId) {
+        const partners = new Map(profileRelationships(personId)
+          .filter(relation => relation.type === "spouse" && relation.startDate)
+          .map(relation => [relation.person1Id === personId ? relation.person2Id : relation.person1Id, relation.startDate]));
+        const own = events.filter(event => stopByPlaceId.has(event.placeId) && !/regist/i.test(event.type)
+          && (event.personId === personId
+            || (/marri/i.test(event.type) && event.date && partners.get(event.personId) === event.date)));
+        return sortEvents(own).map(event => ({event, stop: stopByPlaceId.get(event.placeId)}));
+      }
+
+      const mapPeople = DATA.people
+        .map(person => ({person, stops: lifeStops(person.id)})).filter(item => item.stops.length);
+
+      function mapStops() {
+        const stops = new Map();
+        const at = stop => {
+          if (!stops.has(stop.key)) stops.set(stop.key, {...stop, events: new Set(), photos: []});
+          return stops.get(stop.key);
+        };
+        for (const item of mapPeople) {
+          if (mapPersonId && item.person.id !== mapPersonId) continue;
+          for (const {event, stop} of item.stops) at(stop).events.add(event);
+        }
+        for (const photo of DATA.photos) {
+          if (mapPersonId && !photo.people.includes(mapPersonId)) continue;
+          const stop = stopByPlaceId.get(photo.placeId);
+          if (stop) at(stop).photos.push(photo);
+        }
+        return [...stops.values()].map(stop => ({...stop, weight: stop.events.size + stop.photos.length}))
+          .sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name));
+      }
+
+      // Lines join one person's recorded places in date order. A country-only place
+      // says nothing about a move inside that country, so it is skipped there.
+      function mapRoutes() {
+        const routes = new Map();
+        for (const item of mapPeople) {
+          if (mapPersonId && item.person.id !== mapPersonId) continue;
+          let previous = null;
+          for (const {event, stop} of item.stops) {
+            if (!Number.isFinite(dateSortKey(event.date))) continue;
+            const vague = previous && (previous.approximate || stop.approximate) && previous.country === stop.country;
+            if (previous && previous.key !== stop.key && !vague) {
+              const key = `${previous.key}|${stop.key}`;
+              if (!routes.has(key)) routes.set(key, {from: previous, to: stop, people: new Set()});
+              routes.get(key).people.add(item.person.id);
+            }
+            if (!vague || previous.approximate) previous = stop;
+          }
+        }
+        return [...routes.values()];
+      }
+
+      const mapZoom = window.d3.zoom().scaleExtent([0.5, 1200]).clickDistance(4)
+        .on("zoom", event => paintMap(event.transform));
+
+      function mapSelection() {
+        return window.d3.select(byId("family-map"));
+      }
+
+      function fitMap(stops, animate = true) {
+        const svg = byId("family-map");
+        const width = svg.clientWidth;
+        const height = svg.clientHeight;
+        if (!width || !stops.length) return;
+        const points = stops.map(stop => mapProjection(stop.point));
+        const [left, right] = window.d3.extent(points, point => point[0]);
+        const [top, bottom] = window.d3.extent(points, point => point[1]);
+        const k = Math.min(stops.length > 1 ? 1200 : 400, (width - Math.min(200, width * 0.4)) / Math.max(right - left, 0.01),
+          (height - Math.min(150, height * 0.35)) / Math.max(bottom - top, 0.01));
+        const target = window.d3.zoomIdentity
+          .translate(width / 2 - (left + right) / 2 * k, height / 2 - (top + bottom) / 2 * k).scale(k);
+        const selection = mapSelection().interrupt();
+        if (animate && !reducedMotion.matches) {
+          selection.transition().duration(450).ease(window.d3.easeCubicInOut).call(mapZoom.transform, target);
+        } else {
+          selection.call(mapZoom.transform, target);
+        }
+      }
+
+      // Stops that would overlap at this zoom are drawn as one and open by zooming in.
+      function mapClusters(stops, transform) {
+        const clusters = [];
+        for (const stop of stops) {
+          const [x, y] = transform.apply(mapProjection(stop.point));
+          const near = clusters.find(cluster => Math.hypot(cluster.x - x, cluster.y - y) < 34);
+          if (near) near.stops.push(stop);
+          else clusters.push({x, y, stops: [stop]});
+        }
+        return clusters;
+      }
+
+      function paintMap(transform) {
+        if (!mapLand) return;
+        mapLand.setAttribute("transform", transform.toString());
+        const focused = document.activeElement && document.activeElement.closest(".map-stop");
+        const focusKey = focused && focused.dataset.stopKey;
+        const clusters = mapClusters(mapStops(), transform);
+        const clusterOf = new Map(clusters.flatMap(cluster => cluster.stops.map(stop => [stop.key, cluster])));
+        const nodes = [];
+        const drawn = new Map();
+        for (const route of mapRoutes()) {
+          const from = clusterOf.get(route.from.key);
+          const to = clusterOf.get(route.to.key);
+          if (!from || !to || from === to) continue;
+          const key = `${clusters.indexOf(from)}|${clusters.indexOf(to)}`;
+          if (!drawn.has(key)) drawn.set(key, {from, to, people: new Set(), approximate: true});
+          const line = drawn.get(key);
+          route.people.forEach(id => line.people.add(id));
+          line.approximate &&= route.from.approximate || route.to.approximate;
+        }
+        for (const {from, to, people, approximate} of drawn.values()) {
+          const dx = to.x - from.x;
+          const dy = to.y - from.y;
+          const length = Math.hypot(dx, dy);
+          const bend = Math.min(length * 0.18, 90);
+          const control = [(from.x + to.x) / 2 - dy / length * bend, (from.y + to.y) / 2 + dx / length * bend];
+          const angle = Math.atan2(to.y - control[1], to.x - control[0]);
+          const gap = clusterRadius(to) + 4;
+          const tip = [to.x - Math.cos(angle) * gap, to.y - Math.sin(angle) * gap];
+          const width = Math.min(6, 1.5 + people.size * 0.5);
+          const path = svgElement("path", {
+            class: `map-route${approximate ? " approximate" : ""}`, "stroke-width": width,
+            d: `M ${from.x} ${from.y} Q ${control[0]} ${control[1]} ${tip[0] - Math.cos(angle) * 6} ${tip[1] - Math.sin(angle) * 6}`,
+          });
+          const label = svgElement("title");
+          label.textContent = `${clusterName(from)} to ${clusterName(to)}: ${[...people].map(id => peopleById.get(id).name).join(", ")}`;
+          path.append(label);
+          nodes.push(path, svgElement("path", {
+            class: "map-arrow", d: `M 0 0 L -10 -5 L -10 5 Z`,
+            transform: `translate(${tip[0]} ${tip[1]}) rotate(${angle * 180 / Math.PI})`,
+          }));
+        }
+        for (const cluster of clusters) nodes.push(createMapStop(cluster));
+        mapOverlay.replaceChildren(...nodes);
+        placeMapNames(clusters);
+        if (focusKey) {
+          const next = [...mapOverlay.querySelectorAll(".map-stop")].find(node => node.dataset.stopKey === focusKey);
+          if (next) next.focus({preventScroll: true});
+        }
+      }
+
+      // Try each side of a stop for its name; a name with no free space is left out.
+      function placeMapNames(clusters) {
+        const svg = byId("family-map");
+        const taken = clusters.map(cluster => {
+          const radius = clusterRadius(cluster) + 2;
+          return [cluster.x - radius, cluster.y - radius, cluster.x + radius, cluster.y + radius];
+        });
+        const names = mapOverlay.querySelectorAll(".stop-name");
+        clusters.forEach((cluster, index) => {
+          const name = names[index];
+          const width = name.getComputedTextLength();
+          const radius = clusterRadius(cluster);
+          const spot = [[radius + 6, 5], [-radius - 6 - width, 5], [-width / 2, radius + 17], [-width / 2, -radius - 8]]
+            .map(([x, y]) => ({x, y, box: [cluster.x + x, cluster.y + y - 13, cluster.x + x + width, cluster.y + y + 4]}))
+            .find(({box}) => box[0] > 4 && box[2] < svg.clientWidth - 4
+              && !taken.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]));
+          if (!spot) {
+            name.remove();
+            return;
+          }
+          name.setAttribute("x", spot.x);
+          name.setAttribute("y", spot.y);
+          taken.push(spot.box);
+        });
+      }
+
+      function clusterWeight(cluster) {
+        return cluster.stops.reduce((total, stop) => total + stop.weight, 0);
+      }
+
+      function clusterRadius(cluster) {
+        return Math.min(24, 10 + Math.sqrt(clusterWeight(cluster)) * 1.5);
+      }
+
+      function clusterName(cluster) {
+        const others = cluster.stops.length - 1;
+        return cluster.stops[0].name + (others ? ` + ${others} nearby` : "");
+      }
+
+      function createMapStop(cluster) {
+        const lead = cluster.stops[0];
+        const several = cluster.stops.length > 1;
+        const count = clusterWeight(cluster);
+        const radius = clusterRadius(cluster);
+        const group = svgElement("g", {
+          class: `map-stop${cluster.stops.every(stop => stop.approximate) ? " approximate" : ""}`,
+          transform: `translate(${cluster.x} ${cluster.y})`, tabindex: "0", role: "button",
+          "aria-label": `${clusterName(cluster)}, ${count} ${count === 1 ? "record" : "records"}${several ? ". Zoom in" : ""}`,
+          "aria-pressed": String(cluster.stops.some(stop => stop.key === mapStopKey)),
+        });
+        group.dataset.stopKey = lead.key;
+        const number = svgElement("text", {class: "stop-count", y: 4});
+        number.textContent = String(count);
+        const name = svgElement("text", {class: "stop-name"});
+        name.textContent = clusterName(cluster);
+        const tooltip = svgElement("title");
+        tooltip.textContent = cluster.stops.map(stop => stop.name).join(", ");
+        group.append(tooltip, svgElement("circle", {r: radius}), number, name);
+        const choose = () => {
+          if (several) fitMap(cluster.stops);
+          else selectMapStop(lead.key);
+        };
+        group.addEventListener("click", choose);
+        group.addEventListener("keydown", event => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          choose();
+        });
+        return group;
+      }
+
+      function selectMapStop(key, move = false) {
+        mapStopKey = key;
+        renderMapPanel();
+        const stop = mapStops().find(item => item.key === key);
+        const transform = window.d3.zoomTransform(byId("family-map"));
+        if (move && stop) {
+          const k = Math.max(transform.k, 60);
+          const [x, y] = mapProjection(stop.point);
+          const svg = byId("family-map");
+          mapSelection().interrupt().transition().duration(reducedMotion.matches ? 0 : 450)
+            .call(mapZoom.transform, window.d3.zoomIdentity
+              .translate(svg.clientWidth / 2 - x * k, svg.clientHeight / 2 - y * k).scale(k));
+        } else {
+          paintMap(transform);
+        }
+        byId("map-panel").scrollTop = 0;
+      }
+
+      function eventSummary(event) {
+        return [titleCase(event.type), displayDate(event.date, event.datePrecision) || "no date"].join(" · ");
+      }
+
+      function renderMapPanel() {
+        const panel = byId("map-panel");
+        const stops = mapStops();
+        const stop = stops.find(item => item.key === mapStopKey);
+        const list = element("ol", "map-list");
+        const addPerson = (person, event) => {
+          const item = element("li");
+          const card = createPersonCard(person, eventSummary(event));
+          card.addEventListener("click", () => showPersonDetails(person.id, card));
+          item.append(card);
+          list.append(item);
+        };
+        if (stop) {
+          const back = element("button", "button button-plain map-back", "All places");
+          back.type = "button";
+          back.addEventListener("click", () => {
+            selectMapStop("");
+            fitMap(mapStops());
+            byId("map-panel").focus({preventScroll: true});
+          });
+          panel.replaceChildren(back, element("h2", "", stop.name));
+          if (stop.approximate) panel.append(element("p", "quiet-note", "Only the country is recorded, so this is not an exact place."));
+          if (stop.photos.length) panel.append(renderPhotoGrid(stop.photos));
+          for (const event of sortEvents([...stop.events])) addPerson(peopleById.get(event.personId), event);
+          panel.append(list);
+          return;
+        }
+        if (mapPersonId) {
+          const item = mapPeople.find(entry => entry.person.id === mapPersonId);
+          panel.replaceChildren(element("h2", "", item.person.name));
+          list.classList.add("stops");
+          for (const {event, stop: place} of item.stops) {
+            const row = element("li");
+            const name = element("button", "person-link", place.name);
+            name.type = "button";
+            name.addEventListener("click", () => selectMapStop(place.key, true));
+            row.append(name, element("p", "stop-detail", eventSummary(event)));
+            if (event.description) row.append(element("p", "stop-detail", event.description));
+            list.append(row);
+          }
+          const photos = stops.flatMap(place => place.photos);
+          if (photos.length) panel.append(renderPhotoGrid(photos));
+          panel.append(list);
+          return;
+        }
+        panel.replaceChildren(element("h2", "", "Places"));
+        for (const place of stops) {
+          const row = element("li");
+          const button = element("button", "map-place-button");
+          button.type = "button";
+          button.append(element("span", "", place.name + (place.approximate ? " (country only)" : "")),
+            element("span", "", `${place.weight} ${place.weight === 1 ? "record" : "records"}`));
+          button.addEventListener("click", () => selectMapStop(place.key, true));
+          row.append(button);
+          list.append(row);
+        }
+        panel.append(list);
+      }
+
+      function showMap(personId) {
+        mapPersonId = mapPeople.some(item => item.person.id === personId) ? personId : "";
+        mapStopKey = "";
+        byId("map-person").value = mapPersonId;
+        renderMapPanel();
+        if (!mapLand) {
+          const path = window.d3.geoPath(mapProjection);
+          mapLand = svgElement("g");
+          for (const land of JSON.parse(byId("world-map-data").textContent).geometries) {
+            mapLand.append(svgElement("path", {class: "map-land", d: path(land)}));
+          }
+          mapOverlay = svgElement("g");
+          byId("family-map").append(mapLand, mapOverlay);
+          mapSelection().call(mapZoom).on("dblclick.zoom", null);
+          new ResizeObserver(() => {
+            const svg = byId("family-map");
+            const size = `${svg.clientWidth}x${svg.clientHeight}`;
+            if (!svg.clientWidth || size === mapSize) return;
+            mapSize = size;
+            fitMap(mapStops(), false);
+          }).observe(byId("family-map"));
+        }
+        fitMap(mapStops(), false);
+      }
+
+      function setUpMap() {
+        const select = byId("map-person");
+        select.append(new Option("Everyone", ""));
+        for (const {person} of mapPeople) select.append(new Option(`${person.name} (${vitalLine(person)})`, person.id));
+        select.addEventListener("change", () => {
+          navigateTo(select.value ? `map/${encodeURIComponent(select.value)}` : "map");
+        });
+        byId("map-zoom-in").addEventListener("click", () => mapSelection().call(mapZoom.scaleBy, 1.7));
+        byId("map-zoom-out").addEventListener("click", () => mapSelection().call(mapZoom.scaleBy, 1 / 1.7));
+        byId("map-fit").addEventListener("click", () => fitMap(mapStops()));
+        const unplaced = new Set(events.filter(event => event.place && !stopByPlaceId.has(event.placeId)).map(event => event.place));
+        byId("map-note").textContent = "Lines follow each person’s recorded places in date order; the route between them is not known. "
+          + "Dashed circles mean only the country is recorded."
+          + (unplaced.size ? ` Not on the map, because the place is unclear: ${[...unplaced].join("; ")}.` : "");
       }
 
       function buildSourceCitationSummary() {
@@ -3080,6 +3572,22 @@
       byId("timeline-person").value = "";
       selectValueOptions(byId("timeline-type"), "All event types", events.map(event => event.type));
       selectValueOptions(byId("source-type"), "All source types", DATA.sources.map(source => source.type));
+      if (DATA.public) {
+        document.title = "Family Origins | Family atlas";
+        byId("report-use").textContent = "Family history page.";
+        byId("report-care").textContent = "Shared by the family. Contact us to correct or remove something.";
+      }
+      setUpMap();
+      byId("photo-close").addEventListener("click", () => byId("photo-dialog").close());
+      byId("photo-previous").addEventListener("click", () => showPhoto(openedPhoto - 1));
+      byId("photo-next").addEventListener("click", () => showPhoto(openedPhoto + 1));
+      byId("photo-dialog").addEventListener("keydown", event => {
+        const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+        if (step && openedPhotos.length > 1) showPhoto(openedPhoto + step);
+      });
+      byId("photo-dialog").addEventListener("click", event => {
+        if (event.target.classList.contains("photo-stage")) byId("photo-dialog").close();
+      });
       assignBranches(DATA.defaultPersonId);
       renderPeopleList();
       renderSources();
@@ -3098,6 +3606,8 @@
             else navigateTo("tree");
           } else if (target === "timeline-view") {
             navigateTo("timeline");
+          } else if (target === "map-view") {
+            navigateTo(mapPersonId ? `map/${encodeURIComponent(mapPersonId)}` : "map");
           } else if (target === "sources-view") {
             navigateTo("sources");
           }
@@ -3143,6 +3653,8 @@
       });
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
+          // The browser closes the photo itself; leave what is behind it open.
+          if (byId("photo-dialog").open) return;
           if (byId("person-search-dialog").open) {
             event.preventDefault();
             byId("person-search-dialog").close();

@@ -15,15 +15,19 @@ from urllib.parse import urlsplit
 
 if __package__:
     from .family_db import connect_readonly_database, default_database_path
+    from .family_media import load_media
     from .family_repository import list_citations
 else:
     from family_db import connect_readonly_database, default_database_path
+    from family_media import load_media
     from family_repository import list_citations
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_PATH = ROOT / "web" / "family-atlas.html"
 VENDOR_PATH = ROOT / "web" / "vendor"
+DEFAULT_MEDIA_PATH = ROOT.parent / "Pics_Bio_Maps"
+PUBLIC_REPORT_PATH = ROOT / "docs" / "index.html"
 # Import note for people FamilySearch lists as deceased without a date. The report
 # shows it as "Deceased" instead of repeating the sentence.
 DECEASED_NOTE = "FamilySearch marks this person as deceased but gives no date or place."
@@ -68,7 +72,8 @@ def load_report_data(connection: sqlite3.Connection) -> dict[str, object]:
     """Read display-safe fields and source links without exposing file paths."""
     location_rows = _rows(
         connection,
-        "SELECT location_id, place_name FROM locations ORDER BY location_id",
+        "SELECT location_id, place_name, modern_name, latitude, longitude, notes "
+        "FROM locations ORDER BY location_id",
     )
     location_names = {
         row["location_id"]: row["place_name"]
@@ -200,6 +205,7 @@ def load_report_data(connection: sqlite3.Connection) -> dict[str, object]:
                 "date": row["event_date"],
                 "datePrecision": row["date_precision"],
                 "place": location_names.get(row["location_id"]),
+                "placeId": row["location_id"],
                 "description": row["description"],
                 "status": row["research_status"],
             }
@@ -225,7 +231,67 @@ def load_report_data(connection: sqlite3.Connection) -> dict[str, object]:
         "relationships": relationships,
         "events": events,
         "sources": sources,
+        "places": [
+            {
+                "id": row["location_id"],
+                "name": row["place_name"],
+                "label": row["modern_name"] or str(row["place_name"]).split(",")[0],
+                "latitude": row["latitude"],
+                "longitude": row["longitude"],
+                "countryOnly": str(row["notes"] or "").startswith("Country only"),
+            }
+            for row in location_rows
+            if row["latitude"] is not None and row["longitude"] is not None
+        ],
+        "photos": [],
     }
+
+
+def add_media(data: dict[str, object], media_path: Path) -> None:
+    """Add photos, portraits and stories from the private media folder."""
+    people = {person["id"]: person for person in data["people"]}
+    media = load_media(
+        media_path, set(people), {place["name"]: place["id"] for place in data["places"]}
+    )
+    data["photos"] = media["photos"]
+    for person_id, portrait in media["portraits"].items():
+        people[person_id]["portrait"] = portrait
+    for person_id, stories in media["stories"].items():
+        people[person_id]["stories"] = stories
+
+
+def prepare_public(data: dict[str, object], hidden: set[str]) -> None:
+    """Mark the data as public and reduce the ``hidden`` people to a name.
+
+    A photo is left out when any person listed in it is hidden.
+    """
+    data["public"] = True
+    people = {person["id"]: person for person in data["people"]}
+    if unknown := hidden - set(people):
+        raise ValueError(f"Not in the database: {', '.join(sorted(unknown))}")
+    if not hidden:
+        return
+    for person_id in hidden:
+        person = people[person_id]
+        for key in ("nameVariants", "birthDate", "birthPrecision", "birthPlace", "notes"):
+            person[key] = None
+        person["citations"] = []
+        person.pop("portrait", None)
+        person.pop("stories", None)
+        person["nameOnly"] = True
+    for relationship in data["relationships"]:
+        if hidden & {relationship["person1Id"], relationship["person2Id"]}:
+            relationship.update(startDate=None, endDate=None, notes=None, citations=[])
+    data["events"] = [event for event in data["events"] if event["personId"] not in hidden]
+    data["photos"] = [photo for photo in data["photos"] if not hidden & set(photo["people"])]
+    used_places = {item["placeId"] for item in data["events"] + data["photos"]}
+    data["places"] = [place for place in data["places"] if place["id"] in used_places]
+    cited = {
+        citation["sourceId"]
+        for record in data["people"] + data["relationships"] + data["events"]
+        for citation in record["citations"]
+    }
+    data["sources"] = [source for source in data["sources"] if source["id"] in cited]
 
 
 def render_report(
@@ -257,6 +323,7 @@ def render_report(
         "__FAMILY_CHART_VENDOR_CSS__": (
             VENDOR_PATH / "family-chart.css"
         ).read_text(encoding="utf-8"),
+        "__WORLD_MAP_DATA__": (VENDOR_PATH / "world-map.json").read_text(encoding="utf-8"),
         "__THIRD_PARTY_LICENSES__": html.escape(license_text, quote=False),
     }
     for placeholder, replacement in replacements.items():
@@ -278,7 +345,11 @@ def _resolved_output_path(output_path: Path) -> Path:
 
 
 def write_report(data: dict[str, object], output_path: Path) -> Path:
-    path = _resolved_output_path(output_path)
+    # Only the page made with --public may be saved in the repository.
+    if data.get("public") and output_path.resolve() == PUBLIC_REPORT_PATH.resolve():
+        path = PUBLIC_REPORT_PATH.resolve()
+    else:
+        path = _resolved_output_path(output_path)
     if path.exists():
         with path.open("r", encoding="utf-8") as existing:
             if REPORT_MARKER not in existing.read(512):
@@ -306,7 +377,19 @@ def write_report(data: dict[str, object], output_path: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db-path", type=Path, default=default_database_path())
-    parser.add_argument("--output", type=Path, default=default_report_path())
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--public", action="store_true",
+        help="write the public web page (docs/index.html), which anyone can open",
+    )
+    parser.add_argument(
+        "--name-only", nargs="+", default=[], metavar="PERSON_ID",
+        help="with --public: people to show by name only, without details or photos",
+    )
+    parser.add_argument(
+        "--media-dir", type=Path, help=f"photo and story folder (default: {DEFAULT_MEDIA_PATH})"
+    )
+    parser.add_argument("--no-media", action="store_true", help="leave out photos and stories")
     parser.add_argument(
         "--open",
         action="store_true",
@@ -318,12 +401,22 @@ def main() -> int:
             raise FileNotFoundError(f"Database does not exist: {args.db_path}")
         with connect_readonly_database(args.db_path) as connection:
             data = load_report_data(connection)
-        output_path = write_report(data, args.output)
+        media_path = args.media_dir or (DEFAULT_MEDIA_PATH if DEFAULT_MEDIA_PATH.is_dir() else None)
+        if media_path and not args.no_media:
+            add_media(data, media_path)
+        if args.name_only and not args.public:
+            raise ValueError("--name-only only applies to --public.")
+        if args.public:
+            prepare_public(data, set(args.name_only))
+        output_path = write_report(
+            data, args.output or (PUBLIC_REPORT_PATH if args.public else default_report_path())
+        )
     except (FileNotFoundError, FileExistsError, OSError, ValueError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(
         f"Generated offline family atlas ({len(data['people'])} people, "
-        f"{len(data['events'])} events, {len(data['sources'])} sources)."
+        f"{len(data['events'])} events, {len(data['sources'])} sources, "
+        f"{len(data['photos'])} photos)."
     )
     print(f"Report: {output_path}")
     if args.open:

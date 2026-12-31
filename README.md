@@ -56,8 +56,9 @@ desktop editor. The
 [versioned schema](./data/family_origins.sql) and
 [database commands](./scripts/README.md#local-sqlite-store) keep the
 database outside the repository and support a validated import of the
-fictional CSV examples. Private family data is kept in the local database,
-not in Git. The read-only
+fictional CSV examples. The working database is kept locally,
+not in Git. With the family's agreement, the finished atlas is published from
+`docs/index.html` as a public web page. The read-only
 [offline family atlas](./scripts/README.md#offline-family-atlas) presents
 responsive navigation, touch/keyboard-scrollable and zoomable pedigree/fan
 charts, a selected-person detail panel, timelines, structured profiles, and
